@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://sansbasiques.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23111%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2252%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22%3ES%3C/text%3E%3C/svg%3E">
 <style>
-  :root { --noir: #111; --gris: #6b6b6b; --fond: #f3efe8; --ligne: #ddd6cb; --rouge: #6b1515; }
+  :root { --noir: #111; --gris: #6b6b6b; --fond: #f3efe8; --ligne: #ddd6cb; --accent: #3b2b20; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
   button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -29,7 +29,7 @@
   nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
   header a { color: var(--noir); text-decoration: none; font-size: 14px; }
   .hero { padding: 34px 6vw 26px; max-width: 1100px; }
-  .cta { display: inline-block; margin-top: 30px; background: var(--rouge); color: #fff; text-decoration: none; padding: 15px 26px; font-weight: 700; font-size: 15px; transition: opacity .2s; }
+  .cta { display: inline-block; margin-top: 30px; background: var(--accent); color: #fff; text-decoration: none; padding: 15px 26px; font-weight: 700; font-size: 15px; transition: opacity .2s; }
   .cta:hover, a.acheter:hover { opacity: .82; }
   .hero h1 { font-size: clamp(30px, 4vw, 52px); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; }
   @media (min-width: 1100px) { .hero h1 br { display: none; } }
@@ -49,9 +49,9 @@
   .infos { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
   .infos h2 { font-size: 19px; font-weight: 700; }
   .infos p { font-size: 14px; color: var(--gris); }
-  .prix { font-size: 22px; font-weight: 800; color: var(--rouge); }
+  .prix { font-size: 22px; font-weight: 800; }
   .stock { font-size: 13px !important; color: var(--noir) !important; font-weight: 600; }
-  .barre { display: block; height: 3px; background: var(--ligne); margin-bottom: 6px; } .barre i { display: block; height: 100%; background: var(--rouge); }
+  .barre { display: block; height: 3px; background: var(--ligne); margin-bottom: 6px; } .barre i { display: block; height: 100%; background: var(--accent); }
   .hero .livraison { font-size: 14px; margin-top: 12px; }
   .prix small { font-size: 13px; font-weight: 400; color: var(--gris); }
   .libelle { font-size: 13px; color: var(--gris); margin-bottom: -6px; }
@@ -61,7 +61,7 @@
   .choix button { border: 1px solid var(--noir); background: #fff; color: var(--noir); padding: 7px 12px; font-size: 13px; cursor: pointer; min-width: 44px; min-height: 44px; transition: background .18s, color .18s; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
   .choix button i { width: 13px; height: 13px; border-radius: 50%; border: 1px solid #999; display: inline-block; }
   .choix button.actif { background: var(--noir); color: #fff; }
-  .acheter { margin-top: auto; display: block; text-align: center; background: var(--rouge); color: #fff; padding: 14px; text-decoration: none; font-weight: 700; letter-spacing: .05em; border: 0; cursor: pointer; font-size: 15px; transition: opacity .2s; }
+  .acheter { margin-top: auto; display: block; text-align: center; background: var(--accent); color: #fff; padding: 14px; text-decoration: none; font-weight: 700; letter-spacing: .05em; border: 0; cursor: pointer; font-size: 15px; transition: opacity .2s; }
   .guide { font-size: 13px; } .guide summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
   .guide table { width: 100%; border-collapse: collapse; margin-top: 8px; } .guide th, .guide td { border: 1px solid var(--ligne); padding: 5px 6px; text-align: center; font-weight: 400; } .guide tr:first-child th, .guide caption { font-weight: 600; } .guide caption { text-align: left; }
   .direct { text-align: center; font-size: 13px; color: var(--noir); padding: 4px; }
