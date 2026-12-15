@@ -161,8 +161,8 @@ const TEINTE = { "Mat": "#1c1c1c", "Brillant": "linear-gradient(135deg,#000 35%,
 // Prix en dollars US (les mêmes que sur Payhip), affichés « $ » seulement.
 const ARTICLES = [
   { id: "doudoune", pre: "dm", nom: "Doudoune à capuche", nom_en: "Hooded puffer", url: "https://payhip.com/b/VNlA2", formats: [{ prix: 79.99 }],
-    texte: "Matelassage synthétique épais, capuche, fermeture éclair, coupe ample et courte. Noir mat ou noir brillant.",
-    texte_en: "Thick synthetic padding, hood, zip, short relaxed fit. Matte or glossy black.",
+    texte: "Capuche, fermeture éclair, coupe courte. Noir mat (matelassage synthétique épais, coupe ample) ou noir brillant (80 % duvet de canard blanc).",
+    texte_en: "Hood, zip, short fit. Matte black (thick synthetic padding, relaxed fit) or glossy black (80% white duck down).",
     libelle: "Version", libelle_en: "Finish",
     couleurs: ["Mat", "Brillant"], tailles: ["S", "M", "L"], vues: 1,
     images: { "Mat": ["img/dm_mat_cap"], "Brillant": ["img/dm_brillant_cap"] } },
@@ -222,7 +222,7 @@ const GUIDES = {
   hoodie: [{ lignes: [["S", 107, 64], ["M", 113, 67], ["L", 119, 70], ["XL", 125, 73]] }],
   veste: [{ lignes: [["S", 118, 66], ["M", 128, 70], ["L", 138, 74]] }],
   large: [{ tete: ["Taille élastique (au repos)", "Longueur"], tete_en: ["Elastic waist (relaxed)", "Length"], lignes: [["S", 71, 100], ["M", 74, 102], ["L", 77, 104]] }],
-  doudoune: [{ titre: "Noir mat (coupe ample)", titre_en: "Matte black (relaxed fit)", tete: ["Taille du fabricant", "Coupe"], tete_en: ["Maker size", "Fit"], lignes: [["S", "M (US 38)", "ample"], ["M", "L (US 40)", "ample"], ["L", "XL (US 42)", "ample"]] }, { titre: "Noir brillant", titre_en: "Glossy black", lignes: [["S", 112, 71], ["M", 116, 72], ["L", 120, 74]] }],
+  doudoune: [{ titre: "Noir mat (coupe ample)", titre_en: "Matte black (relaxed fit)", tete: ["Taille du fabricant", "Coupe"], tete_en: ["Maker size", "Fit"], lignes: [["S", "M (US 38)", "ample"], ["M", "L (US 40)", "ample"], ["L", "XL (US 42)", "ample"]] }, { titre: "Noir brillant", titre_en: "Glossy black", lignes: [["S", 114, 70], ["M", 118, 71], ["L", 122, 72]] }],
 };
 const guide = (a, en) => !GUIDES[a.id] ? "" : `<details class="guide"><summary>${en ? "Size guide (cm)" : "Guide des tailles (cm)"}</summary>${GUIDES[a.id].map(g => {
   const tete = (en ? g.tete_en : g.tete) || (en ? POITRINE_EN : POITRINE);
