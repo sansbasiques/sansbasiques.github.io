@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SANS Basiques — Vêtements sans marque</title>
+<meta name="description" content="T-shirts, hoodies, vestes, joggings et doudounes unis en noir, blanc et gris. Aucun logo. Livraison gratuite au Canada dès 75 $.">
+<meta property="og:title" content="SANS Basiques — Vêtements sans marque">
+<meta property="og:description" content="Pas de logo. Pas de marque. Juste le vêtement.">
+<meta property="og:image" content="https://sansbasiques.github.io/img/hc_noir_0.jpg">
+<meta property="og:url" content="https://sansbasiques.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta name="theme-color" content="#f4f4f2">
+<link rel="canonical" href="https://sansbasiques.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23111%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2252%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --noir: #111; --gris: #6b6b6b; --fond: #f4f4f2; --ligne: #ddd; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+  button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  :focus-visible { outline: 2px solid var(--noir); outline-offset: 3px; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--noir); background: var(--fond); line-height: 1.5; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 22px 6vw; border-bottom: 1px solid var(--ligne); position: sticky; top: 0; background: var(--fond); z-index: 2; }
+  .logo { font-weight: 800; letter-spacing: .22em; font-size: 17px; white-space: nowrap; }
+  nav { display: flex; gap: 20px; }
+  nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  header a { color: var(--noir); text-decoration: none; font-size: 14px; }
+  .hero { padding: 34px 6vw 26px; max-width: 1100px; }
+  .cta { display: inline-block; margin-top: 30px; background: var(--noir); color: #fff; text-decoration: none; padding: 15px 26px; font-weight: 700; font-size: 15px; transition: opacity .2s; }
+  .cta:hover, a.acheter:hover { opacity: .82; }
+  .hero h1 { font-size: clamp(30px, 4vw, 52px); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; }
+  @media (min-width: 1100px) { .hero h1 br { display: none; } }
+  .decompte b { display: block; font-size: clamp(30px, 6vw, 56px); font-weight: 800; letter-spacing: -.01em; color: var(--noir); font-variant-numeric: tabular-nums; margin: 6px 0; }
+  .decompte small { display: block; font-size: 14px; }
+  .hero p { margin-top: 12px; font-size: 16px; color: var(--gris); max-width: 620px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 28px; padding: 0 6vw 10vh; max-width: 1500px; margin: 0 auto; }
+  .carte { background: #fff; border: 1px solid var(--ligne); display: flex; flex-direction: column; }
+  .photo { position: relative; display: block; width: 100%; aspect-ratio: 1; background: #f2f2f0; border: 0; padding: 0; cursor: zoom-in; overflow: hidden; touch-action: pan-y; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .28s ease; }
+  .photo img.vu { opacity: 1; }
+  .vignettes { display: flex; gap: 8px; padding: 10px 20px 0; }
+  .vignettes button { border: 1px solid var(--ligne); background: #f2f2f0; padding: 0; cursor: pointer; width: 64px; flex: none; font: inherit; }
+  .vignettes img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .vignettes span { display: block; font-size: 11px; color: var(--gris); padding: 2px 0; }
+  .vignettes button.actif { border-color: var(--noir); outline: 1px solid var(--noir); outline-offset: 0; }
+  .infos { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .infos h2 { font-size: 19px; font-weight: 700; }
+  .infos p { font-size: 14px; color: var(--gris); }
+  .prix { font-size: 22px; font-weight: 800; }
+  .stock { font-size: 13px !important; color: var(--noir) !important; font-weight: 600; }
+  .barre { display: block; height: 3px; background: var(--ligne); margin-bottom: 6px; } .barre i { display: block; height: 100%; background: var(--noir); }
+  .hero .livraison { font-size: 14px; margin-top: 12px; }
+  .prix small { font-size: 13px; font-weight: 400; color: var(--gris); }
+  .libelle { font-size: 13px; color: var(--gris); margin-bottom: -6px; }
+  .libelle b { color: var(--noir); font-weight: 600; }
+  .note { font-size: 12px !important; text-align: center; margin-top: -4px; }
+  .choix { display: flex; gap: 6px; flex-wrap: wrap; }
+  .choix button { border: 1px solid var(--noir); background: #fff; color: var(--noir); padding: 7px 12px; font-size: 13px; cursor: pointer; min-width: 44px; min-height: 44px; transition: background .18s, color .18s; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+  .choix button i { width: 13px; height: 13px; border-radius: 50%; border: 1px solid #999; display: inline-block; }
+  .choix button.actif { background: var(--noir); color: #fff; }
+  .acheter { margin-top: auto; display: block; text-align: center; background: var(--noir); color: #fff; padding: 14px; text-decoration: none; font-weight: 700; letter-spacing: .05em; border: 0; cursor: pointer; font-size: 15px; transition: opacity .2s; }
+  .guide { font-size: 13px; } .guide summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
+  .guide table { width: 100%; border-collapse: collapse; margin-top: 8px; } .guide th, .guide td { border: 1px solid var(--ligne); padding: 5px 6px; text-align: center; font-weight: 400; } .guide tr:first-child th, .guide caption { font-weight: 600; } .guide caption { text-align: left; }
+  .direct { text-align: center; font-size: 13px; color: var(--noir); padding: 4px; }
+  .tenue { padding: 0 6vw 9vh; text-align: center; font-size: clamp(18px, 2.4vw, 26px); }
+  .promesse { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; padding: 8vh 6vw; border-top: 1px solid var(--ligne); }
+  .promesse h3 { font-size: 15px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+  .promesse p { color: var(--gris); font-size: 15px; }
+  .faq { padding: 8vh 6vw; border-top: 1px solid var(--ligne); max-width: 900px; }
+  .faq h2 { font-size: 26px; margin-bottom: 18px; }
+  .faq details { border-bottom: 1px solid var(--ligne); padding: 14px 0; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 16px; }
+  .faq details p { color: var(--gris); font-size: 15px; margin-top: 8px; }
+  .faq a { color: var(--noir); }
+  /* Panier Payhip (bleu par défaut, dans des iframes) : ramené au noir et blanc du site */
+  #payhip-cart-launcher-icon-iframe, #payhip-cart-launcher-badge-iframe { filter: grayscale(1) brightness(.7) contrast(40) !important; }
+  #payhip-cart-iframe { filter: grayscale(1) brightness(.8) contrast(3) !important; }
+  #zoom { position: fixed; inset: 0; background: rgba(0,0,0,.88); z-index: 10; display: flex; align-items: center; justify-content: center; }
+  #zoom[hidden] { display: none; }
+  @keyframes entre { from { opacity: 0; } }
+  #zoom { animation: entre .2s ease; }
+  #zoom img { max-width: 92vw; max-height: 90vh; background: #f2f2f0; }
+  #zoom button { position: absolute; background: none; border: 0; color: #fff; font-size: 42px; cursor: pointer; padding: 10px 18px; }
+  #zoom .fermer { top: 10px; right: 14px; font-size: 34px; }
+  #zoom .prec { left: 8px; } #zoom .suiv { right: 8px; }
+  footer { padding: 30px 6vw; border-top: 1px solid var(--ligne); font-size: 13px; color: var(--gris); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  footer a { color: inherit; }
+  .legal { flex-basis: 100%; font-size: 11px; } .legal summary { cursor: pointer; list-style: none; } .legal p { margin: 6px 0 0; }
+  @media (max-width: 480px) { header { padding: 16px 5vw; } .logo { letter-spacing: .1em; font-size: 15px; } nav { gap: 14px; } .hero { padding: 24px 5vw 20px; } .grille { padding: 0 5vw 8vh; } }
+  @media (prefers-reduced-motion: reduce) { *, html { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+.choix button[hidden],.vignettes[hidden]{display:none}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "name": "SANS Basiques", "url": "https://sansbasiques.github.io/", "description": "Vêtements sans marque et sans logo, livrés au Canada.", "sameAs": ["https://www.instagram.com/sansbasiques/", "https://www.tiktok.com/@sansbasiques"], "makesOffer": [{"@type": "Offer", "price": "109.99", "priceCurrency": "CAD", "itemOffered": {"@type": "Product", "name": "Doudoune à capuche sans logo"}}, {"@type": "Offer", "price": "27.99", "priceCurrency": "CAD", "itemOffered": {"@type": "Product", "name": "T-shirt épais sans logo"}}, {"@type": "Offer", "price": "27.99", "priceCurrency": "CAD", "itemOffered": {"@type": "Product", "name": "T-shirt ajusté sans logo"}}, {"@type": "Offer", "price": "74.99", "priceCurrency": "CAD", "itemOffered": {"@type": "Product", "name": "Hoodie sans cordon sans logo"}}, {"@type": "Offer", "price": "74.99", "priceCurrency": "CAD", "itemOffered": {"@type": "Product", "name": "Veste zippée sans logo"}}, {"@type": "Offer", "price": "64.99", "priceCurrency": "CAD", "itemOffered": {"@type": "Product", "name": "Jogging large sans logo"}}]}</script>
+</head>
+<body>
+<header><span class="logo">SANS Basiques</span><nav><a href="#" class="payhip-open-cart-button" data-t="panier">Panier</a><a href="#" id="langue" aria-label="Changer de langue / Change language">EN</a></nav></header>
+<main>
+
+<section class="hero">
+  <h1 data-t="h1">Pas de logo. <br>Pas de marque. <br>Juste le vêtement.</h1>
+  <p data-t="sous">Vêtements sans marque et sans logo : des basiques unis en noir, blanc et gris. Tu paies le vêtement, pas un nom écrit sur ta poitrine.</p>
+  <p class="decompte" id="decompte"></p>
+  <p class="livraison" data-t="livr">Livraison 7,99 $ au Canada, gratuite dès 75 $. Prix en dollars canadiens.</p>
+</section>
+
+<section class="grille" id="collection"></section>
+
+
+<section class="faq" id="faq">
+  <h2 data-t="faqt">Questions fréquentes</h2>
+  <details><summary data-t="q1">Combien coûte la livraison et combien de temps ça prend ?</summary><p data-t="r1">La livraison coûte 7,99 $ au Canada, et elle est gratuite dès 75 $ d'achat. Les articles partent de l'entrepôt du fournisseur, en Chine : compte 7 à 20 jours ouvrables. Tu reçois le numéro de suivi par courriel.</p></details>
+  <details><summary data-t="q2">Comment choisir ma taille ?</summary><p data-t="r2">Chaque article a son guide des tailles (dernière photo du t-shirt épais, « Guide des tailles » pour les autres). Mesure un vêtement que tu aimes bien à plat et compare. Entre deux tailles, prends la plus grande.</p></details>
+  <details><summary data-t="q7">Puis-je échanger pour une autre taille ?</summary><p data-t="r7">Pas pour l'instant : les échanges de taille ne sont pas offerts. Regarde le tableau des tailles avant de commander, et écris-nous si tu hésites.</p></details>
+  <details><summary data-t="q3">Et si mon article arrive abîmé ou ce n'est pas le bon ?</summary><p data-t="r3">Écris-nous dans les 30 jours après la réception avec une photo : on t'en renvoie un neuf ou on te rembourse, sans frais pour toi.</p></details>
+  <details><summary data-t="q4">Il y a vraiment aucun logo ?</summary><p data-t="r4">Aucun à l'extérieur : rien d'imprimé, rien de brodé. À l'intérieur, il peut y avoir une étiquette de taille et de composition.</p></details>
+  <details><summary data-t="q5">Comment je paie ?</summary><p data-t="r5">Le paiement se fait sur Payhip, une plateforme de paiement sécurisée : carte de crédit, carte de débit ou PayPal. On ne voit jamais tes informations de carte. Les taxes s'ajoutent au moment de payer.</p></details>
+  <details><summary data-t="q6">Comment vous contacter ?</summary><p data-t="r6">Par le <a href="https://payhip.com/u17967601322752054639858/contact">formulaire de contact</a>, avant ou après ta commande. On te répond en moins de 48 h.</p></details>
+  <details><summary data-t="q8">Que faites-vous de mes informations ?</summary><p data-t="r8">Le paiement est traité par Payhip : on ne voit jamais ta carte. Ton nom, ton courriel et ton adresse servent seulement à traiter ta commande, et ton adresse est transmise au fournisseur qui expédie le colis. On ne les vend pas. Pour les faire corriger ou supprimer, écris-nous.</p></details>
+</section>
+</main>
+
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Photo" hidden><button class="fermer" aria-label="Fermer">×</button><button class="prec" aria-label="Précédente">‹</button><img alt=""><button class="suiv" aria-label="Suivante">›</button></div>
+
+<footer><span data-t="f1">SANS Basiques — vêtements sans marque</span><a href="https://payhip.com/u17967601322752054639858/contact" data-t="f2">Nous écrire</a><details class="legal"><summary data-t="f3">Mentions légales</summary><p>SANS Basiques · Québec, Canada · kinda.useful.sans@gmail.com</p></details></footer>
+
+<script>window.PayhipConfig = { enableCart: true, cart: { displayLauncherOnPageLoad: true, position: "bottom-right" } };</script>
+<script src="https://payhip.com/payhip.js"></script>
+<script>
+// Langue : français par défaut, anglais si le navigateur n'est pas en français (bouton FR/EN pour changer).
+const T = {
+  en: { panier: "Cart", livr: "Shipping $7.99 in Canada, free over $75. Prices in Canadian dollars.", nav: "Shop", navfaq: "FAQ", h1: "No logo. <br>No brand. <br>Just the clothes.",
+    sous: "Plain basics in black, white and grey. You pay for the clothes, not a name on your chest.", cta: "See the collection",
+    p1t: "No logo", p1: "Nothing printed, nothing embroidered on the outside.",
+    p2t: "Quiet colors", p2: "Black, white, grey. Easy to wear together. Size chart on every item.",
+    p3t: "Free shipping over $75", p3: "$7.99 anywhere in Canada, free on orders over $75. Tracking number sent by email.",
+    p4t: "Secure checkout", p4: "Payments go through Payhip (card, PayPal).",
+    faqt: "FAQ",
+    q1: "How much is shipping and how long does it take?", r1: "Shipping is $7.99 within Canada, and free on orders over $75. Items ship from our supplier's warehouse in China: allow 7 to 20 business days. You get the tracking number by email.",
+    q2: "How do I pick my size?", r2: "Every item has its own size guide (last photo for the heavyweight tee, “Size guide” for the others). Lay a piece you like flat, measure it and compare. Between two sizes, size up.",
+    q7: "Can I exchange for another size?", r7: "Not for now: we don't offer size exchanges. Check the size chart before ordering, and write to us if you're unsure.",
+    q3: "What if my item arrives damaged or it's the wrong one?", r3: "Write to us within 30 days of delivery with a photo: we send you a new one or refund you, at no cost to you.",
+    q4: "Is there really no logo?", r4: "None on the outside: nothing printed, nothing embroidered. Inside, there may be a size and fabric label.",
+    q5: "How do I pay?", r5: "Checkout is on Payhip, a secure payment platform: credit card, debit card or PayPal. We never see your card details. Taxes are added at checkout.",
+    q6: "How can I contact you?", r6: 'Through the <a href="https://payhip.com/u17967601322752054639858/contact">contact form</a>, before or after you order. We answer within 48 hours.',
+    q8: "What do you do with my information?", r8: "Payments are handled by Payhip: we never see your card. Your name, email and address are only used to process your order, and your address is passed to the supplier who ships the parcel. We don't sell them. To have them corrected or deleted, write to us.",
+    f1: "SANS Basiques — unbranded clothing", f2: "Contact us", f3: "Legal notice" },
+};
+const FR = {};
+document.querySelectorAll("[data-t]").forEach(e => FR[e.dataset.t] = e.innerHTML);
+T.fr = FR;
+const SLUG = c => c.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/ /g, "_");
+const COULEURS_FR = { "Gris": "Gris pâle", "Mat": "Noir mat", "Brillant": "Noir brillant" };
+const COULEURS_EN = { "Mat": "Matte black", "Brillant": "Glossy black", "Noir": "Black", "Blanc": "White", "Gris": "Light grey", "Mix": "Mix (black + white + grey)" };
+const TEINTE = { "Mat": "#1c1c1c", "Brillant": "linear-gradient(135deg,#000 35%,#aaa 50%,#000 65%)", "Noir": "#111", "Blanc": "#fff", "Gris": "#b9b9b7", "Mix": "linear-gradient(90deg,#111 33%,#fff 33% 66%,#b9b9b7 66%)" };
+
+// Un seul endroit à modifier : les articles, leurs prix et leur lien de paiement (vide = « Bientôt disponible »).
+// Photos : img/<pre>_<couleur>_0.jpg (face), puis img/<pre>_tailles.jpg. Pas de vue retouchée ou recolorée.
+// Prix en dollars canadiens (les mêmes que sur Payhip).
+const ARTICLES = [
+  { id: "doudoune", pre: "dm", nom: "Doudoune à capuche", nom_en: "Hooded puffer", url: "https://payhip.com/b/VNlA2", formats: [{ prix: 109.99 }],
+    texte: "Matelassage synthétique épais, capuche, fermeture éclair, coupe ample et courte. Noir mat ou noir brillant.",
+    texte_en: "Thick synthetic padding, hood, zip, short relaxed fit. Matte or glossy black.",
+    libelle: "Version", libelle_en: "Finish",
+    couleurs: ["Mat", "Brillant"], tailles: ["S", "M", "L"], vues: 1,
+    images: { "Mat": ["img/dm_mat_cap"], "Brillant": ["img/dm_brillant_cap"] } },
+  { id: "tshirt", pre: "ep", nom: "T-shirt épais", nom_en: "Heavyweight tee", url: "https://payhip.com/b/TxCWI",
+    formats: [{ nom: "1 t-shirt", nom_en: "1 tee", prix: 27.99 }],
+    texte: "Coton épais 230 g, coupe carrée, col côtelé.",
+    texte_en: "Heavy 230 g cotton, boxy fit, ribbed collar.",
+    couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L", "XL"], vues: 1,
+    images: { "Noir": ["img/ep_noir_0"], "Blanc": ["img/ep_blanc_0"] } },
+  { id: "ajuste", pre: "ta", nom: "T-shirt ajusté", nom_en: "Fitted tee", url: "https://payhip.com/b/6y1HW", formats: [{ prix: 27.99 }],
+    texte: "100 % coton, coupe moulante près du corps, col rond, bas droit.",
+    texte_en: "100% cotton, tight close fit, crew neck, straight hem.",
+    couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L", "XL"], vues: 1,
+    images: { "Noir": ["img/tb_noir_0"], "Blanc": ["img/tb_blanc_0"] } },
+  { id: "hoodie", pre: "hs", nom: "Hoodie sans cordon", nom_en: "No-drawstring hoodie", url: "https://payhip.com/b/3MbUn", formats: [{ prix: 74.99 }],
+    texte: "100 % coton épais 480 g, capuche croisée sans aucun cordon, coupe ample, poche kangourou.",
+    texte_en: "Heavy 480 g 100% cotton, crossover hood with no drawstrings, oversized fit, kangaroo pocket.",
+    couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L", "XL"], vues: 1,
+    images: { "Noir": ["img/hc_noir_0"], "Blanc": ["img/hc_blanc_0"] } },
+  { id: "veste", pre: "vy", nom: "Veste zippée", nom_en: "Zip hoodie", url: "https://payhip.com/b/BG87O", formats: [{ prix: 74.99 }],
+    texte: "100 % coton épais, intérieur molletonné, fermeture éclair, aucun cordon, coupe très ample.",
+    texte_en: "Heavy 100% cotton, fleece inside, full zip, no drawstrings, very relaxed fit.",
+    couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L"], vues: 1,
+    images: { "Noir": ["img/vy_noir_0"], "Blanc": ["img/vy_blanc_0"] } },
+  { id: "large", pre: "jc", nom: "Jogging large", nom_en: "Wide sweatpants", url: "https://payhip.com/b/SVMjH", formats: [{ prix: 64.99 }],
+    texte: "Jambe large et droite, taille élastique, cordon de la même couleur que le pantalon.",
+    texte_en: "Wide straight leg, elastic waist, drawstring in the same color as the pants.",
+    couleurs: ["Noir", "Gris"], tailles: ["S", "M", "L"], vues: 1,
+    images: { "Noir": ["img/jc_noir_0"], "Gris": ["img/jc_gris_pale_0"] } },
+];
+// Drop : vide = ventes fermées (« Bientôt »). Mettre la date et l'heure d'ouverture, ex. "2026-12-21T18:00:00-05:00" : le site s'ouvre tout seul à cette heure.
+const DROP = "2026-12-14T00:00:00-05:00";  // date passée = ventes ouvertes, sans décompte
+const OUVERT = !!DROP && Date.now() >= Date.parse(DROP);
+if (DROP && !OUVERT && Date.parse(DROP) - Date.now() < 2e9) setTimeout(() => location.reload(), Date.parse(DROP) - Date.now() + 1500);
+const PIECES = { doudoune: 10 };
+// Stock restant affiché sur chaque article : À METTRE À JOUR après chaque vente (Payhip bloque de toute façon à 0).
+const RESTANT = { tshirt: 20, ajuste: 20, hoodie: 20, veste: 20, large: 20, doudoune: 10 };
+const stock = a => RESTANT[a.id] ?? (PIECES[a.id] || 20);
+function decompte() {  // « Drop dans 6 j 23 h 59 min 12 s », sur le haut de page et sur chaque bouton
+  const ms = Math.max(0, Date.parse(DROP) - Date.now()), en = document.documentElement.lang === "en";
+  const j = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60;
+  const t = `${j} ${en ? "d" : "j"} ${h} h ${String(m).padStart(2, "0")} min ${String(sec).padStart(2, "0")} s`;
+  const haut = document.getElementById("decompte");
+  if (haut) haut.innerHTML = `${en ? "Drop 1 in" : "Drop 1 dans"}<b>${t}</b><small>${en ? "Pre-orders open now, shipped from December 21. Limited pieces per item." : "Précommandes ouvertes : expédiées dès le 21 décembre. Pièces limitées par article."}</small>`;
+}
+if (!OUVERT) { setInterval(decompte, 1000); addEventListener("DOMContentLoaded", decompte); } else document.getElementById("decompte")?.remove();
+// Guide des tailles en cm, d'après les fiches des fabricants (selon la taille réellement commandée pour chaque lettre).
+const POITRINE = ["Poitrine (tour)", "Longueur"], POITRINE_EN = ["Chest (around)", "Length"];
+const GUIDES = {
+  tshirt: [{ lignes: [["S", 100, 68], ["M", 104, 70], ["L", 108, 72], ["XL", 112, 74]] }],
+  ajuste: [{ lignes: [["S", 96, 66], ["M", 100, 68], ["L", 104, 70], ["XL", 108, 72]] }],
+  hoodie: [{ lignes: [["S", 107, 64], ["M", 113, 67], ["L", 119, 70], ["XL", 125, 73]] }],
+  veste: [{ lignes: [["S", 118, 66], ["M", 128, 70], ["L", 138, 74]] }],
+  large: [{ tete: ["Taille élastique (au repos)", "Longueur"], tete_en: ["Elastic waist (relaxed)", "Length"], lignes: [["S", 71, 100], ["M", 74, 102], ["L", 77, 104]] }],
+  doudoune: [{ titre: "Noir mat (coupe ample)", titre_en: "Matte black (relaxed fit)", tete: ["Taille du fabricant", "Coupe"], tete_en: ["Maker size", "Fit"], lignes: [["S", "M (US 38)", "ample"], ["M", "L (US 40)", "ample"], ["L", "XL (US 42)", "ample"]] }, { titre: "Noir brillant", titre_en: "Glossy black", lignes: [["S", 112, 71], ["M", 116, 72], ["L", 120, 74]] }],
+};
+const guide = (a, en) => !GUIDES[a.id] ? "" : `<details class="guide"><summary>${en ? "Size guide (cm)" : "Guide des tailles (cm)"}</summary>${GUIDES[a.id].map(g => {
+  const tete = (en ? g.tete_en : g.tete) || (en ? POITRINE_EN : POITRINE);
+  return `<table>${g.titre ? `<caption>${en ? g.titre_en : g.titre}</caption>` : ""}<tr><th></th><th>${tete[0]}</th><th>${tete[1]}</th></tr>${g.lignes.map(l => `<tr><th>${l[0]}</th><td>${l[1]}</td><td>${l[2]}</td></tr>`).join("")}</table>`;
+}).join("")}</details>`;
+// Références des options sur Payhip : le bouton ouvre le paiement avec la variante déjà choisie.
+const T_ = (s, m, l, xl) => ({ S: s, M: m, L: l, XL: xl });
+const CLES = {
+  tshirt: { format: ["1796768790721", "1796768790735"], couleur: { "Noir": "1796768804931", "Blanc": "1796768804936" }, taille: T_("1796768819165", "1796768819167", "1796768819169", "1796768819171") },
+  hoodie: { couleur: { "Noir": "179678076410", "Blanc": "1797190428830" }, taille: T_("179678076420", "179678076421", "179678076422", "179678076423") },
+  veste: { couleur: { "Noir": "1797190519942", "Blanc": "1797190519946" }, taille: { S: "1797190534204", M: "1797190534205", L: "1797190534207" } },
+  large: { couleur: { "Noir": "1797178663708", "Gris": "1797178663711" }, taille: { S: "1797178670088", M: "1797178670090", L: "1797178670092" } },
+  doudoune: { couleur: { "Mat": "1797193504720", "Brillant": "1797193504733" }, taille: { S: "179718841611", M: "179718841612", L: "179718841613" } },
+  ajuste: { couleur: { "Noir": "1797178584661", "Blanc": "1797178584665" }, taille: T_("1797178599830", "1797178599832", "1797178599833", "1797178599836") },
+};
+function variante(a, choix) {
+  const k = CLES[a.id];
+  return [k.format?.[choix.format], k.couleur?.[choix.couleur], k.taille[choix.taille]].filter(Boolean).sort((x, y) => x - y).join("-");  // Payhip attend les références en ordre croissant
+}
+function lienPaiement(a, choix) {
+  const id = a.url.split("/").pop(), combi = variante(a, choix);
+  return "https://payhip.com/buy?" + new URLSearchParams([["s", "1"], ["cart_links[]", id], [`qty[${id}]`, "1"], [`variant_combination[${id}]`, combi]]);
+}
+
+const F = (u, petit) => /\.(jpe?g|png|webp)$/.test(u) ? u : u + (petit ? "_s.webp" : ".webp"); // photo externe (lien complet) ou photo du dossier img/
+const photos = (a, c) => a.images?.[c] ? a.images[c] : [`img/${a.pre}_${SLUG(c)}_0`, ...(a.vues === 1 ? [] : [`img/${a.pre}_${SLUG(c)}_1`]), `img/${a.pre}_tailles`];
+const lire = () => { try { return localStorage.getItem("langue"); } catch { return null; } };  // navigation privée : pas de plantage
+const retenir = v => { try { localStorage.setItem("langue", v); } catch {} };
+const CHOIX = {};  // gardé quand on change de langue
+ARTICLES.forEach(a => CHOIX[a.id] = { couleur: a.couleurs[0], taille: a.tailles[1], format: 0, vue: 0 });
+
+let langue = ["fr", "en"].includes(lire()) ? lire() : ((navigator.language || "fr").startsWith("fr") ? "fr" : "en");
+const grille = document.getElementById("collection");
+
+// Agrandissement d'une photo (clic sur la grande image)
+const zoom = document.getElementById("zoom"), zoomImg = zoom.querySelector("img");
+let zoomListe = [], zoomI = 0, avantZoom = null;
+const zoomVoir = i => { zoomI = (i + zoomListe.length) % zoomListe.length; zoomImg.src = F(zoomListe[zoomI]); };
+function ouvrirZoom(liste, i) { zoomListe = liste; zoomVoir(i); avantZoom = document.activeElement; zoom.hidden = false; document.body.style.overflow = "hidden"; zoom.querySelector(".fermer").focus(); }
+function fermerZoom() { zoom.hidden = true; document.body.style.overflow = ""; avantZoom?.focus(); }
+zoom.addEventListener("click", e => { if (e.target === zoom || e.target.classList.contains("fermer")) fermerZoom(); });
+zoom.querySelector(".prec").onclick = () => zoomVoir(zoomI - 1);
+zoom.querySelector(".suiv").onclick = () => zoomVoir(zoomI + 1);
+document.addEventListener("keydown", e => {
+  if (zoom.hidden) return;
+  if (e.key === "Escape") fermerZoom();
+  if (e.key === "Tab") {  // le focus reste dans la photo agrandie
+    const bs = [...zoom.querySelectorAll("button")], i = bs.indexOf(document.activeElement);
+    e.preventDefault(); bs[(i + (e.shiftKey ? -1 : 1) + bs.length) % bs.length].focus();
+  }
+  if (e.key === "ArrowLeft") zoomVoir(zoomI - 1);
+  if (e.key === "ArrowRight") zoomVoir(zoomI + 1);
+});
+
+// Une fois la page affichée, les autres photos se chargent en arrière-plan : changer de couleur est instantané
+addEventListener("load", () => setTimeout(() => ARTICLES.forEach(a => a.couleurs.forEach(c => photos(a, c).forEach(u => { new Image().src = F(u, 1); }))), 400));
+
+function afficher() {
+  const en = langue === "en";
+  document.documentElement.lang = langue;
+  document.querySelectorAll("[data-t]").forEach(e => e.innerHTML = T[langue][e.dataset.t]);
+  document.getElementById("langue").textContent = en ? "FR" : "EN";
+  document.title = en ? "SANS Basiques — Unbranded clothing" : "SANS Basiques — Vêtements sans marque";
+  grille.innerHTML = "";
+  for (const a of ARTICLES) {
+    const nom = en ? a.nom_en : a.nom;
+    const coul = c => (en ? COULEURS_EN : COULEURS_FR)[c] || c;
+    const choix = CHOIX[a.id];
+    const argent = n => { const s = Number.isInteger(n) ? String(n) : n.toFixed(2); return en ? `$${s}` : `${s.replace(".", ",")} $`; };
+    const carte = document.createElement("article");
+    carte.className = "carte";
+    carte.id = a.id;
+    carte.innerHTML = `
+      <button type="button" class="photo" aria-label="${en ? "Enlarge photo" : "Agrandir la photo"}"></button>
+      <div class="vignettes"></div>
+      <div class="infos">
+        <h2>${nom}</h2>
+        <p>${en ? a.texte_en : a.texte}</p>
+        <span class="prix"></span>
+        <p class="stock"><span class="barre"><i style="width:${100 * stock(a) / (PIECES[a.id] || 20)}%"></i></span>${en ? `Only ${stock(a)} left` : `Plus que ${stock(a)} disponibles`}</p>
+        ${a.formats.length > 1 ? `<div class="choix" data-k="format">${a.formats.map((f, i) => `<button type="button" data-v="${i}">${en ? f.nom_en : f.nom}</button>`).join("")}</div>` : ""}
+        <div class="libelle">${(en ? a.libelle_en : a.libelle) || (en ? "Color" : "Couleur")}</div>
+        <div class="choix" data-k="couleur">${a.couleurs.map(c => `<button type="button" data-v="${c}" aria-label="${coul(c)}"><i style="background:${TEINTE[c]}"></i>${coul(c)}</button>`).join("")}</div>
+        <div class="libelle">${en ? "Size" : "Taille"}</div>
+        <div class="choix" data-k="taille">${a.tailles.map(t => `<button type="button" data-v="${t}">${t}</button>`).join("")}</div>
+        ${guide(a, en)}
+        <button type="button" class="acheter ajouter"></button>
+        <a class="direct" rel="noopener">${OUVERT ? (en ? "Buy now" : "Acheter maintenant") : (en ? "Pre-order now" : "Précommander maintenant")}</a>
+              </div>`;
+    const bouton = carte.querySelector(".ajouter"), direct = carte.querySelector(".direct");
+    bouton.onclick = () => {  // panier Payhip ; si son script est bloqué, on va direct au paiement
+      if (window.Payhip?.Cart) Payhip.Cart.addItem({ product: a.url.split("/").pop(), targetVariant: variante(a, choix) });
+      else location.href = lienPaiement(a, choix);
+    };
+    const cadre = carte.querySelector(".photo"), vign = carte.querySelector(".vignettes");
+    const NOMS = [en ? "Front" : "Face", en ? "Back" : "Dos", en ? "Sizes" : "Tailles", en ? "More" : "Autre"], L = a.images ? a.images[a.couleurs[0]].map((_, k) => k ? 3 : 0) : a.vues === 1 ? [0, 2] : [0, 1, 2];
+    let attendue = "";
+    const montrer = () => {
+      const ps = photos(a, choix.couleur), u = ps[choix.vue];
+      vign.querySelectorAll("button").forEach((v, k) => {
+        v.classList.toggle("actif", k === choix.vue); v.setAttribute("aria-pressed", k === choix.vue);
+        v.querySelector("img").src = F(ps[k], 1);
+      });
+      if (attendue === u) return;
+      attendue = u;
+      const im = new Image();
+      im.alt = `${nom} — ${coul(choix.couleur)} — ${NOMS[L[choix.vue]]}`;
+      im.decoding = "async";
+      im.sizes = "(max-width: 700px) 90vw, 440px";
+      if (F(u) !== u) im.srcset = `${u}_s.webp 560w, ${u}.webp 1000w`;
+      im.src = F(u);
+      im.onload = () => {  // fondu : l'ancienne photo reste jusqu'à ce que la nouvelle soit prête
+        if (attendue !== u) return;
+        const vieilles = [...cadre.children];
+        cadre.appendChild(im);
+        im.offsetWidth; im.classList.add("vu");
+        setTimeout(() => vieilles.forEach(v => v.remove()), 320);
+      };
+    };
+    vign.innerHTML = L.map(n => `<button type="button"><img alt="" width="64" height="64"><span>${NOMS[n]}</span></button>`).join("");
+    vign.querySelectorAll("button").forEach((v, k) => v.onclick = () => { choix.vue = k; montrer(); });
+    vign.hidden = L.length < 2;  // une seule photo : pas de vignette inutile
+    // Glisser du doigt pour passer d'une photo à l'autre
+    let x0 = null, glisse = false;
+    cadre.onpointerdown = e => { x0 = e.clientX; glisse = false; };
+    cadre.onpointerup = e => {
+      const d = x0 === null ? 0 : e.clientX - x0; x0 = null;
+      if (Math.abs(d) < 40) return;
+      glisse = true; choix.vue = (choix.vue + (d < 0 ? 1 : -1) + L.length) % L.length; montrer();
+    };
+    cadre.onclick = () => { if (glisse) { glisse = false; return; } ouvrirZoom(photos(a, choix.couleur), choix.vue); };
+    const maj = () => {
+      carte.querySelectorAll(".choix").forEach(g => g.querySelectorAll("button").forEach(b => {
+        const on = b.dataset.v === String(choix[g.dataset.k]);
+        b.classList.toggle("actif", on); b.setAttribute("aria-pressed", on);
+      }));
+      const mix = carte.querySelector('button[data-v="Mix"]');
+      if (mix) mix.hidden = !choix.format;  // le mix n'existe qu'en pack
+      const f = a.formats[choix.format], note = en ? f.note_en : f.note;
+      carte.querySelector(".prix").innerHTML = `${argent(f.prix)}${note ? ` <small>${note}</small>` : ""}`;
+      direct.href = lienPaiement(a, choix);
+      bouton.textContent = `${OUVERT ? (en ? "Add to cart" : "Ajouter au panier") : (en ? "Pre-order" : "Précommander")}`;
+    };
+    carte.querySelectorAll(".choix").forEach(g => g.addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      choix[g.dataset.k] = g.dataset.k === "format" ? +b.dataset.v : b.dataset.v;
+      if (g.dataset.k === "format" && !choix.format && choix.couleur === "Mix") { choix.couleur = "Noir"; montrer(); }
+      if (g.dataset.k === "couleur") montrer();
+      maj();
+    }));
+    maj(); montrer();
+    grille.appendChild(carte);
+  }
+}
+document.getElementById("langue").addEventListener("click", e => {
+  e.preventDefault(); langue = langue === "en" ? "fr" : "en"; retenir(langue); afficher();
+});
+afficher();
+</script>
+</body>
+</html>
