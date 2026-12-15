@@ -93,7 +93,7 @@
   @media (prefers-reduced-motion: reduce) { *, html { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 .choix button[hidden],.vignettes[hidden]{display:none}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "name": "SANS Basiques", "url": "https://sansbasiques.github.io/", "description": "Vêtements sans marque et sans logo, livrés au Canada, aux États-Unis et en France.", "sameAs": ["https://www.instagram.com/sansbasiques/", "https://www.tiktok.com/@sansbasiques"], "makesOffer": [{"@type": "Offer", "price": "79.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Doudoune à capuche sans logo"}}, {"@type": "Offer", "price": "21.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "T-shirt épais sans logo"}}, {"@type": "Offer", "price": "21.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "T-shirt ajusté sans logo"}}, {"@type": "Offer", "price": "54.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Hoodie sans cordon sans logo"}}, {"@type": "Offer", "price": "54.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Veste zippée sans logo"}}, {"@type": "Offer", "price": "47.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Jogging large sans logo"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "name": "SANS Basiques", "url": "https://sansbasiques.github.io/", "description": "Vêtements sans marque et sans logo, livrés au Canada, aux États-Unis et en France.", "sameAs": ["https://www.instagram.com/sansbasiques/", "https://www.tiktok.com/@sansbasiques"], "makesOffer": [{"@type": "Offer", "price": "79.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Doudoune à capuche sans logo"}}, {"@type": "Offer", "price": "21.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "T-shirt épais sans logo"}}, {"@type": "Offer", "price": "21.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "T-shirt ajusté sans logo"}}, {"@type": "Offer", "price": "54.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Hoodie sans cordon sans logo"}}, {"@type": "Offer", "price": "54.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Veste zippée sans logo"}}, {"@type": "Offer", "price": "47.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Jogging large sans logo"}}, {"@type": "Offer", "price": "22.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Bas côtelés sans logo"}}]}</script>
 </head>
 <body>
 <header><span class="logo">SANS Basiques</span><nav><a href="#" class="payhip-open-cart-button" data-t="panier">Panier</a><a href="#" id="langue" aria-label="Changer de langue / Change language">EN</a></nav></header>
@@ -192,6 +192,11 @@ const ARTICLES = [
     texte_en: "Wide straight leg, elastic waist, drawstring in the same color as the pants.",
     couleurs: ["Noir", "Gris"], tailles: ["S", "M", "L"], vues: 1,
     images: { "Noir": ["img/jc_noir_0"], "Gris": ["img/jc_gris_pale_0"] } },
+  { id: "bas", pre: "bs", nom: "Bas côtelés", nom_en: "Ribbed socks", url: "https://payhip.com/b/VaeGA", formats: [{ prix: 22.99 }],
+    texte: "Paquet de 5 paires. Coton côtelé, hauteur mi-mollet, aucun logo.",
+    texte_en: "Pack of 5 pairs. Ribbed cotton, crew length, no logo.",
+    couleurs: ["Noir", "Blanc"], tailles: ["Unique"], vues: 1,
+    images: { "Noir": ["img/bs_noir_0"], "Blanc": ["img/bs_blanc_0"] } },
 ];
 // Drop : vide = ventes fermées (« Bientôt »). Mettre la date et l'heure d'ouverture, ex. "2026-12-21T18:00:00-05:00" : le site s'ouvre tout seul à cette heure.
 const DROP = "2026-12-14T00:00:00-05:00";  // date passée = ventes ouvertes, sans décompte
@@ -199,7 +204,7 @@ const OUVERT = !!DROP && Date.now() >= Date.parse(DROP);
 if (DROP && !OUVERT && Date.parse(DROP) - Date.now() < 2e9) setTimeout(() => location.reload(), Date.parse(DROP) - Date.now() + 1500);
 const PIECES = { doudoune: 10 };
 // Stock restant affiché sur chaque article : À METTRE À JOUR après chaque vente (Payhip bloque de toute façon à 0).
-const RESTANT = { tshirt: 20, ajuste: 20, hoodie: 20, veste: 20, large: 20, doudoune: 10 };
+const RESTANT = { tshirt: 20, ajuste: 20, hoodie: 20, veste: 20, large: 20, doudoune: 10, bas: 20 };
 const stock = a => RESTANT[a.id] ?? (PIECES[a.id] || 20);
 function decompte() {  // « Drop dans 6 j 23 h 59 min 12 s », sur le haut de page et sur chaque bouton
   const ms = Math.max(0, Date.parse(DROP) - Date.now()), en = document.documentElement.lang === "en";
@@ -231,7 +236,7 @@ const CLES = {
   veste: { couleur: { "Noir": "1797190519942", "Blanc": "1797190519946" }, taille: { S: "1797190534204", M: "1797190534205", L: "1797190534207" } },
   large: { couleur: { "Noir": "1797178663708", "Gris": "1797178663711" }, taille: { S: "1797178670088", M: "1797178670090", L: "1797178670092" } },
   doudoune: { couleur: { "Mat": "1797193504720", "Brillant": "1797193504733" }, taille: { S: "179718841611", M: "179718841612", L: "179718841613" } },
-  ajuste: { couleur: { "Noir": "1797178584661", "Blanc": "1797178584665" }, taille: T_("1797178599830", "1797178599832", "1797178599833", "1797178599836") },
+  ajuste: { couleur: { "Noir": "1797178584661", "Blanc": "1797178584665" }, taille: T_("1797178599830", "1797178599832", "1797178599833", "1797178599836") },  bas: { couleur: { "Noir": "179731745700", "Blanc": "179731745701" }, taille: {} },
 };
 function variante(a, choix) {
   const k = CLES[a.id];
@@ -247,7 +252,7 @@ const photos = (a, c) => a.images?.[c] ? a.images[c] : [`img/${a.pre}_${SLUG(c)}
 const lire = () => { try { return localStorage.getItem("langue"); } catch { return null; } };  // navigation privée : pas de plantage
 const retenir = v => { try { localStorage.setItem("langue", v); } catch {} };
 const CHOIX = {};  // gardé quand on change de langue
-ARTICLES.forEach(a => CHOIX[a.id] = { couleur: a.couleurs[0], taille: a.tailles[1], format: 0, vue: 0 });
+ARTICLES.forEach(a => CHOIX[a.id] = { couleur: a.couleurs[0], taille: a.tailles[1] ?? a.tailles[0], format: 0, vue: 0 });
 
 let langue = ["fr", "en"].includes(lire()) ? lire() : ((navigator.language || "fr").startsWith("fr") ? "fr" : "en");
 const grille = document.getElementById("collection");
@@ -302,7 +307,7 @@ function afficher() {
         <div class="libelle">${(en ? a.libelle_en : a.libelle) || (en ? "Color" : "Couleur")}</div>
         <div class="choix" data-k="couleur">${a.couleurs.map(c => `<button type="button" data-v="${c}" aria-label="${coul(c)}"><i style="background:${TEINTE[c]}"></i>${coul(c)}</button>`).join("")}</div>
         <div class="libelle">${en ? "Size" : "Taille"}</div>
-        <div class="choix" data-k="taille">${a.tailles.map(t => `<button type="button" data-v="${t}">${t}</button>`).join("")}</div>
+        <div class="choix" data-k="taille">${a.tailles.map(t => `<button type="button" data-v="${t}">${t === "Unique" ? (en ? "One size" : "Taille unique") : t}</button>`).join("")}</div>
         ${guide(a, en)}
         <button type="button" class="acheter ajouter"></button>
         <a class="direct" rel="noopener">${OUVERT ? (en ? "Buy now" : "Acheter maintenant") : (en ? "Pre-order now" : "Précommander maintenant")}</a>
