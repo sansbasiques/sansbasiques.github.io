@@ -209,7 +209,7 @@ const OUVERT = !!DROP && Date.now() >= Date.parse(DROP);
 if (DROP && !OUVERT && Date.parse(DROP) - Date.now() < 2e9) setTimeout(() => location.reload(), Date.parse(DROP) - Date.now() + 1500);
 const PIECES = { doudoune: 10 };
 // Stock restant affiché sur chaque article : À METTRE À JOUR après chaque vente (Payhip bloque de toute façon à 0).
-const RESTANT = { tshirt: 20, ajuste: 20, hoodie: 20, veste: 20, large: 20, doudoune: 10, bas: 20 };
+const RESTANT = { tshirt: 20, ajuste: 20, debardeur: 20, hoodie: 20, veste: 20, large: 20, doudoune: 10, bas: 20 };
 const stock = a => RESTANT[a.id] ?? (PIECES[a.id] || 20);
 function decompte() {  // « Drop dans 6 j 23 h 59 min 12 s », sur le haut de page et sur chaque bouton
   const ms = Math.max(0, Date.parse(DROP) - Date.now()), en = document.documentElement.lang === "en";
@@ -242,6 +242,7 @@ const CLES = {
   large: { couleur: { "Noir": "1797178663708", "Gris": "1797178663711" }, taille: { S: "1797178670088", M: "1797178670090", L: "1797178670092" } },
   doudoune: { couleur: { "Mat": "1797193504720", "Brillant": "1797193504733" }, taille: { S: "179718841611", M: "179718841612", L: "179718841613" } },
   ajuste: { couleur: { "Noir": "1797178584661", "Blanc": "1797178584665" }, taille: T_("1797178599830", "1797178599832", "1797178599833", "1797178599836") },  bas: { couleur: { "Noir": "179731745700", "Blanc": "179731745701" }, taille: {} },
+  debardeur: { couleur: { "Noir": "179739141700", "Blanc": "179739141701" }, taille: T_("179739141710", "179739141711", "179739141712", "179739141713") },
 };
 function variante(a, choix) {
   const k = CLES[a.id];
