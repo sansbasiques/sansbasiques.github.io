@@ -93,7 +93,7 @@
   @media (prefers-reduced-motion: reduce) { *, html { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 .choix button[hidden],.vignettes[hidden]{display:none}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "name": "SANS Basiques", "url": "https://sansbasiques.github.io/", "description": "Vêtements sans marque et sans logo, livrés au Canada, aux États-Unis et en France.", "sameAs": ["https://www.instagram.com/sansbasiques/", "https://www.tiktok.com/@sansbasiques"], "makesOffer": [{"@type": "Offer", "price": "79.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Doudoune à capuche sans logo"}}, {"@type": "Offer", "price": "21.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "T-shirt épais sans logo"}}, {"@type": "Offer", "price": "21.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "T-shirt ajusté sans logo"}}, {"@type": "Offer", "price": "24.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Débardeur côtelé sans logo"}}, {"@type": "Offer", "price": "54.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Hoodie sans cordon sans logo"}}, {"@type": "Offer", "price": "54.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Veste zippée sans logo"}}, {"@type": "Offer", "price": "47.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Jogging large sans logo"}}, {"@type": "Offer", "price": "16.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Bas épais sans logo"}}, {"@type": "Offer", "price": "26.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "T-shirt manches longues sans logo"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "name": "SANS Basiques", "url": "https://sansbasiques.github.io/", "description": "Vêtements sans marque et sans logo, livrés au Canada, aux États-Unis et en France.", "sameAs": ["https://www.instagram.com/sansbasiques/", "https://www.tiktok.com/@sansbasiques"], "makesOffer": [{"@type": "Offer", "price": "79.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Doudoune à capuche sans logo"}}, {"@type": "Offer", "price": "24.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "T-shirt épais sans logo"}}, {"@type": "Offer", "price": "21.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "T-shirt ajusté sans logo"}}, {"@type": "Offer", "price": "24.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Débardeur côtelé sans logo"}}, {"@type": "Offer", "price": "54.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Hoodie sans cordon sans logo"}}, {"@type": "Offer", "price": "54.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Veste zippée sans logo"}}, {"@type": "Offer", "price": "47.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Jogging large sans logo"}}, {"@type": "Offer", "price": "16.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Bas épais sans logo"}}, {"@type": "Offer", "price": "26.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "T-shirt manches longues sans logo"}}]}</script>
 </head>
 <body>
 <header><span class="logo">SANS Basiques</span><nav><a href="#" class="payhip-open-cart-button" data-t="panier">Panier</a><a href="#" id="langue" aria-label="Changer de langue / Change language">EN</a></nav></header>
@@ -167,11 +167,11 @@ const ARTICLES = [
     couleurs: ["Mat", "Brillant"], tailles: ["S", "M", "L"], vues: 1,
     images: { "Mat": ["img/dm_mat_cap"], "Brillant": ["img/dm_brillant_cap"] } },
   { id: "tshirt", pre: "ep", nom: "T-shirt épais", nom_en: "Heavyweight tee", url: "https://payhip.com/b/TxCWI",
-    formats: [{ nom: "1 t-shirt", nom_en: "1 tee", prix: 21.99 }],
-    texte: "<b>100 % coton, 230 g.</b> Épais, coupe carrée.",
-    texte_en: "<b>100% cotton, 230 g.</b> Heavy, boxy fit.",
+    formats: [{ nom: "1 t-shirt", nom_en: "1 tee", prix: 24.99 }],
+    texte: "<b>100 % coton, 300 g.</b> Très épais, coupe carrée, épaules tombantes.",
+    texte_en: "<b>100% cotton, 300 g.</b> Extra heavy, boxy fit, dropped shoulders.",
     couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L", "XL"], vues: 1,
-    images: { "Noir": ["img/ep_noir_0"], "Blanc": ["img/ep_blanc_0"] } },
+    images: { "Noir": ["img/e3_noir_0", "img/e3_noir_1"], "Blanc": ["img/e3_blanc_0", "img/e3_blanc_1"] } },
   { id: "ajuste", pre: "ta", nom: "T-shirt ajusté", nom_en: "Fitted tee", url: "https://payhip.com/b/6y1HW", formats: [{ prix: 21.99 }],
     texte: "<b>100 % coton.</b> Près du corps, bas droit.",
     texte_en: "<b>100% cotton.</b> Close fit, straight hem.",
@@ -227,7 +227,7 @@ if (!OUVERT) { setInterval(decompte, 1000); addEventListener("DOMContentLoaded",
 // Guide des tailles en cm, d'après les fiches des fabricants (selon la taille réellement commandée pour chaque lettre).
 const POITRINE = ["Poitrine (tour)", "Longueur"], POITRINE_EN = ["Chest (around)", "Length"];
 const GUIDES = {
-  tshirt: [{ lignes: [["S", 100, 68], ["M", 104, 70], ["L", 108, 72], ["XL", 112, 74]] }],
+  tshirt: [{ lignes: [["S", 104, 68], ["M", 108, 70], ["L", 112, 72], ["XL", 116, 74]] }],
   ajuste: [{ lignes: [["S", 96, 66], ["M", 100, 68], ["L", 104, 70], ["XL", 108, 72]] }],
   hoodie: [{ lignes: [["S", 107, 64], ["M", 113, 67], ["L", 119, 70], ["XL", 125, 73]] }],
   veste: [{ lignes: [["S", 118, 66], ["M", 128, 70], ["L", 138, 74]] }],
