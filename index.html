@@ -211,5 +211,13 @@ function afficher() {
 document.getElementById("langue").onclick = e => { e.preventDefault(); langue = langue === "en" ? "fr" : "en"; try { localStorage.setItem("langue", langue); } catch {} afficher(); };
 afficher();
 </script>
+<script>
+/* Compteur de visites anonyme (18/12) : un simple nombre, aucun témoin, rien d'enregistré dans le navigateur. */
+(function () {
+  var r = document.referrer || "", s = /tiktok/.test(r) ? "tiktok" : /instagram/.test(r) ? "instagram" : /facebook|fb\./.test(r) ? "facebook" : /youtu/.test(r) ? "youtube" : "autre";
+  var d = new Date(), j = "j-" + d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  ["total", j, "src-" + s].forEach(function (k) { fetch("https://abacus.jasoncameron.dev/hit/sansbasiques/" + k, { credentials: "omit", keepalive: true }).catch(function () {}); });
+})();
+</script>
 </body>
 </html>
