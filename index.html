@@ -71,7 +71,7 @@
   #payhip-cart-iframe { filter: grayscale(1) brightness(.8) contrast(3) !important; }
   @media (max-width: 520px) { nav { gap: 16px; } .intro { padding: 36px 5vw 28px; } .grille { gap: 40px; } }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "name": "SANS Basiques", "url": "https://sansbasiques.github.io/", "description": "Vêtements unis, sans logo, livrés au Canada, aux États-Unis et en France.", "sameAs": ["https://www.instagram.com/sansbasiques/", "https://www.tiktok.com/@sansbasiques"], "makesOffer": [{"@type": "Offer", "price": "94.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Doudoune à capuche sans logo"}}, {"@type": "Offer", "price": "55.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Hoodie sans logo"}}, {"@type": "Offer", "price": "56.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Veste zippée sans logo"}}, {"@type": "Offer", "price": "25.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "T-shirt ajusté sans logo"}}, {"@type": "Offer", "price": "44.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Débardeur sans logo"}}, {"@type": "Offer", "price": "21.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Bas épais, paquet de 3 sans logo"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "name": "SANS Basiques", "url": "https://sansbasiques.github.io/", "description": "Vêtements unis, sans logo, livrés au Canada, aux États-Unis et en France.", "sameAs": ["https://www.instagram.com/sansbasiques/", "https://www.tiktok.com/@sansbasiques"], "makesOffer": [{"@type": "Offer", "price": "94.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Doudoune à capuche sans logo"}}, {"@type": "Offer", "price": "55.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Hoodie sans logo"}}, {"@type": "Offer", "price": "56.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Veste zippée sans logo"}}, {"@type": "Offer", "price": "25.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "T-shirt ajusté sans logo"}}, {"@type": "Offer", "price": "26.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Débardeur sans logo"}}, {"@type": "Offer", "price": "21.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Bas épais, paquet de 3 sans logo"}}]}</script>
 </head>
 <body>
 <header><a class="marque" href="#">SANS</a><nav><a href="#aide" data-t="nav_aide">Aide</a><a href="#" id="langue" lang="en" aria-label="English">EN</a><a href="#" class="payhip-open-cart-button" data-t="panier">Panier</a></nav></header>
@@ -118,9 +118,9 @@ const ARTICLES = [
   { id: "ajuste", nom: "T-shirt ajusté", nom_en: "Fitted tee", url: "https://payhip.com/b/6y1HW", prix: 25.99,
     couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L", "XL"], compo: "100 % coton", compo_en: "100% cotton",
     images: { "Noir": "img/tb_noir_0", "Blanc": "img/tb_blanc_0" } },
-  { id: "debardeur", nom: "Débardeur", nom_en: "Tank top", url: "https://payhip.com/b/wyS8Z", prix: 44.99,
-    couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L", "XL"], compo: "100 % coton, jersey lisse 250 g/m²", compo_en: "100% cotton, smooth 250 gsm jersey",
-    images: { "Noir": "img/dbd_noir_0", "Blanc": "img/dbd_blanc_0" } },
+  { id: "debardeur", nom: "Débardeur", nom_en: "Tank top", url: "https://payhip.com/b/wyS8Z", prix: 26.99,
+    couleurs: ["Noir", "Blanc"], tailles: ["S", "M"], compo: "Coton (95 % ou plus) et élasthanne, jersey lisse 260 g/m²", compo_en: "Cotton (95% or more) and elastane, smooth 260 gsm jersey",
+    images: { "Noir": "img/dbt_noir_0", "Blanc": "img/dbt_blanc_0" } },
   { id: "bas", nom: "Bas épais, paquet de 3", nom_en: "Thick socks, 3 pairs", url: "https://payhip.com/b/VaeGA", prix: 21.99,
     couleurs: ["Noir", "Blanc"], tailles: ["Unique"], compo: "100 % coton", compo_en: "100% cotton",
     images: { "Noir": "img/bs_noir_0", "Blanc": "img/bs_blanc_0" } },
@@ -135,7 +135,7 @@ const GUIDES = {
   hoodie: [{ lignes: [["S", 107, 64], ["M", 113, 67], ["L", 119, 70], ["XL", 125, 73]] }],
   veste: [{ lignes: [["S", 118, 66], ["M", 128, 70], ["L", 138, 74]] }],
   doudoune: [{ lignes: [["S", 114, 70], ["M", 118, 71], ["L", 122, 72], ["XL", "n. d.", "n. d."]], note: "XL : 4XL du fabricant, mesures non fournies.", note_en: "XL: maker's 4XL, measurements not provided." }],
-  debardeur: [{ tete: ["Poids conseillé (kg)", ""], tete_en: ["Suggested weight (kg)", ""], brut: true, lignes: [["S", "55-63", ""], ["M", "63-73", ""], ["L", "73-80", ""], ["XL", "80-88", ""]] }],
+  debardeur: [{ lignes: [["S", 79, 59], ["M", 83, 61]], note: "Coupe ajustée et extensible : tour de poitrine du vêtement à plat ×2. S : environ 1,70 m ; M : environ 1,75 m.", note_en: "Fitted, stretchy cut: garment chest measured flat ×2. S: about 5'7\"; M: about 5'9\"." }],
 };
 // Références des options sur Payhip : le bouton ouvre le paiement avec la variante déjà choisie.
 const T_ = (s, m, l, xl) => ({ S: s, M: m, L: l, XL: xl });
