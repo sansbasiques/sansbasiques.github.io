@@ -7,7 +7,7 @@
 <meta name="description" content="Doudounes, hoodies, vestes, joggings, t-shirts et bas unis, sans logo. Livraison au Canada, aux États-Unis et en France.">
 <meta property="og:title" content="SANS Basiques">
 <meta property="og:description" content="Vêtements unis, sans logo.">
-<meta property="og:image" content="https://sansbasiques.github.io/img/hc_noir_0.jpg">
+<meta property="og:image" content="https://sansbasiques.github.io/img/ho_noir_0.jpg">
 <meta property="og:url" content="https://sansbasiques.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CA">
@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://sansbasiques.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23000%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2252%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22%3ES%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="img/dm_brillant_cap_s.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/dy_brillant_0_s.webp" fetchpriority="high">
 <style>
   :root { --n: #000; --g: #666; --l: #e5e5e5; --f: #f5f5f5; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,7 +34,11 @@
   .intro { padding: 56px 5vw 40px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
   .intro h1 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 500; letter-spacing: -.015em; line-height: 1.1; }
   .intro p { font-size: 13px; color: var(--g); max-width: 360px; }
-  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 48px 24px; padding: 0 5vw 80px; }
+  .grille { display: grid; grid-template-columns: repeat(12, 1fr); gap: 56px 24px; padding: 0 5vw 88px; }
+  .grille article { grid-column: span 3; min-width: 0; display: flex; flex-direction: column; }
+  .grille article:nth-child(-n+3) { grid-column: span 4; }
+  @media (max-width: 1099px) { .grille article, .grille article:nth-child(-n+3) { grid-column: span 6; }
+    .grille article:last-child:nth-child(odd) { grid-column: 1 / -1; } .grille article:last-child:nth-child(odd) .photo { aspect-ratio: 2; } .grille article:last-child:nth-child(odd) .photo img { object-fit: contain; } }
   .photo { display: block; width: 100%; aspect-ratio: 1; background: var(--f); border: 0; padding: 0; cursor: zoom-in; position: relative; overflow: hidden; }
   .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
   .ligne1 { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 15px; }
@@ -45,7 +49,7 @@
   .choix button { min-width: 44px; height: 40px; padding: 0 12px; border: 1px solid var(--l); background: #fff; color: var(--n); font: inherit; font-size: 13px; cursor: pointer; }
   .choix button:hover { border-color: var(--n); }
   .choix button.actif { border-color: var(--n); background: var(--n); color: #fff; }
-  .actions { display: flex; gap: 8px; margin-top: 14px; }
+  .actions { display: flex; gap: 8px; margin-top: auto; padding-top: 14px; }
   .ajouter { flex: 1; height: 46px; border: 0; background: var(--n); color: #fff; font: inherit; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
   .ajouter:hover { opacity: .85; }
   .choix button:disabled, .ajouter:disabled { opacity: .35; cursor: not-allowed; text-decoration: line-through; }
@@ -69,9 +73,9 @@
   /* Panier Payhip (iframes) : en noir et blanc */
   #payhip-cart-launcher-icon-iframe, #payhip-cart-launcher-badge-iframe { filter: grayscale(1) brightness(.7) contrast(40) !important; }
   #payhip-cart-iframe { filter: grayscale(1) brightness(.8) contrast(3) !important; }
-  @media (max-width: 520px) { nav { gap: 16px; } .intro { padding: 36px 5vw 28px; } .grille { gap: 40px; } }
+  @media (max-width: 520px) { nav { gap: 16px; } .intro { padding: 36px 5vw 28px; } .grille { grid-template-columns: 100%; gap: 40px 0; } .grille article, .grille article:nth-child(-n+3), .grille article:last-child:nth-child(odd) { grid-column: 1 / -1; } .grille article:last-child:nth-child(odd) .photo { aspect-ratio: 1; } }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "name": "SANS Basiques", "url": "https://sansbasiques.github.io/", "description": "Vêtements unis, sans logo, livrés au Canada, aux États-Unis et en France.", "sameAs": ["https://www.instagram.com/sansbasiques/", "https://www.tiktok.com/@sansbasiques"], "makesOffer": [{"@type": "Offer", "price": "94.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Doudoune à capuche sans logo"}}, {"@type": "Offer", "price": "55.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Hoodie sans logo"}}, {"@type": "Offer", "price": "56.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Veste zippée sans logo"}}, {"@type": "Offer", "price": "25.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "T-shirt ajusté sans logo"}}, {"@type": "Offer", "price": "26.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Débardeur sans logo"}}, {"@type": "Offer", "price": "21.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Bas épais, paquet de 3 sans logo"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "name": "SANS Basiques", "url": "https://sansbasiques.github.io/", "description": "Vêtements unis, sans logo, livrés au Canada, aux États-Unis et en France.", "sameAs": ["https://www.instagram.com/sansbasiques/", "https://www.tiktok.com/@sansbasiques"], "makesOffer": [{"@type": "Offer", "price": "55.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Doudoune à capuche sans logo"}}, {"@type": "Offer", "price": "48.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Hoodie sans logo"}}, {"@type": "Offer", "price": "41.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Jogging large sans logo"}}, {"@type": "Offer", "price": "56.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Veste zippée sans logo"}}, {"@type": "Offer", "price": "25.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "T-shirt ajusté sans logo"}}, {"@type": "Offer", "price": "26.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Débardeur sans logo"}}, {"@type": "Offer", "price": "21.99", "priceCurrency": "USD", "itemOffered": {"@type": "Product", "name": "Bas épais, paquet de 3 sans logo"}}]}</script>
 </head>
 <body>
 <header><a class="marque" href="#">SANS</a><nav><a href="#aide" data-t="nav_aide">Aide</a><a href="#" id="langue" lang="en" aria-label="English">EN</a><a href="#" class="payhip-open-cart-button" data-t="panier">Panier</a></nav></header>
@@ -101,26 +105,25 @@ const LIVRAISON = { prix: 5.99, gratuite: 50 };  // mêmes valeurs que le profil
 // Un seul endroit à modifier : les articles. Photos : img/<fichier>(.webp / _s.webp / .jpg), photo de face sur fond blanc.
 // compo = composition exacte selon la fiche du fabricant (Loi sur l'étiquetage des textiles) ; origine = pays de fabrication.
 const ARTICLES = [
-  { id: "doudoune", nom: "Doudoune à capuche", nom_en: "Hooded puffer jacket", url: "https://payhip.com/b/VNlA2", prix: 94.99,
+  { id: "doudoune", nom: "Doudoune à capuche", nom_en: "Hooded puffer jacket", url: "https://payhip.com/b/VNlA2", prix: 55.99,
     couleurs: ["Brillant"], tailles: ["S", "M", "L", "XL"],
-    compo: "Garnissage : 80 % duvet de canard blanc, capuche amovible", compo_en: "Fill: 80% white duck down, detachable hood",
-    images: { "Brillant": "img/dm_brillant_cap" } },
-  { id: "hoodie", nom: "Hoodie", nom_en: "Hoodie", url: "https://payhip.com/b/3MbUn", prix: 55.99,
-    couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L", "XL"], compo: "100 % coton, 480 g/m²", compo_en: "100% cotton, 480 gsm",
-    images: { "Noir": "img/hc_noir_0", "Blanc": "img/hc_blanc_0" } },
+    compo: "Garnissage synthétique, nylon et polyester", compo_en: "Synthetic fill, nylon and polyester",
+    images: { "Brillant": "img/dy_brillant_0" } },
+  { id: "hoodie", nom: "Hoodie", nom_en: "Hoodie", url: "https://payhip.com/b/3MbUn", prix: 48.99,
+    couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L", "XL"], compo: "85 % coton, 15 % polyester, 400 g/m²", compo_en: "85% cotton, 15% polyester, 400 gsm",
+    images: { "Noir": "img/ho_noir_0", "Blanc": "img/ho_blanc_0" } },
+  { id: "large", nom: "Jogging large", nom_en: "Wide sweatpants", url: "https://payhip.com/b/SVMjH", prix: 41.99,
+    couleurs: ["Noir", "Gris"], tailles: ["S", "M", "L", "XL"], compo: "85 % coton, 15 % polyester, 420 g/m²", compo_en: "85% cotton, 15% polyester, 420 gsm",
+    images: { "Noir": "img/jl_noir_0", "Gris": "img/jl_gris_0" } },
   { id: "veste", nom: "Veste zippée", nom_en: "Zip hoodie", url: "https://payhip.com/b/BG87O", prix: 56.99,
     couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L"], compo: "100 % coton, 600 g/m²", compo_en: "100% cotton, 600 gsm",
     images: { "Noir": "img/vy_noir_0", "Blanc": "img/vy_blanc_0" } },
-  { id: "large", nom: "Jogging large", nom_en: "Wide sweatpants", url: "https://payhip.com/b/SVMjH", prix: 0,
-    indispo: { fr: "Bientôt : nouvelle version en coton (noir, blanc, gris).", en: "Coming soon: new cotton version (black, white, grey)." },
-    couleurs: ["Noir"], tailles: [], compo: "", compo_en: "",
-    images: { "Noir": "img/jc_noir_0" } },
   { id: "ajuste", nom: "T-shirt ajusté", nom_en: "Fitted tee", url: "https://payhip.com/b/6y1HW", prix: 25.99,
     couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L", "XL"], compo: "100 % coton", compo_en: "100% cotton",
     images: { "Noir": "img/tb_noir_0", "Blanc": "img/tb_blanc_0" } },
   { id: "debardeur", nom: "Débardeur", nom_en: "Tank top", url: "https://payhip.com/b/wyS8Z", prix: 26.99,
-    couleurs: ["Noir", "Blanc"], tailles: ["S", "M"], compo: "Coton (95 % ou plus) et élasthanne, jersey lisse 260 g/m²", compo_en: "Cotton (95% or more) and elastane, smooth 260 gsm jersey",
-    images: { "Noir": "img/dbt_noir_0", "Blanc": "img/dbt_blanc_0" } },
+    couleurs: ["Noir", "Blanc"], tailles: ["S", "M"], compo: "Coton (95 % ou plus) et élasthanne, 260 g/m²", compo_en: "Cotton (95% or more) and elastane, 260 gsm",
+    images: { "Noir": "img/dbg_noir_0", "Blanc": "img/dbg_blanc_0" } },
   { id: "bas", nom: "Bas épais, paquet de 3", nom_en: "Thick socks, 3 pairs", url: "https://payhip.com/b/VaeGA", prix: 21.99,
     couleurs: ["Noir", "Blanc"], tailles: ["Unique"], compo: "100 % coton", compo_en: "100% cotton",
     images: { "Noir": "img/bs_noir_0", "Blanc": "img/bs_blanc_0" } },
@@ -132,9 +135,10 @@ const ORIGINE = "Fabriqué en Chine", ORIGINE_EN = "Made in China";
 // Guides des tailles en cm, d'après les fiches des fabricants (taille réellement commandée pour chaque lettre).
 const GUIDES = {
   ajuste: [{ lignes: [["S", 96, 66], ["M", 100, 68], ["L", 104, 70], ["XL", 108, 72]] }],
-  hoodie: [{ lignes: [["S", 107, 64], ["M", 113, 67], ["L", 119, 70], ["XL", 125, 73]] }],
+  hoodie: [{ lignes: [["S", 120, 68], ["M", 124, 70], ["L", 128, 72], ["XL", 132, 74]] }],
+  large: [{ tete: ["Hanches", "Longueur"], tete_en: ["Hips", "Length"], lignes: [["S", 106, 102], ["M", 110, 103], ["L", 114, 104], ["XL", 118, 105]], note: "Taille élastique avec cordon, au repos : S 74 cm, M 78 cm, L 82 cm, XL 86 cm.", note_en: "Elastic waist with drawstring, relaxed: S 29 in, M 31 in, L 32 in, XL 34 in." }],
   veste: [{ lignes: [["S", 118, 66], ["M", 128, 70], ["L", 138, 74]] }],
-  doudoune: [{ lignes: [["S", 114, 70], ["M", 118, 71], ["L", 122, 72], ["XL", "n. d.", "n. d."]], note: "XL : 4XL du fabricant, mesures non fournies.", note_en: "XL: maker's 4XL, measurements not provided." }],
+  doudoune: [{ lignes: [["S", 118, 68], ["M", 122, 69], ["L", 126, 70], ["XL", 130, 71]], note: "Manches : S 64 cm, M 65 cm, L 66 cm, XL 67 cm.", note_en: "Sleeves: S 25.2 in, M 25.6 in, L 26 in, XL 26.4 in." }],
   debardeur: [{ lignes: [["S", 79, 59], ["M", 83, 61]], note: "Coupe ajustée et extensible : tour de poitrine du vêtement à plat ×2. S : environ 1,70 m ; M : environ 1,75 m.", note_en: "Fitted, stretchy cut: garment chest measured flat ×2. S: about 5'7\"; M: about 5'9\"." }],
 };
 // Références des options sur Payhip : le bouton ouvre le paiement avec la variante déjà choisie.
@@ -142,7 +146,7 @@ const T_ = (s, m, l, xl) => ({ S: s, M: m, L: l, XL: xl });
 const CLES = {
   hoodie: { couleur: { "Noir": "179678076410", "Blanc": "1797190428830" }, taille: T_("179678076420", "179678076421", "179678076422", "179678076423") },
   veste: { couleur: { "Noir": "1797190519942", "Blanc": "1797190519946" }, taille: { S: "1797190534204", M: "1797190534205", L: "1797190534207" } },
-  large: { couleur: { "Noir": "1797178663708", "Gris": "1797178663711" }, taille: { S: "1797178670088", M: "1797178670090", L: "1797178670092" } },
+  large: { couleur: { "Noir": "1797178663708", "Gris": "1797178663711" }, taille: T_("1797178670088", "1797178670090", "1797178670092", "1797709830896") },
   doudoune: { couleur: { "Brillant": "1797193504733" }, taille: T_("179718841611", "179718841612", "179718841613", "1797610125692") },
   ajuste: { couleur: { "Noir": "1797178584661", "Blanc": "1797178584665" }, taille: T_("1797178599830", "1797178599832", "1797178599833", "1797178599836") },
   bas: { couleur: { "Noir": "179731745700", "Blanc": "179731745701" }, taille: {} },
@@ -191,7 +195,7 @@ function afficher() {
   ARTICLES.forEach((a, rang) => {
     const c = CHOIX[a.id], nom = en ? a.nom_en : a.nom, coul = x => COUL[L][x] || x;
     const el = document.createElement("article"); el.id = a.id;
-    el.innerHTML = `<button type="button" class="photo" aria-label="${en ? "Enlarge" : "Agrandir"}"><img width="1000" height="1000" ${rang < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" sizes="(max-width: 760px) 90vw, 33vw"></button>
+    el.innerHTML = `<button type="button" class="photo" aria-label="${en ? "Enlarge" : "Agrandir"}"><img width="1000" height="1000" ${rang < 3 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" sizes="(max-width: 520px) 90vw, (max-width: 1099px) 45vw, 31vw"></button>
       <div class="ligne1"><h2>${nom}</h2><span>${a.indispo ? (en ? "Coming soon" : "Bientôt") : argent(a.prix, en)}</span></div>
       <p class="fiche"></p>
       <div class="choix" data-k="couleur" role="group" aria-label="${en ? "Colour" : "Couleur"}">${a.couleurs.map(x => `<button type="button" data-v="${x}">${coul(x)}</button>`).join("")}</div>
