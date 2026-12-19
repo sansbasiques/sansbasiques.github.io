@@ -111,9 +111,9 @@
 
 
 <section class="aide" id="aide">
-  <div><h2 data-t="a1t">Livraison</h2><p data-t="a1">Expédié directement de l'atelier en Chine : 10 à 20 jours ouvrables. Commande passée maintenant : livraison après les Fêtes, début janvier. 5,99 $ US, gratuite dès 50 $ US d'achat. Numéro de suivi par courriel. Colis perdu : on le renvoie ou on te rembourse.</p></div>
+  <div><h2 data-t="a1t">Livraison</h2><p data-t="a1">Vêtements fabriqués en Chine et expédiés directement de l'atelier : 10 à 20 jours ouvrables. Commande passée maintenant : livraison après les Fêtes, début janvier. 5,99 $ US, gratuite dès 50 $ US d'achat. Numéro de suivi par courriel. Colis perdu : on le renvoie ou on te rembourse.</p></div>
   <div><h2 data-t="a2t">Retours</h2><p data-t="a2">Article abîmé, défectueux ou différent de la commande : écris-nous dans les 30 jours avec une photo, on le remplace ou on te rembourse, sans frais. Pas d'échange de taille pour l'instant. <a href="conditions.html">Conditions de vente</a></p></div>
-  <div><h2 data-t="a3t">Tailles</h2><p data-t="a3">Guides en centimètres et en pouces sous les articles. Pas de guide ? Écris-nous. Mesure à plat un vêtement que tu portes déjà et compare. Entre deux tailles, prends la plus grande.</p></div>
+  <div><h2 data-t="a3t">Tailles</h2><p data-t="a3">Guides en centimètres et en pouces sous les articles. Mesure à plat un vêtement que tu portes déjà et compare. Entre deux tailles, prends la plus grande.</p></div>
   <div><h2 data-t="a4t">Contact</h2><p data-t="a4"><a href="mailto:kinda.useful.sans@gmail.com">kinda.useful.sans@gmail.com</a><br>Réponse en moins de 48 h.</p></div>
 </section>
 </main>
@@ -131,11 +131,11 @@ const T = {
     sous: "Plain basics in black, white and grey. You pay for the clothes, not a name on your chest.",
     livr: "Shipping US$5.99 to Canada, the US and France, free over US$50. Taxes shown before payment.",
     a1t: "Shipping",
-    a1: `Ships directly from the workshop in China: 10 to 20 business days. Ordered now: delivered after the holidays, in early January. US$5.99, free over US$50. Tracking number by email. Lost parcel: we resend it or refund you.`,
+    a1: `Clothes made in China, shipped directly from the workshop: 10 to 20 business days. Ordered now: delivered after the holidays, in early January. US$5.99, free over US$50. Tracking number by email. Lost parcel: we resend it or refund you.`,
     a2t: "Returns",
     a2: 'Damaged, defective or wrong item: email us within 30 days with a photo and we replace or refund it at no cost. No size exchanges for now. <a href="conditions.html#en">Terms of sale</a>',
     a3t: "Sizes",
-    a3: "Size guides in centimetres and inches are under the items. No guide? Email us. Lay a piece you already wear flat, measure it and compare. Between two sizes, size up.",
+    a3: "Size guides in centimetres and inches are under the items. Lay a piece you already wear flat, measure it and compare. Between two sizes, size up.",
     a4t: "Contact",
     a4: '<a href="mailto:kinda.useful.sans@gmail.com">kinda.useful.sans@gmail.com</a><br>Reply within 48 hours.',
     f1: "Terms of sale",
@@ -155,55 +155,43 @@ const TEINTE = { "Mat": "#1c1c1c", "Brillant": "linear-gradient(135deg,#000 35%,
 // Prix en dollars US (les mêmes que sur Payhip), affichés « $ US ».
 const ARTICLES = [
   { id: "doudoune", compo: "100 % polyester, garnissage synthétique", compo_en: "100% polyester, synthetic fill", pre: "dm", nom: "Doudoune à capuche", nom_en: "Hooded puffer", url: "https://payhip.com/b/VNlA2", formats: [{ prix: 49.99 }], prix_couleur: { "Brillant": 74.99 },
-    texte: "<b>Noir mat ou noir brillant.</b> Courte, à capuche, polyester, garnissage synthétique.",
-    texte_en: "<b>Matte or glossy black.</b> Short, hooded, polyester, synthetic fill.",
+    texte: "100 % polyester, garnissage synthétique.",
+    texte_en: "100% polyester, synthetic fill.",
     libelle: "Version", libelle_en: "Finish",
     couleurs: ["Mat", "Brillant"], tailles: ["S", "M", "L", "XL"], vues: 1,
     images: { "Mat": ["img/dm_mat_cap"], "Brillant": ["img/dw_brillant_0"] } },
-  { id: "tshirt", compo: "100 % coton, 300 g", compo_en: "100% cotton, 300 g", pre: "ep", nom: "T-shirt épais", nom_en: "Heavyweight tee", url: "https://payhip.com/b/TxCWI",
-    formats: [{ nom: "1 t-shirt", nom_en: "1 tee", prix: 24.99 }],
-    texte: "<b>100 % coton, 300 g.</b> Très épais, coupe carrée, épaules tombantes.",
-    texte_en: "<b>100% cotton, 300 g.</b> Extra heavy, boxy fit, dropped shoulders.",
-    couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L", "XL"], vues: 1,
-    images: { "Noir": ["img/e3_noir_0", "img/e3_noir_1"], "Blanc": ["img/e3_blanc_0", "img/e3_blanc_1"] } },
   { id: "ajuste", compo: "100 % coton", compo_en: "100% cotton", pre: "ta", nom: "T-shirt ajusté", nom_en: "Fitted tee", url: "https://payhip.com/b/6y1HW", formats: [{ prix: 25.99 }],
-    texte: "<b>100 % coton.</b> Près du corps, bas droit.",
-    texte_en: "<b>100% cotton.</b> Close fit, straight hem.",
+    texte: "100 % coton, près du corps.",
+    texte_en: "100% cotton, close fit.",
     couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L", "XL"], vues: 1,
     images: { "Noir": ["img/tb_noir_0"], "Blanc": ["img/tb_blanc_0"] } },
   { id: "debardeur", compo: "100 % coton", compo_en: "100% cotton", pre: "db", nom: "Débardeur", nom_en: "Tank top", url: "https://payhip.com/b/wyS8Z", formats: [{ prix: 25.99 }],
-    texte: "<b>100 % coton.</b> Tissu lisse et léger, col rond, bretelles moyennes.",
-    texte_en: "<b>100% cotton.</b> Smooth, light fabric, round neck, medium straps.",
+    texte: "100 % coton, léger et ajusté.",
+    texte_en: "100% cotton, light and fitted.",
     couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L"], vues: 1,
     images: { "Noir": ["img/dr_noir_0"], "Blanc": ["img/dr_blanc_0"] } },
   { id: "hoodie", compo: "100 % coton, 480 g", compo_en: "100% cotton, 480 g", pre: "hs", nom: "Hoodie sans cordon", nom_en: "No-drawstring hoodie", url: "https://payhip.com/b/3MbUn", formats: [{ prix: 56.99 }],
-    texte: "<b>100 % coton, 480 g.</b> Aucun cordon, coupe ample.",
-    texte_en: "<b>100% cotton, 480 g.</b> No drawstrings, relaxed fit.",
+    texte: "100 % coton, 480 g.",
+    texte_en: "100% cotton, 480 g.",
     couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L", "XL"], vues: 1,
     images: { "Noir": ["img/hc_noir_0"], "Blanc": ["img/hc_blanc_0"] } },
   { id: "veste", compo: "100 % coton, 600 g", compo_en: "100% cotton, 600 g", pre: "vy", nom: "Veste zippée", nom_en: "Zip hoodie", url: "https://payhip.com/b/BG87O", formats: [{ prix: 56.99 }],
-    texte: "<b>100 % coton, 600 g.</b> Aucun cordon, coupe ample.",
-    texte_en: "<b>100% cotton, 600 g.</b> No drawstrings, relaxed fit.",
+    texte: "100 % coton, 600 g.",
+    texte_en: "100% cotton, 600 g.",
     couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L"], vues: 1,
     images: { "Noir": ["img/vy_noir_0"], "Blanc": ["img/vy_blanc_0"] } },
   { id: "large", compo: "100 % polyester", compo_en: "100% polyester", pre: "jc", nom: "Jogging large", nom_en: "Wide sweatpants", url: "https://payhip.com/b/SVMjH", formats: [{ prix: 49.99 }],
-    texte: "<b>100 % polyester.</b> Jambe large et droite, cordon ton sur ton.",
-    texte_en: "<b>100% polyester.</b> Wide straight leg, tone-on-tone drawstring.",
+    texte: "100 % polyester, jambe large.",
+    texte_en: "100% polyester, wide leg.",
     couleurs: ["Noir", "Gris"], tailles: ["S", "M", "L"], vues: 1,
     images: { "Noir": ["img/jc_noir_0"], "Gris": ["img/jc_gris_pale_0"] } },
   { id: "bas", compo: "100 % coton", compo_en: "100% cotton", pre: "bs", nom: "Bas épais", nom_en: "Thick socks", url: "https://payhip.com/b/VaeGA", formats: [{ prix: 21.99 }],
-    texte: "<b>100 % coton.</b> Paquet de 3, semelle éponge.",
-    texte_en: "<b>100% cotton.</b> Pack of 3, terry sole.",
+    texte: "100 % coton, paquet de 3.",
+    texte_en: "100% cotton, pack of 3.",
     couleurs: ["Noir", "Blanc"], tailles: ["Unique"], vues: 1,
     images: { "Noir": ["img/bs_noir_0"], "Blanc": ["img/bs_blanc_0"] } },
-  { id: "manches_longues", compo: "100 % coton", compo_en: "100% cotton", pre: "ml", nom: "T-shirt manches longues", nom_en: "Long sleeve tee", url: "https://payhip.com/b/BXdP2", formats: [{ prix: 26.99 }],
-    texte: "<b>100 % coton.</b> Uni.",
-    texte_en: "<b>100% cotton.</b> Plain.",
-    couleurs: ["Noir", "Blanc", "Gris"], tailles: ["S", "M", "L", "XL"], vues: 1,
-    images: { "Noir": ["img/ml_noir_0"], "Blanc": ["img/ml_blanc_0"], "Gris": ["img/ml_gris_0"] } },
 ];
 const GUIDES = {
-  tshirt: [{ lignes: [["S", 104, 68], ["M", 108, 70], ["L", 112, 72], ["XL", 116, 74]] }],
   hoodie: [{ lignes: [["S", 107, 64], ["M", 113, 67], ["L", 119, 70], ["XL", 125, 73]] }],
   large: [{ tete: ["Taille élastique (au repos)", "Longueur"], tete_en: ["Elastic waist (relaxed)", "Length"], lignes: [["S", 71, 100], ["M", 74, 102], ["L", 77, 104]] }],
   ajuste: [{ lignes: [["S", 96, 66], ["M", 100, 68], ["L", 104, 70], ["XL", 108, 72]] }],
@@ -219,14 +207,12 @@ const guide = (a, en) => !GUIDES[a.id] ? "" : `<details class="guide"><summary>$
 // Références des options sur Payhip : le bouton ouvre le paiement avec la variante déjà choisie.
 const T_ = (s, m, l, xl) => ({ S: s, M: m, L: l, XL: xl });
 const CLES = {
-  tshirt: { format: ["1796768790721", "1796768790735"], couleur: { "Noir": "1796768804931", "Blanc": "1796768804936" }, taille: T_("1796768819165", "1796768819167", "1796768819169", "1796768819171") },
   hoodie: { couleur: { "Noir": "179678076410", "Blanc": "1797190428830" }, taille: T_("179678076420", "179678076421", "179678076422", "179678076423") },
   veste: { couleur: { "Noir": "1797190519942", "Blanc": "1797190519946" }, taille: { S: "1797190534204", M: "1797190534205", L: "1797190534207" } },
   large: { couleur: { "Noir": "1797178663708", "Gris": "1797178663711" }, taille: { S: "1797178670088", M: "1797178670090", L: "1797178670092" } },
   doudoune: { couleur: { "Mat": "1797712000172", "Brillant": "1797715687255" }, taille: T_("179718841611", "179718841612", "179718841613", "1797610125692") },
   ajuste: { couleur: { "Noir": "1797178584661", "Blanc": "1797178584665" }, taille: T_("1797178599830", "1797178599832", "1797178599833", "1797178599836") },  bas: { couleur: { "Noir": "179731745700", "Blanc": "179731745701" }, taille: {} },
   debardeur: { couleur: { "Noir": "179739141700", "Blanc": "179739141701" }, taille: { S: "179739141710", M: "179739141711", L: "179739141712" } },
-  manches_longues: { couleur: { "Noir": "1797474100831", "Blanc": "1797474101173", "Gris": "1797474101518" }, taille: { S: "1797474105553", M: "1797474105874", L: "1797474106203", XL: "1797474106532" } },
 };
 function variante(a, choix) {
   const k = CLES[a.id];
@@ -290,7 +276,7 @@ function afficher() {
       <div class="vignettes"></div>
       <div class="infos">
         <h2>${nom}</h2>
-        <p>${en ? a.texte_en + " Made in China." : a.texte + " Fabriqué en Chine."}</p>
+        <p>${en ? a.texte_en : a.texte}</p>
         <span class="prix"></span>
         ${a.formats.length > 1 ? `<div class="choix" data-k="format">${a.formats.map((f, i) => `<button type="button" data-v="${i}">${en ? f.nom_en : f.nom}</button>`).join("")}</div>` : ""}
         <div class="libelle">${(en ? a.libelle_en : a.libelle) || (en ? "Color" : "Couleur")}</div>
