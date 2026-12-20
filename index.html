@@ -154,7 +154,7 @@ const TEINTE = { "Mat": "#1c1c1c", "Brillant": "linear-gradient(135deg,#000 35%,
 // Photos : img/<pre>_<couleur>_0.jpg (face), puis img/<pre>_tailles.jpg. Pas de vue retouchée ou recolorée.
 // Prix en dollars US (les mêmes que sur Payhip), affichés « $ US ».
 const ARTICLES = [
-  { id: "doudoune", compo: "100 % polyester, garnissage synthétique", compo_en: "100% polyester, synthetic fill", pre: "dm", nom: "Doudoune à capuche", nom_en: "Hooded puffer", url: "https://payhip.com/b/VNlA2", formats: [{ prix: 49.99 }], prix_couleur: { "Brillant": 74.99 },
+  { id: "doudoune", compo: "100 % polyester, garnissage synthétique", compo_en: "100% polyester, synthetic fill", pre: "dm", nom: "Doudoune à capuche", nom_en: "Hooded puffer", url: "https://payhip.com/b/VNlA2", formats: [{ prix: 49.99 }], prix_couleur: { "Brillant": 59.99 },
     texte: "100 % polyester, garnissage synthétique.",
     texte_en: "100% polyester, synthetic fill.",
     libelle: "Version", libelle_en: "Finish",
@@ -180,7 +180,7 @@ const ARTICLES = [
     texte_en: "100% cotton, 600 g.",
     couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L"], vues: 1,
     images: { "Noir": ["img/vy_noir_0"], "Blanc": ["img/vy_blanc_0"] } },
-  { id: "large", compo: "100 % polyester", compo_en: "100% polyester", pre: "jc", nom: "Jogging large", nom_en: "Wide sweatpants", url: "https://payhip.com/b/SVMjH", formats: [{ prix: 49.99 }],
+  { id: "large", compo: "100 % polyester", compo_en: "100% polyester", pre: "jc", nom: "Jogging large", nom_en: "Wide sweatpants", url: "https://payhip.com/b/SVMjH", formats: [{ prix: 34.99 }],
     texte: "100 % polyester, jambe large.",
     texte_en: "100% polyester, wide leg.",
     couleurs: ["Noir", "Gris"], tailles: ["S", "M", "L"], vues: 1,
@@ -196,7 +196,7 @@ const GUIDES = {
   large: [{ tete: ["Taille élastique (au repos)", "Longueur"], tete_en: ["Elastic waist (relaxed)", "Length"], lignes: [["S", 71, 100], ["M", 74, 102], ["L", 77, 104]] }],
   ajuste: [{ lignes: [["S", 96, 66], ["M", 100, 68], ["L", 104, 70], ["XL", 108, 72]] }],
   veste: [{ lignes: [["S", 118, 66], ["M", 128, 70], ["L", 138, 74]] }],
-  doudoune: [{ titre: "Noir mat", titre_en: "Matte black", tete: ["Ta grandeur", "Ton poids"], tete_en: ["Your height", "Your weight"], lignes: [["S", "165 à 170 cm", "60 à 67 kg (132 à 149 lb)"], ["M", "170 à 175 cm", "67 à 75 kg (149 à 165 lb)"], ["L", "175 à 180 cm", "75 à 85 kg (165 à 187 lb)"], ["XL", "185 à 190 cm", "85 à 95 kg (187 à 209 lb)"]], lignes_en: [["S", "5'5\" to 5'7\"", "132 to 149 lb (60 to 67 kg)"], ["M", "5'7\" to 5'9\"", "149 to 165 lb (67 to 75 kg)"], ["L", "5'9\" to 5'11\"", "165 to 187 lb (75 to 85 kg)"], ["XL", "6'1\" to 6'3\"", "187 to 209 lb (85 to 95 kg)"]], note: "Coupe ample. Entre deux tailles, prends la plus grande.", note_en: "Loose fit. Between two sizes, size up." }, { titre: "Noir brillant", titre_en: "Glossy black", lignes: [["S", 112, 71], ["M", 116, 72], ["L", 120, 74], ["XL", 124, 75]] }],
+  doudoune: [{ titre: "Noir mat", titre_en: "Matte black", tete: ["Ta grandeur", "Ton poids"], tete_en: ["Your height", "Your weight"], lignes: [["S", "165 à 170 cm", "60 à 67 kg (132 à 149 lb)"], ["M", "170 à 175 cm", "67 à 75 kg (149 à 165 lb)"], ["L", "175 à 180 cm", "75 à 85 kg (165 à 187 lb)"], ["XL", "185 à 190 cm", "85 à 95 kg (187 à 209 lb)"]], lignes_en: [["S", "5'5\" to 5'7\"", "132 to 149 lb (60 to 67 kg)"], ["M", "5'7\" to 5'9\"", "149 to 165 lb (67 to 75 kg)"], ["L", "5'9\" to 5'11\"", "165 to 187 lb (75 to 85 kg)"], ["XL", "6'1\" to 6'3\"", "187 to 209 lb (85 to 95 kg)"]], note: "Coupe ample. Entre deux tailles, prends la plus grande.", note_en: "Loose fit. Between two sizes, size up." }, { titre: "Noir brillant", titre_en: "Glossy black", lignes: [["S", 116, 72], ["M", 120, 74], ["L", 124, 75], ["XL", 128, 77]] }],
   debardeur: [{ tete: ["Poitrine (au repos)", "Longueur"], tete_en: ["Chest (relaxed)", "Length"], lignes: [["S", 76, 63], ["M", 80, 66], ["L", 84, 68]], note: "Très ajusté : le tissu s'étire. Entre deux tailles, prends la plus grande.", note_en: "Very fitted: the fabric stretches. Between two sizes, size up." }],
 };
 const cmpo = (v, en, brut) => typeof v !== "number" || brut ? v : `${v} cm <span class="po">(${Math.round(v / 2.54)}${en ? " in" : " po"})</span>`;
