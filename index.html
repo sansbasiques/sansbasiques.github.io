@@ -82,9 +82,18 @@
   .aide { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; padding: 48px 6vw; border-top: 1px solid var(--ligne); max-width: 1500px; margin: 0 auto; }
   .aide h2 { font-size: 15px; font-weight: 700; margin-bottom: 8px; } .aide p { font-size: 14px; color: var(--gris); } .aide a { color: var(--noir); overflow-wrap: anywhere; }
   .guide .note { text-align: left; margin-top: 6px; } .po { white-space: nowrap; }
-  /* Panier Payhip (bleu par défaut, dans des iframes) : ramené au noir et blanc du site */
-  #payhip-cart-launcher-icon-iframe, #payhip-cart-launcher-badge-iframe { filter: grayscale(1) brightness(.7) contrast(40) !important; }
-  #payhip-cart-iframe { filter: grayscale(1) brightness(.8) contrast(3) !important; }
+  #panier { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 9; display: flex; justify-content: flex-end; animation: entre .2s ease; }
+  #panier[hidden] { display: none; }
+  #panier .volet { background: #fff; width: min(420px, 100%); display: flex; flex-direction: column; }
+  #panier .tete { display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 20px; border-bottom: 1px solid var(--ligne); } #panier h2 { font-size: 19px; }
+  #panier button { background: none; border: 0; color: var(--noir); font: inherit; cursor: pointer; min-width: 44px; min-height: 44px; } #panier .fermer { font-size: 30px; line-height: 1; }
+  #panier .lignes { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px; } #panier .vide { padding: 28px 0; color: var(--gris); }
+  #panier .ligne { display: grid; grid-template-columns: 72px 1fr auto; gap: 4px 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--ligne); font-size: 14px; }
+  #panier .ligne img { width: 72px; height: 72px; object-fit: cover; background: #f2f2f0; } #panier .ligne b { display: block; font-size: 15px; } #panier .ligne em { display: block; font-style: normal; white-space: nowrap; } #panier .ligne span { color: var(--gris); }
+  #panier .q { display: flex; align-items: center; border: 1px solid var(--ligne); } #panier .q span { color: var(--noir); min-width: 18px; text-align: center; } #panier .q button { font-size: 20px; }
+  #panier .bilan { padding: 16px 20px 20px; border-top: 1px solid var(--ligne); font-size: 14px; } #panier .total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  @media (max-width: 360px) { #panier .ligne { grid-template-columns: 52px 1fr auto; column-gap: 10px; } #panier .ligne img { width: 52px; height: 52px; } #panier .lignes { padding: 0 14px; } #panier .q button { min-width: 38px; } }
+  #panier .bilan p { color: var(--gris); } #panier .bilan .acheter { margin: 14px 0 10px; } #panier .avis { color: var(--noir); background: var(--fond); padding: 10px 12px; margin: 14px 0 0; font-size: 13px; }
   #zoom { position: fixed; inset: 0; background: rgba(0,0,0,.88); z-index: 10; display: flex; align-items: center; justify-content: center; }
   #zoom[hidden] { display: none; }
   @keyframes entre { from { opacity: 0; } }
@@ -103,7 +112,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "OnlineStore", "name": "SANS Basiques", "url": "https://sansbasiques.github.io/", "description": "Vêtements unis, sans logo, livrés au Canada, aux États-Unis et en France.", "sameAs": ["https://www.instagram.com/sansbasiques/", "https://www.tiktok.com/@sansbasiques"]}, {"@type": "Product", "name": "Doudoune à capuche sans logo", "description": "Coupe ample, bien matelassée.", "material": "100 % polyester, garnissage synthétique", "url": "https://sansbasiques.github.io/#doudoune", "image": ["https://sansbasiques.github.io/img/dmu_mat_0.jpg", "https://sansbasiques.github.io/img/dwu_brillant_0.jpg"], "offers": [{"@type": "Offer", "name": "Noir mat", "price": "44.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#doudoune"}, {"@type": "Offer", "name": "Noir brillant", "price": "40.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#doudoune"}]}, {"@type": "Product", "name": "T-shirt ajusté sans logo", "description": "100 % coton peigné, près du corps.", "material": "100 % coton peigné", "url": "https://sansbasiques.github.io/#ajuste", "image": ["https://sansbasiques.github.io/img/tfu_noir_0.jpg", "https://sansbasiques.github.io/img/tfu_blanc_0.jpg"], "offers": [{"@type": "Offer", "name": "Noir", "price": "20.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#ajuste"}, {"@type": "Offer", "name": "Blanc", "price": "20.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#ajuste"}]}, {"@type": "Product", "name": "Débardeur sans logo", "description": "Coton, ajusté.", "material": "coton", "url": "https://sansbasiques.github.io/#debardeur", "image": ["https://sansbasiques.github.io/img/dru_noir_0.jpg", "https://sansbasiques.github.io/img/dru_blanc_0.jpg"], "offers": [{"@type": "Offer", "name": "Noir", "price": "17.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#debardeur"}, {"@type": "Offer", "name": "Blanc", "price": "17.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#debardeur"}]}, {"@type": "Product", "name": "Hoodie sans cordon sans logo", "description": "85 % coton, coupe ample, sans cordon.", "material": "85 % coton", "url": "https://sansbasiques.github.io/#hoodie", "image": ["https://sansbasiques.github.io/img/h85u_noir_0.jpg", "https://sansbasiques.github.io/img/h85u_blanc_0.jpg"], "offers": [{"@type": "Offer", "name": "Noir", "price": "35.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#hoodie"}, {"@type": "Offer", "name": "Blanc", "price": "35.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#hoodie"}]}, {"@type": "Product", "name": "Veste zippée sans logo", "description": "Épaisse, coupe ample, zip argenté, sans cordon.", "material": "mélange à majorité de polyester", "url": "https://sansbasiques.github.io/#veste", "image": ["https://sansbasiques.github.io/img/vagu_noir_0.jpg", "https://sansbasiques.github.io/img/vagu_blanc_0.jpg"], "offers": [{"@type": "Offer", "name": "Noir", "price": "39.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#veste"}, {"@type": "Offer", "name": "Blanc", "price": "39.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#veste"}]}, {"@type": "Product", "name": "Jogging large sans logo", "description": "70 % coton peigné, jambe large, taille élastique.", "material": "70 % coton peigné, 30 % polyester", "url": "https://sansbasiques.github.io/#large", "image": ["https://sansbasiques.github.io/img/jcdu_noir_0.jpg", "https://sansbasiques.github.io/img/jcd_gris_0.jpg"], "offers": [{"@type": "Offer", "name": "Noir", "price": "29.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#large"}, {"@type": "Offer", "name": "Gris pâle", "price": "29.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#large"}]}, {"@type": "Product", "name": "Bas courts sans logo", "description": "Coton et polyester, unis, paquet de 3 paires. Taille unique (39-45).", "material": "coton et polyester", "url": "https://sansbasiques.github.io/#bas", "image": ["https://sansbasiques.github.io/img/bqu_noir_0.jpg", "https://sansbasiques.github.io/img/bqu_blanc_0.jpg"], "offers": [{"@type": "Offer", "name": "Noir", "price": "15.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#bas"}, {"@type": "Offer", "name": "Blanc", "price": "15.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#bas"}]}]}</script>
 </head>
 <body>
-<header><span class="logo">SANS Basiques</span><nav><a href="#tenues" data-t="nt">Tenues</a><a href="#" class="payhip-open-cart-button" data-t="panier">Panier</a><a href="#" id="langue" aria-label="Changer de langue / Change language">EN</a></nav></header>
+<header><span class="logo">SANS Basiques</span><nav><a href="#tenues" data-t="nt">Tenues</a><a href="#panier" id="voir-panier" data-t="panier">Panier</a><a href="#" id="langue" aria-label="Changer de langue / Change language">EN</a></nav></header>
 <main>
 
 <section class="hero">
@@ -129,12 +138,12 @@
 </section>
 </main>
 
+<div id="panier" role="dialog" aria-modal="true" aria-labelledby="titre-panier" hidden><div class="volet"></div></div>
+
 <div id="zoom" role="dialog" aria-modal="true" aria-label="Photo" hidden><button class="fermer" aria-label="Fermer">×</button><button class="prec" aria-label="Précédente">‹</button><img alt=""><button class="suiv" aria-label="Suivante">›</button></div>
 
 <footer><span>© 2026 SANS Basiques · Québec, Canada</span><a href="conditions.html" data-t="f1">Conditions de vente</a><a href="confidentialite.html" data-t="f2">Confidentialité</a><a href="mailto:kinda.useful.sans@gmail.com">Contact</a></footer>
 
-<script>window.PayhipConfig = { enableCart: true, cart: { displayLauncherOnPageLoad: true, position: "bottom-right" } };</script>
-<script async src="https://payhip.com/payhip.js"></script>
 <script>
 // Langue : français par défaut, anglais si le navigateur n'est pas en français (bouton FR/EN pour changer).
 const T = {
@@ -231,7 +240,8 @@ function variante(a, choix) {
 }
 function lienPaiement(...pieces) {  // [article, choix], ... : une ou plusieurs pièces dans la même commande
   const p = [["s", "1"]];
-  for (const [a, choix] of pieces) { const id = a.url.split("/").pop(); p.push(["cart_links[]", id], [`qty[${id}]`, "1"], [`variant_combination[${id}]`, variante(a, choix)]); }
+  for (const [a, choix] of pieces) { const id = a.url.split("/").pop(); p.push(["cart_links[]", id], [`qty[${id}]`, String(choix.q || 1)], [`variant_combination[${id}]`, variante(a, choix)]); }
+  p.push(["metadata[commande]", pieces.map(([a, c]) => [a.id, c.couleur, c.taille, c.q || 1].join(":")).join(" ")]);  // Payhip le recopie dans l'alerte de vente (outils_boutique/ventes_webhook.py) : quoi commander
   return "https://payhip.com/buy?" + new URLSearchParams(p);
 }
 const argent = (n, en) => { const s = Number.isInteger(n) ? String(n) : n.toFixed(2); return en ? `US$${s}` : `${s.replace(".", ",")} $ US`; };
@@ -287,6 +297,61 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") zoomVoir(zoomI + 1);
 });
 
+// Panier : gardé dans le navigateur du client, payé en un seul lien Payhip. Celui de Payhip ne s'ouvre pas dans TikTok et Instagram sur iPhone
+// (témoins tiers bloqués). Payhip n'accepte qu'une couleur et une taille par article et par commande : un autre choix remplace le premier, et on le dit.
+const GRATUIT = 50, PORT = 5.99, MAX = 3;
+const panier = document.getElementById("panier"), volet = panier.querySelector(".volet"), article = id => ARTICLES.find(a => a.id === id);
+let PANIER = [], avantPanier = null, remplace = false;
+try { PANIER = JSON.parse(localStorage.getItem("panier")).filter(l => article(l.id)?.couleurs.includes(l.couleur) && article(l.id).tailles.includes(l.taille) && l.q >= 1 && l.q <= MAX); } catch {}
+function ajouter(a, choix) {
+  const l = PANIER.find(x => x.id === a.id);
+  remplace = false;
+  if (!l) PANIER.push({ id: a.id, couleur: choix.couleur, taille: choix.taille, q: 1 });
+  else if (l.couleur === choix.couleur && l.taille === choix.taille) l.q = Math.min(MAX, l.q + 1);
+  else { remplace = true; Object.assign(l, { couleur: choix.couleur, taille: choix.taille, q: 1 }); }
+  ouvrirPanier();
+}
+function dessinerPanier() {
+  const en = langue === "en", rond = x => Math.round(x * 100) / 100, n = PANIER.reduce((s, l) => s + l.q, 0);
+  const prix = l => article(l.id).prix_couleur?.[l.couleur] ?? article(l.id).formats[0].prix, total = rond(PANIER.reduce((s, l) => s + prix(l) * l.q, 0));
+  try { localStorage.setItem("panier", JSON.stringify(PANIER)); } catch {}
+  document.getElementById("voir-panier").textContent = (en ? "Cart" : "Panier") + (n ? ` (${n})` : "");
+  volet.innerHTML = `<div class="tete"><h2 id="titre-panier">${en ? "Cart" : "Panier"}</h2><button type="button" class="fermer" aria-label="${en ? "Close" : "Fermer"}">×</button></div>
+    <div class="lignes">${remplace ? `<p class="avis" role="status">${en ? "One color and one size per item per order: we kept your latest choice." : "Une seule couleur et une seule taille par article et par commande : ton dernier choix est gardé."}</p>` : ""}${PANIER.map((l, i) => {
+      const a = article(l.id), nom = en ? a.nom_en : a.nom, coul = (en ? COULEURS_EN : COULEURS_FR)[l.couleur] || l.couleur;
+      return `<div class="ligne"><img src="${F(photos(a, l.couleur)[0], 1)}" alt="" width="72" height="72"><div><b>${nom}</b><span>${coul}${l.taille === "Unique" ? "" : " · " + l.taille}</span><em>${argent(prix(l), en)}</em></div>
+        <div class="q"><button type="button" data-i="${i}" data-d="-1" aria-label="${en ? "Remove one" : "Retirer un"} : ${nom}">−</button><span>${l.q}</span><button type="button" data-i="${i}" data-d="1" aria-label="${en ? "Add one" : "Ajouter un"} : ${nom}"${l.q >= MAX ? " disabled" : ""}>+</button></div></div>`;
+    }).join("") || `<p class="vide">${en ? "Your cart is empty." : "Ton panier est vide."}</p>`}</div>
+    ${n ? `<div class="bilan"><div class="total"><span>${en ? "Subtotal" : "Sous-total"}</span><span>${argent(total, en)}</span></div>
+      <p>${total >= GRATUIT ? (en ? "Free shipping." : "Livraison gratuite.") : en ? `Shipping ${argent(PORT, en)}. Add ${argent(rond(GRATUIT - total), en)} for free shipping.` : `Livraison ${argent(PORT)}. Plus que ${argent(rond(GRATUIT - total))} pour la livraison gratuite.`}</p>
+      <a class="acheter payer" rel="noopener" href="${lienPaiement(...PANIER.map(l => [article(l.id), l]))}">${en ? "Checkout" : "Payer"}</a>
+      <p>${en ? "Secure payment on Payhip, by card or PayPal. The page is in French. Taxes shown before you pay." : "Paiement sécurisé sur Payhip, par carte ou PayPal. Taxes affichées avant de payer."}</p></div>` : ""}`;
+}
+function ouvrirPanier() {
+  dessinerPanier();
+  if (panier.hidden) { avantPanier = document.activeElement; panier.hidden = false; document.body.style.overflow = "hidden"; }
+  volet.querySelector(".fermer").focus();
+}
+function fermerPanier() { panier.hidden = true; remplace = false; document.body.style.overflow = ""; avantPanier?.focus(); }
+document.getElementById("voir-panier").onclick = e => { e.preventDefault(); ouvrirPanier(); };
+panier.addEventListener("click", e => {
+  const b = e.target.closest("[data-d]");
+  if (e.target === panier || e.target.classList.contains("fermer")) return fermerPanier();
+  if (e.target.classList.contains("payer")) return compter("payer");
+  if (!b) return;
+  const i = +b.dataset.i, d = b.dataset.d;
+  remplace = false; PANIER[i].q += +d;
+  if (PANIER[i].q < 1) PANIER.splice(i, 1);
+  dessinerPanier();
+  (volet.querySelector(`[data-i="${i}"][data-d="${d}"]:not([disabled])`) || volet.querySelector(".fermer")).focus();
+});
+panier.addEventListener("keydown", e => {
+  if (e.key === "Escape") fermerPanier();
+  if (e.key !== "Tab") return;
+  const bs = [...volet.querySelectorAll("button:not([disabled]), a")], i = bs.indexOf(document.activeElement);  // le focus reste dans le panier
+  e.preventDefault(); bs[(i + (e.shiftKey ? -1 : 1) + bs.length) % bs.length].focus();
+});
+
 // Une fois la page affichée, les autres photos se chargent en arrière-plan : changer de couleur est instantané
 addEventListener("load", () => setTimeout(() => ARTICLES.forEach(a => a.couleurs.forEach(c => photos(a, c).forEach(u => { new Image().src = F(u, 1); }))), 400));
 
@@ -323,11 +388,7 @@ function afficher() {
         <p class="note">${caisse(en)}</p>
               </div>`;
     const bouton = carte.querySelector(".ajouter"), direct = carte.querySelector(".direct");
-    bouton.onclick = () => {  // panier Payhip ; si son script est bloqué, on va direct au paiement
-      if (window.Payhip?.Cart) Payhip.Cart.addItem({ product: a.url.split("/").pop(), targetVariant: variante(a, choix) });
-      else location.href = lienPaiement([a, choix]);
-      compter("panier-" + a.id);
-    };
+    bouton.onclick = () => { ajouter(a, choix); compter("panier-" + a.id); };
     direct.onclick = () => compter("achat-" + a.id);
     const cadre = carte.querySelector(".photo"), vign = carte.querySelector(".vignettes");
     const NOMS = [en ? "Front" : "Face", en ? "Back" : "Dos", en ? "Sizes" : "Tailles", en ? "More" : "Autre"], L = a.images ? a.images[a.couleurs[0]].map((_, k) => k ? 3 : 0) : a.vues === 1 ? [0, 2] : [0, 1, 2];
@@ -390,6 +451,7 @@ function afficher() {
     grille.appendChild(carte);
   }
   afficherTenues(en);
+  dessinerPanier();
 }
 function afficherTenues(en) {
   const zone = document.getElementById("looks");
