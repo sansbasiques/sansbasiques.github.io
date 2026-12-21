@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SANS Basiques — Vêtements sans marque</title>
+<title>SANS Basiques — Vêtements sans logo</title>
 <meta name="description" content="T-shirts, hoodies, vestes, joggings et doudounes unis en noir, blanc et gris. Aucun logo. Livraison au Canada, aux États-Unis et en France, gratuite dès 50 $.">
-<meta property="og:title" content="SANS Basiques — Vêtements sans marque">
+<meta property="og:title" content="SANS Basiques — Vêtements sans logo">
 <meta property="og:description" content="Pas de logo. Pas de marque. Juste le vêtement.">
-<meta property="og:image" content="https://sansbasiques.github.io/img/h85u_noir_0.jpg">
+<meta property="og:image" content="https://sansbasiques.github.io/img/partage.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://sansbasiques.github.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -143,7 +144,7 @@ const T = {
     a1t: "Shipping",
     a1: `Clothes made in China, shipped directly from the workshop: 10 to 20 business days. Order today: delivered <span class="dates"></span> (estimate). US$5.99, free over US$50. Taxes shown before payment. Tracking number by email. Lost parcel: we resend it or refund you.`,
     a2t: "Returns",
-    a2: 'Damaged, defective or wrong item: email us within 30 days with a photo and we replace or refund it at no cost. No size exchanges for now. <a href="conditions.html#en">Terms of sale</a>',
+    a2: 'Damaged, defective or different from what you ordered: email us within 30 days with a photo and we replace or refund it at no cost. No size exchanges for now. <a href="conditions.html#en">Terms of sale</a>',
     a3t: "Sizes",
     a3: "Size guides in centimetres and inches are under the items. Lay a piece you already wear flat, measure it and compare. Between two sizes, size up.",
     a4t: "Contact",
@@ -234,6 +235,7 @@ function lienPaiement(...pieces) {  // [article, choix], ... : une ou plusieurs 
   return "https://payhip.com/buy?" + new URLSearchParams(p);
 }
 const argent = (n, en) => { const s = Number.isInteger(n) ? String(n) : n.toFixed(2); return en ? `US$${s}` : `${s.replace(".", ",")} $ US`; };
+const caisse = en => en ? "Secure checkout by Payhip (card or PayPal). The page is in French." : "Paiement sécurisé par Payhip (carte ou PayPal).";
 const compter = nom => { try { window.goatcounter?.count({ path: nom, title: nom, event: true }); } catch {} };  // clics d'achat, anonymes
 
 // Tenues : des articles d'ARTICLES, jamais de prix écrit ici (le total se calcule tout seul).
@@ -251,8 +253,8 @@ const FERMES = ["12-25", "12-26", "01-01"], ferme = d => {
 };
 function dansOuvrables(n) { const d = new Date(); while (n) { d.setDate(d.getDate() + 1); if (!ferme(d)) n--; } return d; }
 function dates(en) {
-  const f = d => d.toLocaleDateString(en ? "en-US" : "fr-CA", { day: "numeric", month: "long" });
-  return en ? `between ${f(dansOuvrables(10))} and ${f(dansOuvrables(20))}` : `entre le ${f(dansOuvrables(10))} et le ${f(dansOuvrables(20))}`;
+  const f = d => d.toLocaleDateString(en ? "en-US" : "fr-CA", { day: "numeric", month: "long" }).replace(/^1 /, "1er "), a = dansOuvrables(10), b = dansOuvrables(20), m = a.getMonth() === b.getMonth();
+  return en ? `between ${f(a)} and ${m ? b.getDate() : f(b)}` : `entre le ${m ? (a.getDate() === 1 ? "1er" : a.getDate()) : f(a)} et le ${f(b)}`;
 }
 
 const F = (u, petit) => /\.(jpe?g|png|webp)$/.test(u) ? u : u + (petit ? "_s.webp" : ".webp"); // photo externe (lien complet) ou photo du dossier img/
@@ -318,6 +320,7 @@ function afficher() {
         ${guide(a, en)}
         <button type="button" class="acheter ajouter"></button>
         <a class="direct" rel="noopener">${en ? "Buy now" : "Acheter maintenant"}</a>
+        <p class="note">${caisse(en)}</p>
               </div>`;
     const bouton = carte.querySelector(".ajouter"), direct = carte.querySelector(".direct");
     bouton.onclick = () => {  // panier Payhip ; si son script est bloqué, on va direct au paiement
@@ -402,7 +405,7 @@ function afficherTenues(en) {
         <p>${ps.map(([a, c]) => `${en ? a.nom_en : a.nom} (${((en ? COULEURS_EN : COULEURS_FR)[c] || c).toLowerCase()})`).join(" + ")}</p>
         <span class="prix">${argent(Math.round(total * 100) / 100, en)}</span>
         ${rang("haut", en ? "Top size" : "Taille du haut")}${rang("bas", en ? "Pants size" : "Taille du jogging")}
-        <a class="acheter" rel="noopener">${en ? "Buy the outfit" : "Acheter la tenue"}</a></div>`;
+        <a class="acheter" rel="noopener">${en ? "Buy the outfit" : "Acheter la tenue"}</a><p class="note">${caisse(en)}</p></div>`;
     const lien = carte.querySelector(".acheter");
     const maj = () => {
       carte.querySelectorAll(".choix button").forEach(b => { const on = tailles[b.parentNode.dataset.k] === b.dataset.v; b.classList.toggle("actif", on); b.setAttribute("aria-pressed", on); });
