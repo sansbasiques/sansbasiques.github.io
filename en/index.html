@@ -372,6 +372,7 @@ function afficher() {
   const en = langue === "en";
   document.documentElement.lang = langue;
   document.querySelectorAll("[data-t]").forEach(e => e.innerHTML = T[langue][e.dataset.t]);
+  document.querySelectorAll('footer a[href*=".html"]').forEach(e => e.hash = en ? "en" : "");  // conditions et confidentialité : directement en anglais
   document.querySelectorAll(".dates").forEach(e => e.textContent = dates(en));
   document.getElementById("langue").textContent = en ? "FR" : "EN";
   if (!PAGE.id) document.title = en ? "SANS Basiques — No-logo clothing" : "SANS Basiques — Vêtements sans logo";
