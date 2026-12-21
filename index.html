@@ -16,6 +16,9 @@
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="theme-color" content="#f4f4f2">
 <link rel="canonical" href="https://sansbasiques.github.io/">
+<link rel="alternate" hreflang="fr" href="https://sansbasiques.github.io/">
+<link rel="alternate" hreflang="en" href="https://sansbasiques.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://sansbasiques.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23111%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2252%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22%3ES%3C/text%3E%3C/svg%3E">
 <style>
   :root { --noir: #111; --gris: #6b6b6b; --fond: #f4f4f2; --ligne: #ddd; }
@@ -70,6 +73,10 @@
   .tenues .grille { padding: 0; } .pose { position: relative; aspect-ratio: 1; background: #fff; overflow: hidden; } .pose img { position: absolute; height: auto; mix-blend-mode: multiply; }
   .pose img:nth-child(1) { width: 62%; left: 1%; top: 3%; } .pose img:nth-child(2) { width: 62%; right: -3%; top: 19%; } .pose img:nth-child(3) { width: 36%; left: 14%; bottom: 3%; }
   .pose.froid img:nth-child(1) { width: 58%; left: 0; top: 0; } .pose.froid img:nth-child(3) { width: 50%; left: 4%; bottom: 0; }
+  .infos h2 a { color: inherit; text-decoration: none; }
+  .fiche .grille { display: block; max-width: 1100px; padding-top: 28px; } .retour { max-width: 1100px; margin: 0 auto; padding: 28px 6vw 0; font-size: 14px; } .retour a { color: var(--noir); }
+  .infos h1 { font-size: 26px; line-height: 1.2; } @media (min-width: 800px) { .fiche .carte { display: grid; grid-template-columns: 1fr 1fr; } .fiche .infos { padding: 36px; } .fiche .acheter { margin-top: 8px; } }
+  @media (max-width: 700px) { .fiche .guide { order: 1; } } nav a { padding: 12px 4px; margin: -12px -4px; }
   .promesse { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; padding: 8vh 6vw; border-top: 1px solid var(--ligne); }
   .promesse h3 { font-size: 15px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
   .promesse p { color: var(--gris); font-size: 15px; }
@@ -109,7 +116,7 @@
   @media (prefers-reduced-motion: reduce) { *, html { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 .choix button[hidden],.vignettes[hidden]{display:none}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "OnlineStore", "name": "SANS Basiques", "url": "https://sansbasiques.github.io/", "description": "Vêtements unis, sans logo, livrés au Canada, aux États-Unis et en France.", "sameAs": ["https://www.instagram.com/sansbasiques/", "https://www.tiktok.com/@sansbasiques"]}, {"@type": "Product", "name": "Doudoune à capuche sans logo", "description": "Coupe ample, bien matelassée.", "material": "100 % polyester, garnissage synthétique", "url": "https://sansbasiques.github.io/#doudoune", "image": ["https://sansbasiques.github.io/img/dmu_mat_0.jpg", "https://sansbasiques.github.io/img/dwu_brillant_0.jpg"], "offers": [{"@type": "Offer", "name": "Noir mat", "price": "44.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#doudoune"}, {"@type": "Offer", "name": "Noir brillant", "price": "40.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#doudoune"}]}, {"@type": "Product", "name": "T-shirt ajusté sans logo", "description": "100 % coton peigné, près du corps.", "material": "100 % coton peigné", "url": "https://sansbasiques.github.io/#ajuste", "image": ["https://sansbasiques.github.io/img/tfu_noir_0.jpg", "https://sansbasiques.github.io/img/tfu_blanc_0.jpg"], "offers": [{"@type": "Offer", "name": "Noir", "price": "20.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#ajuste"}, {"@type": "Offer", "name": "Blanc", "price": "20.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#ajuste"}]}, {"@type": "Product", "name": "Débardeur sans logo", "description": "Coton, ajusté.", "material": "coton", "url": "https://sansbasiques.github.io/#debardeur", "image": ["https://sansbasiques.github.io/img/dru_noir_0.jpg", "https://sansbasiques.github.io/img/dru_blanc_0.jpg"], "offers": [{"@type": "Offer", "name": "Noir", "price": "17.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#debardeur"}, {"@type": "Offer", "name": "Blanc", "price": "17.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#debardeur"}]}, {"@type": "Product", "name": "Hoodie sans cordon sans logo", "description": "85 % coton, coupe ample, sans cordon.", "material": "85 % coton", "url": "https://sansbasiques.github.io/#hoodie", "image": ["https://sansbasiques.github.io/img/h85u_noir_0.jpg", "https://sansbasiques.github.io/img/h85u_blanc_0.jpg"], "offers": [{"@type": "Offer", "name": "Noir", "price": "35.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#hoodie"}, {"@type": "Offer", "name": "Blanc", "price": "35.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#hoodie"}]}, {"@type": "Product", "name": "Veste zippée sans logo", "description": "Épaisse, coupe ample, zip argenté, sans cordon.", "material": "mélange à majorité de polyester", "url": "https://sansbasiques.github.io/#veste", "image": ["https://sansbasiques.github.io/img/vagu_noir_0.jpg", "https://sansbasiques.github.io/img/vagu_blanc_0.jpg"], "offers": [{"@type": "Offer", "name": "Noir", "price": "39.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#veste"}, {"@type": "Offer", "name": "Blanc", "price": "39.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#veste"}]}, {"@type": "Product", "name": "Jogging large sans logo", "description": "70 % coton peigné, jambe large, taille élastique.", "material": "70 % coton peigné, 30 % polyester", "url": "https://sansbasiques.github.io/#large", "image": ["https://sansbasiques.github.io/img/jcdu_noir_0.jpg", "https://sansbasiques.github.io/img/jcd_gris_0.jpg"], "offers": [{"@type": "Offer", "name": "Noir", "price": "29.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#large"}, {"@type": "Offer", "name": "Gris pâle", "price": "29.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#large"}]}, {"@type": "Product", "name": "Bas courts sans logo", "description": "Coton et polyester, unis, paquet de 3 paires. Taille unique (39-45).", "material": "coton et polyester", "url": "https://sansbasiques.github.io/#bas", "image": ["https://sansbasiques.github.io/img/bqu_noir_0.jpg", "https://sansbasiques.github.io/img/bqu_blanc_0.jpg"], "offers": [{"@type": "Offer", "name": "Noir", "price": "15.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#bas"}, {"@type": "Offer", "name": "Blanc", "price": "15.49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://sansbasiques.github.io/#bas"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "OnlineStore", "name": "SANS Basiques", "url": "https://sansbasiques.github.io/", "description": "Vêtements unis, sans logo, livrés au Canada, aux États-Unis et en France.", "sameAs": ["https://www.instagram.com/sansbasiques/", "https://www.tiktok.com/@sansbasiques"]}, {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://sansbasiques.github.io/doudoune-a-capuche/"}, {"@type": "ListItem", "position": 2, "url": "https://sansbasiques.github.io/t-shirt-ajuste/"}, {"@type": "ListItem", "position": 3, "url": "https://sansbasiques.github.io/debardeur/"}, {"@type": "ListItem", "position": 4, "url": "https://sansbasiques.github.io/hoodie-sans-cordon/"}, {"@type": "ListItem", "position": 5, "url": "https://sansbasiques.github.io/veste-zippee/"}, {"@type": "ListItem", "position": 6, "url": "https://sansbasiques.github.io/jogging-large/"}, {"@type": "ListItem", "position": 7, "url": "https://sansbasiques.github.io/bas-courts/"}]}]}</script>
 </head>
 <body>
 <header><span class="logo">SANS Basiques</span><nav><a href="#tenues" data-t="nt">Tenues</a><a href="#panier" id="voir-panier" data-t="panier">Panier</a><a href="#" id="langue" aria-label="Changer de langue / Change language">EN</a></nav></header>
@@ -146,6 +153,12 @@
 
 <script>
 // Langue : français par défaut, anglais si le navigateur n'est pas en français (bouton FR/EN pour changer).
+// Pages créées par publier_site.py : la même page, réglée sur un article (id) et une langue. Ici : l'accueil, langue du navigateur.
+const PAGE = { id: null, langue: null };
+// Adresse de chaque article : /<français>/ et /en/<anglais>/. Ne plus changer une fois en ligne (Google).
+const PAGES = { doudoune: ["doudoune-a-capuche", "hooded-puffer"], ajuste: ["t-shirt-ajuste", "fitted-tee"], debardeur: ["debardeur", "tank-top"], hoodie: ["hoodie-sans-cordon", "no-drawstring-hoodie"],
+  veste: ["veste-zippee", "zip-hoodie"], large: ["jogging-large", "wide-sweatpants"], bas: ["bas-courts", "short-socks"] };
+const adresse = (id, en) => id ? (en ? `/en/${PAGES[id][1]}/` : `/${PAGES[id][0]}/`) : en ? "/en/" : "/";
 const T = {
   en: { panier: "Cart", nt: "Outfits", t1: "Full outfits", t2: "Everything you need, in one click. Free shipping.", h1: "No logo. <br>No brand. <br>Just the clothes.",
     sous: "Plain basics in black, white and grey. You pay for the clothes, not a name on your chest.",
@@ -220,7 +233,7 @@ const GUIDES = {
   debardeur: [{ tete: ["Poitrine (au repos)", "Longueur"], tete_en: ["Chest (relaxed)", "Length"], lignes: [["S", 80, 68], ["M", 85, 70], ["L", 90, 70]], note: "Très ajusté : le tissu s'étire. Entre deux tailles, prends la plus grande.", note_en: "Very fitted: the fabric stretches. Between two sizes, size up." }],
 };
 const cmpo = (v, en, brut) => typeof v !== "number" || brut ? v : `${v} cm <span class="po">(${Math.round(v / 2.54)}${en ? " in" : " po"})</span>`;
-const guide = (a, en) => `<details class="guide"><summary>${!GUIDES[a.id] ? (en ? "Fabric" : "Matière") : en ? "Sizes and fabric" : "Tailles et matière"}</summary>${(GUIDES[a.id] || []).map(g => {
+const guide = (a, en) => `<details class="guide"${PAGE.id ? " open" : ""}><summary>${!GUIDES[a.id] ? (en ? "Fabric" : "Matière") : en ? "Sizes and fabric" : "Tailles et matière"}</summary>${(GUIDES[a.id] || []).map(g => {
   const t = (en ? g.tete_en : g.tete) || (en ? ["Chest", "Length"] : ["Poitrine", "Longueur"]);
   return `<table>${g.titre ? `<caption>${en ? g.titre_en : g.titre}</caption>` : ""}<tr><th></th><th>${t[0]}</th><th>${t[1]}</th></tr>${(en && g.lignes_en || g.lignes).map(l => `<tr><th>${l[0]}</th><td>${cmpo(l[1], en, g.brut)}</td><td>${cmpo(l[2], en, g.brut)}</td></tr>`).join("")}</table>${g.note ? `<p class="note">${en ? g.note_en : g.note}</p>` : ""}`;
 }).join("")}<p class="note">${en ? "Fabric: " + a.compo_en : "Matière : " + a.compo}.</p></details>`;
@@ -274,7 +287,7 @@ const retenir = v => { try { localStorage.setItem("langue", v); } catch {} };
 const CHOIX = {};  // gardé quand on change de langue
 ARTICLES.forEach(a => CHOIX[a.id] = { couleur: a.couleurs[0], taille: a.tailles[1] ?? a.tailles[0], format: 0, vue: 0 });
 
-let langue = ["fr", "en"].includes(lire()) ? lire() : ((navigator.language || "fr").startsWith("fr") ? "fr" : "en");
+let langue = PAGE.langue || (["fr", "en"].includes(lire()) ? lire() : ((navigator.language || "fr").startsWith("fr") ? "fr" : "en"));
 const grille = document.getElementById("collection");
 
 // Agrandissement d'une photo (clic sur la grande image)
@@ -361,9 +374,9 @@ function afficher() {
   document.querySelectorAll("[data-t]").forEach(e => e.innerHTML = T[langue][e.dataset.t]);
   document.querySelectorAll(".dates").forEach(e => e.textContent = dates(en));
   document.getElementById("langue").textContent = en ? "FR" : "EN";
-  document.title = en ? "SANS Basiques — No-logo clothing" : "SANS Basiques — Vêtements sans logo";
+  if (!PAGE.id) document.title = en ? "SANS Basiques — No-logo clothing" : "SANS Basiques — Vêtements sans logo";
   grille.innerHTML = "";
-  for (const a of ARTICLES) {
+  for (const a of ARTICLES.filter(a => !PAGE.id || a.id === PAGE.id)) {
     const nom = en ? a.nom_en : a.nom;
     const coul = c => (en ? COULEURS_EN : COULEURS_FR)[c] || c;
     const choix = CHOIX[a.id];
@@ -374,7 +387,7 @@ function afficher() {
       <button type="button" class="photo" aria-label="${en ? "Enlarge photo" : "Agrandir la photo"}"></button>
       <div class="vignettes"></div>
       <div class="infos">
-        <h2>${nom}</h2>
+        ${PAGE.id ? `<h1>${nom}</h1>` : `<h2><a href="${adresse(a.id, en)}">${nom}</a></h2>`}
         <p>${en ? a.texte_en : a.texte}</p>
         <span class="prix"></span>
         ${a.formats.length > 1 ? `<div class="choix" data-k="format">${a.formats.map((f, i) => `<button type="button" data-v="${i}">${en ? f.nom_en : f.nom}</button>`).join("")}</div>` : ""}
@@ -455,6 +468,7 @@ function afficher() {
 }
 function afficherTenues(en) {
   const zone = document.getElementById("looks");
+  if (!zone) return;  // page d'un article
   zone.innerHTML = "";
   TENUES.forEach((t, i) => {
     const ps = t.pieces.map(([id, c]) => [ARTICLES.find(a => a.id === id), c]), tailles = TAILLES_TENUE[i];
@@ -479,7 +493,8 @@ function afficherTenues(en) {
   });
 }
 document.getElementById("langue").addEventListener("click", e => {
-  e.preventDefault(); langue = langue === "en" ? "fr" : "en"; retenir(langue); afficher();
+  e.preventDefault(); langue = langue === "en" ? "fr" : "en"; retenir(langue);
+  if (PAGE.langue) location.href = adresse(PAGE.id, langue === "en"); else afficher();
 });
 afficher();
 // Lien direct vers un article (ex. sansbasiques.github.io/#hoodie) : les cartes n'existent qu'après afficher()
@@ -488,6 +503,7 @@ if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.s
 <script>
 /* Compteur de visites anonyme (18/12) : un simple nombre, aucun témoin, rien d'enregistré dans le navigateur. */
 (function () {
+  if (PAGE.id) return;  // accueil seulement, comme l'explique la page de confidentialité
   var r = document.referrer || "", s = /tiktok/.test(r) ? "tiktok" : /instagram/.test(r) ? "instagram" : /facebook|fb\./.test(r) ? "facebook" : /youtu/.test(r) ? "youtube" : "autre";
   var d = new Date(), j = "j-" + d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
   ["total", j, "src-" + s].forEach(function (k) { fetch("https://abacus.jasoncameron.dev/hit/sansbasiques/" + k, { credentials: "omit", keepalive: true }).catch(function () {}); });
