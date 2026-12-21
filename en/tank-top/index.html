@@ -115,7 +115,7 @@
   @media (prefers-reduced-motion: reduce) { *, html { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 .choix button[hidden],.vignettes[hidden]{display:none}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "Tank top, no logo", "description": "Cotton, fitted.", "material": "cotton", "url": "https://sansbasiques.github.io/en/tank-top/", "image": ["https://sansbasiques.github.io/img/dru_noir_0.jpg", "https://sansbasiques.github.io/img/dru_blanc_0.jpg"], "offers": [{"@type": "Offer", "name": "Black", "price": "17.49", "priceCurrency": "USD", "url": "https://sansbasiques.github.io/en/tank-top/", "shippingDetails": [{"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "5.99", "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "CA"}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "5.99", "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "5.99", "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "FR"}}], "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}, {"@type": "Offer", "name": "White", "price": "17.49", "priceCurrency": "USD", "url": "https://sansbasiques.github.io/en/tank-top/", "shippingDetails": [{"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "5.99", "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "CA"}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "5.99", "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "5.99", "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "FR"}}], "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}], "brand": {"@type": "Brand", "name": "SANS Basiques"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "Tank top, no logo", "description": "Cotton, fitted.", "material": "cotton", "url": "https://sansbasiques.github.io/en/tank-top/", "image": ["https://sansbasiques.github.io/img/dru_noir_0.jpg", "https://sansbasiques.github.io/img/dru_blanc_0.jpg"], "offers": [{"@type": "Offer", "name": "Black", "price": "17.49", "priceCurrency": "USD", "url": "https://sansbasiques.github.io/en/tank-top/?couleur=noir", "shippingDetails": [{"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "5.99", "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "CA"}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "5.99", "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "5.99", "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "FR"}}], "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}, {"@type": "Offer", "name": "White", "price": "17.49", "priceCurrency": "USD", "url": "https://sansbasiques.github.io/en/tank-top/?couleur=blanc", "shippingDetails": [{"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "5.99", "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "CA"}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "5.99", "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "5.99", "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "FR"}}], "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}], "brand": {"@type": "Brand", "name": "SANS Basiques"}}]}</script>
 </head>
 <body class="fiche">
 <header><span class="logo">SANS Basiques</span><nav><a href="/en/#tenues" data-t="nt">Tenues</a><a href="#panier" id="voir-panier" data-t="panier">Panier</a><a href="#" id="langue" aria-label="Changer de langue / Change language">EN</a></nav></header>
@@ -275,7 +275,9 @@ const photos = (a, c) => a.images?.[c] ? a.images[c] : [`/img/${a.pre}_${SLUG(c)
 const lire = () => { try { return localStorage.getItem("langue"); } catch { return null; } };  // navigation privée : pas de plantage
 const retenir = v => { try { localStorage.setItem("langue", v); } catch {} };
 const CHOIX = {};  // gardé quand on change de langue
-ARTICLES.forEach(a => CHOIX[a.id] = { couleur: a.couleurs[0], taille: a.tailles[1] ?? a.tailles[0], format: 0, vue: 0 });
+// Adresse d'une couleur : /doudoune-a-capuche/?couleur=brillant (la page s'ouvre sur sa photo et son prix)
+const COULEUR = new URLSearchParams(location.search).get("couleur");
+ARTICLES.forEach(a => CHOIX[a.id] = { couleur: (PAGE.id === a.id && a.couleurs.find(c => SLUG(c) === COULEUR)) || a.couleurs[0], taille: a.tailles[1] ?? a.tailles[0], format: 0, vue: 0 });
 
 let langue = PAGE.langue || (["fr", "en"].includes(lire()) ? lire() : ((navigator.language || "fr").startsWith("fr") ? "fr" : "en"));
 const grille = document.getElementById("collection");
@@ -485,7 +487,7 @@ function afficherTenues(en) {
 }
 document.getElementById("langue").addEventListener("click", e => {
   e.preventDefault(); langue = langue === "en" ? "fr" : "en"; retenir(langue);
-  if (PAGE.langue) location.href = adresse(PAGE.id, langue === "en"); else afficher();
+  if (PAGE.langue) location.href = adresse(PAGE.id, langue === "en") + (PAGE.id ? "?couleur=" + SLUG(CHOIX[PAGE.id].couleur) : ""); else afficher();
 });
 afficher();
 // Lien direct vers un article (ex. sansbasiques.github.io/#hoodie) : les cartes n'existent qu'après afficher()
@@ -494,8 +496,11 @@ if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.s
 <script>
 /* Compteur de visites anonyme (18/12) : un simple nombre, aucun témoin, rien d'enregistré dans le navigateur. */
 (function () {
+  if (navigator.webdriver) return;  // nos propres tests ne sont pas des visites
   if (PAGE.id) return;  // accueil seulement, comme l'explique la page de confidentialité
   var r = document.referrer || "", s = /tiktok/.test(r) ? "tiktok" : /instagram/.test(r) ? "instagram" : /facebook|fb\./.test(r) ? "facebook" : /youtu/.test(r) ? "youtube" : "autre";
+  var lien = (/[?&]s=(tiktok|instagram|facebook|youtube)(&|$)/.exec(location.search) || [])[1];  // liens de nos profils (?s=tiktok) : les applis cachent souvent d'où on vient
+  if (lien) s = lien;
   var d = new Date(), j = "j-" + d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
   ["total", j, "src-" + s].forEach(function (k) { fetch("https://abacus.jasoncameron.dev/hit/sansbasiques/" + k, { credentials: "omit", keepalive: true }).catch(function () {}); });
 })();
