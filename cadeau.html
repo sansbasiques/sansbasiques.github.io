@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte-cadeau à imprimer | SANS Basiques</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23000%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2252%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --noir: #111; --gris: #6b6b6b; --fond: #f4f4f2; --ligne: #ddd; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--noir); background: var(--fond); line-height: 1.5; }
+  :focus-visible { outline: 2px solid var(--noir); outline-offset: 3px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 16px 5vw; border-bottom: 1px solid var(--ligne); }
+  header a { color: var(--noir); text-decoration: none; font-size: 14px; padding: 12px 4px; margin: -8px -4px; } header .logo { font-weight: 800; letter-spacing: .1em; font-size: 15px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 5vw 64px; display: grid; gap: 32px; }
+  h1 { font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -.01em; }
+  .intro { color: var(--gris); font-size: 15px; margin: 8px 0 24px; }
+  label, .titre { display: block; font-size: 13px; color: var(--gris); margin: 16px 0 6px; }
+  input { width: 100%; height: 48px; border: 1px solid var(--noir); border-radius: 0; background: #fff; color: var(--noir); font: inherit; font-size: 16px; padding: 0 12px; -webkit-appearance: none; appearance: none; }
+  .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 8px; }
+  .photos button { border: 1px solid var(--ligne); background: #fff; padding: 0; cursor: pointer; aspect-ratio: 1; }
+  .photos button[aria-pressed="true"] { border-color: var(--noir); outline: 2px solid var(--noir); outline-offset: 0; }
+  .photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #imprimer { width: 100%; margin-top: 24px; background: var(--noir); color: #fff; border: 0; padding: 15px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .note { font-size: 13px; color: var(--gris); margin-top: 10px; }
+  /* La carte : toutes ses mesures en % de sa largeur (cqw), donc l'écran montre exactement ce qui s'imprime */
+  .cadre { container-type: inline-size; width: 100%; max-width: 440px; margin: 0 auto; }
+  .carte { width: 100%; aspect-ratio: 5.5 / 8.4; background: #fff; border: 1px solid var(--noir); padding: 7cqw; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; }
+  .carte img { width: 74cqw; height: 74cqw; flex: 0 1 auto; min-height: 0; object-fit: contain; }
+  .carte .texte { font-size: 6.6cqw; line-height: 1.2; font-weight: 800; letter-spacing: -.01em; margin-top: 4cqw; white-space: pre-line; }
+  .noms { width: 100%; margin-top: auto; text-align: left; font-size: 4.2cqw; }
+  .noms p { display: flex; gap: 2cqw; align-items: flex-end; margin-top: 2.4cqw; } .noms span { color: var(--gris); flex: none; }
+  .noms b { flex: 1; min-width: 0; min-height: 1.35em; line-height: 1.35; border-bottom: 1px solid var(--noir); font-weight: 600; overflow-wrap: anywhere; }
+  .marque { font-size: 2.6cqw; font-weight: 800; letter-spacing: .22em; margin-top: 5cqw; }
+  @media (min-width: 800px) { main { grid-template-columns: 1fr 1fr; gap: 56px; padding-top: 48px; } }
+  @page { size: 5.5in 8.5in; margin: 0; }
+  @media print {
+    html, body { background: #fff; }
+    header, .reglages { display: none; }
+    main { display: block; padding: 0; max-width: none; }
+    .cadre { width: 5.5in; max-width: 100%; margin: 0 auto; }
+    .carte { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header><a class="logo" id="accueil" href="/">SANS Basiques</a><a href="#" id="langue" aria-label="Changer de langue / Change language">EN</a></header>
+<main>
+<section class="reglages">
+  <h1 data-t="h1"></h1>
+  <p class="intro" data-t="intro"></p>
+  <label for="pour" data-t="pour"></label><input id="pour" maxlength="40" autocomplete="off">
+  <label for="de" data-t="de"></label><input id="de" maxlength="40" autocomplete="off">
+  <p class="titre" id="t-photo" data-t="photo"></p>
+  <div class="photos" role="group" aria-labelledby="t-photo"></div>
+  <button type="button" id="imprimer" data-t="imprimer"></button>
+  <p class="note" data-t="note"></p>
+</section>
+<div class="cadre"><section class="carte">
+  <img id="grande" alt="">
+  <p class="texte" id="message"></p>
+  <div class="noms"><p><span data-t="pour_c"></span><b id="c-pour"></b></p><p><span data-t="de_c"></span><b id="c-de"></b></p></div>
+  <p class="marque">SANS Basiques</p>
+</section></div>
+</main>
+<script>
+// Rien n'est envoyé ni gardé : les noms restent dans cette page. Photos remplies par publier_site.py à partir des articles d'index.html.
+const PHOTOS = [{"id": "doudoune", "c": "mat", "v": "img/dmu_mat_0", "fr": "Doudoune à capuche, noir mat", "en": "Hooded puffer, matte black"}, {"id": "doudoune", "c": "brillant", "v": "img/dwu_brillant_0", "fr": "Doudoune à capuche, noir brillant", "en": "Hooded puffer, glossy black"}, {"id": "ajuste", "c": "noir", "v": "img/tfu_noir_0", "fr": "T-shirt ajusté, noir", "en": "Fitted tee, black"}, {"id": "ajuste", "c": "blanc", "v": "img/tfu_blanc_0", "fr": "T-shirt ajusté, blanc", "en": "Fitted tee, white"}, {"id": "debardeur", "c": "noir", "v": "img/dru_noir_0", "fr": "Débardeur, noir", "en": "Tank top, black"}, {"id": "debardeur", "c": "blanc", "v": "img/dru_blanc_0", "fr": "Débardeur, blanc", "en": "Tank top, white"}, {"id": "hoodie", "c": "noir", "v": "img/h85u_noir_0", "fr": "Hoodie sans cordon, noir", "en": "No-drawstring hoodie, black"}, {"id": "hoodie", "c": "blanc", "v": "img/h85u_blanc_0", "fr": "Hoodie sans cordon, blanc", "en": "No-drawstring hoodie, white"}, {"id": "veste", "c": "noir", "v": "img/vagu_noir_0", "fr": "Veste zippée, noir", "en": "Zip hoodie, black"}, {"id": "veste", "c": "blanc", "v": "img/vagu_blanc_0", "fr": "Veste zippée, blanc", "en": "Zip hoodie, white"}, {"id": "large", "c": "noir", "v": "img/jcdu_noir_0", "fr": "Jogging large, noir", "en": "Wide sweatpants, black"}, {"id": "large", "c": "gris", "v": "img/jcd_gris_0", "fr": "Jogging large, gris pâle", "en": "Wide sweatpants, light grey"}, {"id": "bas", "c": "noir", "v": "img/bqu_noir_0", "fr": "Bas courts, noir", "en": "Short socks, black"}, {"id": "bas", "c": "blanc", "v": "img/bqu_blanc_0", "fr": "Bas courts, blanc", "en": "Short socks, white"}];
+const T = {
+  fr: { h1: "La carte à mettre sous le sapin", h1_ap: "La carte pour accompagner ton cadeau", intro: "Le colis arrivera plus tard : la carte, elle, s'offre tout de suite.", pour: "Pour", de: "De", photo: "Photo", imprimer: "Imprimer",
+    pour_c: "Pour", de_c: "De", note: "Format demi-lettre. Laisse les noms vides pour les écrire à la main. Si rien ne s'ouvre, ouvre cette page dans Safari ou Chrome, ou fais une capture d'écran de la carte. Les noms ne sont envoyés nulle part.",
+    janvier: "Ton cadeau est en route. Il arrive en janvier.", apres: "Ton cadeau est en route. Il arrive bientôt.", titre: "Carte-cadeau à imprimer | SANS Basiques" },
+  en: { h1: "The card to put under the tree", h1_ap: "The card to go with your gift", intro: "The parcel comes later: the card can be given right away.", pour: "To", de: "From", photo: "Photo", imprimer: "Print",
+    pour_c: "To", de_c: "From", note: "Half-letter size. Leave the names blank to write them by hand. If nothing opens, open this page in Safari or Chrome, or take a screenshot of the card. The names are not sent anywhere.",
+    janvier: "Your gift is on its way. It arrives in January.", apres: "Your gift is on its way. It arrives soon.", titre: "Printable gift card | SANS Basiques" },
+};
+const $ = id => document.getElementById(id), P = new URLSearchParams(location.search);
+const lire = () => { try { return localStorage.getItem("langue"); } catch { return null; } };
+let langue = [P.get("l"), lire()].find(l => l === "fr" || l === "en") || ((navigator.language || "fr").startsWith("fr") ? "fr" : "en");
+// « en janvier » seulement si c'est vrai : la page d'accueil le calcule et le dit dans le lien (m=1) ; sans lien, vrai jusqu'au 29 décembre.
+const J = new Date(), janvier = P.has("m") ? P.get("m") === "1" : J.getMonth() === 11 && J.getDate() < 30;
+const noel = J.getMonth() === 11 && J.getDate() <= 25;
+let choisie = Math.max(0, PHOTOS.findIndex(p => p.id === P.get("article") && (!P.get("couleur") || p.c === P.get("couleur"))));
+const zone = document.querySelector(".photos");
+PHOTOS.forEach((p, i) => {
+  const b = document.createElement("button"), im = new Image();
+  b.type = "button"; im.src = `/${p.v}_s.webp`; im.alt = ""; b.append(im);
+  b.onclick = () => { choisie = i; montrer(); };
+  zone.append(b);
+});
+function montrer() {
+  const p = PHOTOS[choisie];
+  if (p) { $("grande").src = `/${p.v}.webp`; $("grande").alt = p[langue]; }
+  [...zone.children].forEach((b, i) => { b.setAttribute("aria-pressed", i === choisie); b.setAttribute("aria-label", PHOTOS[i][langue]); });
+}
+function afficher() {
+  const t = T[langue];
+  document.documentElement.lang = langue; document.title = t.titre;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = (!noel && t[e.dataset.t + "_ap"]) || t[e.dataset.t]);
+  $("message").textContent = (janvier ? t.janvier : t.apres).replace(". ", ".\n");
+  $("langue").textContent = langue === "en" ? "FR" : "EN";
+  $("accueil").href = langue === "en" ? "/en/" : "/";
+  montrer();
+}
+for (const k of ["pour", "de"]) { const maj = () => $("c-" + k).textContent = $(k).value.trim(); $(k).oninput = maj; maj(); }
+$("langue").onclick = e => { e.preventDefault(); langue = langue === "en" ? "fr" : "en"; try { localStorage.setItem("langue", langue); } catch {} afficher(); };
+$("imprimer").onclick = async () => { try { await $("grande").decode(); } catch {} print(); };
+afficher();
+</script>
+</body>
+</html>

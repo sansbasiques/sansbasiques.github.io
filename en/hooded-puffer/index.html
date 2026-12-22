@@ -55,6 +55,7 @@
   .stock { font-size: 13px !important; color: var(--noir) !important; font-weight: 600; }
   .barre { display: block; height: 3px; background: var(--ligne); margin-bottom: 6px; } .barre i { display: block; height: 100%; background: var(--noir); }
   .hero .livraison { font-size: 14px; margin-top: 12px; }
+  .hero .cadeau, .aide .cadeau { font-size: 14px; margin-top: 8px; } .cadeau a { color: var(--noir); text-underline-offset: 3px; display: inline-block; padding: 6px 0; }
   .prix small { font-size: 13px; font-weight: 400; color: var(--gris); }
   .libelle { font-size: 13px; color: var(--gris); margin-bottom: -6px; }
   .libelle b { color: var(--noir); font-weight: 600; }
@@ -129,7 +130,7 @@
 
 
 <section class="aide" id="aide">
-  <div><h2 data-t="a1t">Livraison</h2><p data-t="a1">Vêtements fabriqués en Chine et expédiés directement de l'atelier : 10 à 20 jours ouvrables. Commandé aujourd'hui : reçu <span class="dates"></span> environ. 5,99 $ US, gratuite dès 49 $ US d'achat. Taxes affichées avant le paiement. Numéro de suivi par courriel. Colis perdu : on le renvoie ou on te rembourse.</p></div>
+  <div><h2 data-t="a1t">Livraison</h2><p data-t="a1">Vêtements fabriqués en Chine et expédiés directement de l'atelier : 10 à 20 jours ouvrables. Commandé aujourd'hui : reçu <span class="dates"></span> environ. 5,99 $ US, gratuite dès 49 $ US d'achat. Taxes affichées avant le paiement. Numéro de suivi par courriel. Colis perdu : on le renvoie ou on te rembourse.</p><p class="cadeau"><a></a></p></div>
   <div><h2 data-t="a2t">Retours</h2><p data-t="a2">Article abîmé, défectueux ou différent de la commande : écris-nous dans les 30 jours avec une photo, on le remplace ou on te rembourse, sans frais. Pas d'échange de taille pour l'instant. <a href="/conditions.html">Conditions de vente</a></p></div>
   <div><h2 data-t="a3t">Tailles</h2><p data-t="a3">Guides en centimètres et en pouces sous les articles. Mesure à plat un vêtement que tu portes déjà et compare. Entre deux tailles, prends la plus grande.</p></div>
   <div><h2 data-t="a4t">Contact</h2><p data-t="a4"><a href="mailto:kinda.useful.sans@gmail.com">kinda.useful.sans@gmail.com</a><br>Réponse en moins de 48 h.</p></div>
@@ -363,12 +364,22 @@ panier.addEventListener("keydown", e => {
 // Une fois la page affichée, les autres photos se chargent en arrière-plan : changer de couleur est instantané
 addEventListener("load", () => setTimeout(() => ARTICLES.forEach(a => a.couleurs.forEach(c => photos(a, c).forEach(u => { new Image().src = F(u, 1); }))), 400));
 
+// Carte à imprimer (cadeau.html) pour les cadeaux qui arrivent après Noël. « En janvier » n'est dit que si les deux dates de livraison y sont (m=1).
+function lienCadeau(en) {
+  const d = new Date(), noel = d.getMonth() === 11 && d.getDate() <= 25, m = [10, 20].every(n => dansOuvrables(n).getMonth() === 0) ? 1 : 0;
+  document.querySelectorAll(".cadeau a").forEach(e => {
+    e.textContent = noel ? (en ? "For Christmas? It will arrive in January: print the card to put under the tree" : "C'est pour Noël ? Il arrivera en janvier : imprime la carte à mettre sous le sapin") : en ? "Is it a gift? Print the card" : "C'est un cadeau ? Imprime la carte";
+    const vers = () => e.href = `/cadeau.html?l=${langue}&m=${m}` + (PAGE.id ? `&article=${PAGE.id}&couleur=${SLUG(CHOIX[PAGE.id].couleur)}` : "");
+    vers(); e.onclick = () => { vers(); compter("carte-cadeau"); };  // la couleur choisie au moment du clic
+  });
+}
 function afficher() {
   const en = langue === "en";
   document.documentElement.lang = langue;
   document.querySelectorAll("[data-t]").forEach(e => e.innerHTML = T[langue][e.dataset.t]);
   document.querySelectorAll('footer a[href*=".html"]').forEach(e => e.hash = en ? "en" : "");  // conditions et confidentialité : directement en anglais
   document.querySelectorAll(".dates").forEach(e => e.textContent = dates(en));
+  lienCadeau(en);
   document.getElementById("langue").textContent = en ? "FR" : "EN";
   if (!PAGE.id) document.title = en ? "SANS Basiques — No-logo clothing" : "SANS Basiques — Vêtements sans logo";
   grille.innerHTML = "";
