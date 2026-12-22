@@ -128,7 +128,7 @@
 
 
 <section class="aide" id="aide">
-  <div><h2 data-t="a1t">Livraison</h2><p data-t="a1">Vêtements fabriqués en Chine et expédiés directement de l'atelier : 10 à 20 jours ouvrables. Commandé aujourd'hui : reçu <span class="dates"></span> environ. 5,99 $ US, gratuite dès 50 $ US d'achat. Taxes affichées avant le paiement. Numéro de suivi par courriel. Colis perdu : on le renvoie ou on te rembourse.</p></div>
+  <div><h2 data-t="a1t">Livraison</h2><p data-t="a1">Vêtements fabriqués en Chine et expédiés directement de l'atelier : 10 à 20 jours ouvrables. Commandé aujourd'hui : reçu <span class="dates"></span> environ. 5,99 $ US, gratuite dès 49 $ US d'achat. Taxes affichées avant le paiement. Numéro de suivi par courriel. Colis perdu : on le renvoie ou on te rembourse.</p></div>
   <div><h2 data-t="a2t">Retours</h2><p data-t="a2">Article abîmé, défectueux ou différent de la commande : écris-nous dans les 30 jours avec une photo, on le remplace ou on te rembourse, sans frais. Pas d'échange de taille pour l'instant. <a href="/conditions.html">Conditions de vente</a></p></div>
   <div><h2 data-t="a3t">Tailles</h2><p data-t="a3">Guides en centimètres et en pouces sous les articles. Mesure à plat un vêtement que tu portes déjà et compare. Entre deux tailles, prends la plus grande.</p></div>
   <div><h2 data-t="a4t">Contact</h2><p data-t="a4"><a href="mailto:kinda.useful.sans@gmail.com">kinda.useful.sans@gmail.com</a><br>Réponse en moins de 48 h.</p></div>
@@ -152,9 +152,9 @@ const adresse = (id, en) => id ? (en ? `/en/${PAGES[id][1]}/` : `/${PAGES[id][0]
 const T = {
   en: { panier: "Cart", nt: "Outfits", t1: "Full outfits", t2: "Everything you need, in one click. Free shipping.", h1: "No logo. <br>No brand. <br>Just the clothes.",
     sous: "Plain basics in black, white and grey. You pay for the clothes, not a name on your chest.",
-    livr: "Shipping US$5.99 to Canada, the US and France, free over US$50. Order today, get it <span class='dates'></span> (estimate).",
+    livr: "Shipping US$5.99 to Canada, the US and France, free from US$49. Order today, get it <span class='dates'></span> (estimate).",
     a1t: "Shipping",
-    a1: `Clothes made in China, shipped directly from the workshop: 10 to 20 business days. Order today: delivered <span class="dates"></span> (estimate). US$5.99, free over US$50. Taxes shown before payment. Tracking number by email. Lost parcel: we resend it or refund you.`,
+    a1: `Clothes made in China, shipped directly from the workshop: 10 to 20 business days. Order today: delivered <span class="dates"></span> (estimate). US$5.99, free from US$49. Taxes shown before payment. Tracking number by email. Lost parcel: we resend it or refund you.`,
     a2t: "Returns",
     a2: 'Damaged, defective or different from what you ordered: email us within 30 days with a photo and we replace or refund it at no cost. No size exchanges for now. <a href="/conditions.html#en">Terms of sale</a>',
     a3t: "Sizes",
@@ -304,7 +304,7 @@ document.addEventListener("keydown", e => {
 
 // Panier : gardé dans le navigateur du client, payé en un seul lien Payhip. Celui de Payhip ne s'ouvre pas dans TikTok et Instagram sur iPhone
 // (témoins tiers bloqués). Payhip n'accepte qu'une couleur et une taille par article et par commande : un autre choix remplace le premier, et on le dit.
-const GRATUIT = 50, PORT = 5.99, MAX = 3;
+const GRATUIT = 49, PORT = 5.99, MAX = 3;
 const panier = document.getElementById("panier"), volet = panier.querySelector(".volet"), article = id => ARTICLES.find(a => a.id === id);
 let PANIER = [], avantPanier = null, remplace = false;
 try { PANIER = JSON.parse(localStorage.getItem("panier")).filter(l => article(l.id)?.couleurs.includes(l.couleur) && article(l.id).tailles.includes(l.taille) && l.q >= 1 && l.q <= MAX); } catch {}
