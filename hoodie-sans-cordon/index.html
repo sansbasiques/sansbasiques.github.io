@@ -60,7 +60,7 @@
   .prix { font-size: 22px; font-weight: 800; }
   .stock { font-size: 13px !important; color: var(--noir) !important; font-weight: 600; }
   .barre { display: block; height: 3px; background: var(--ligne); margin-bottom: 6px; } .barre i { display: block; height: 100%; background: var(--noir); }
-  .hero .livraison { font-size: 14px; margin-top: 12px; }
+  .hero .livraison { font-size: 14px; margin-top: 12px; } .livraison strong { color: var(--noir); }
   .hero .cadeau, .aide .cadeau { font-size: 14px; margin-top: 8px; } .cadeau a { color: var(--noir); text-underline-offset: 3px; display: inline-block; padding: 6px 0; }
   .prix small { font-size: 13px; font-weight: 400; color: var(--gris); }
   .libelle { font-size: 13px; color: var(--gris); margin-bottom: -6px; }
@@ -120,6 +120,14 @@
   footer a { color: inherit; }
   .legal { flex-basis: 100%; font-size: 11px; } .legal summary { cursor: pointer; list-style: none; } .legal p { margin: 6px 0 0; }
   @media (max-width: 480px) { header { padding: 16px 5vw; } .logo { letter-spacing: .1em; font-size: 15px; } nav { gap: 14px; } .hero { padding: 9vh 5vw 7vh; } .hero p { font-size: 17px; } .grille { padding: 0 5vw 8vh; } }
+  @media (max-width: 620px) {  /* accueil sur téléphone : 2 articles par ligne, toute la case ouvre la page de l'article */
+    body:not(.fiche) #collection { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    body:not(.fiche) #collection .carte { position: relative; } body:not(.fiche) #collection .photo { visibility: hidden; } body:not(.fiche) #collection .photo img { visibility: visible; }
+    body:not(.fiche) #collection .carte > .vignettes, body:not(.fiche) #collection .infos > :not(h2):not(.prix) { display: none; }
+    body:not(.fiche) #collection .infos { padding: 12px; gap: 4px; } body:not(.fiche) #collection h2 { font-size: 15px; line-height: 1.3; } body:not(.fiche) #collection .prix { font-size: 17px; margin-top: auto; } body:not(.fiche) #collection .prix small { display: none; }
+    body:not(.fiche) :is(#ajuste, #debardeur, #bas) { order: 1; }  /* l'hiver d'abord */
+    body:not(.fiche) #collection h2 a::after { content: ""; position: absolute; inset: 0; }
+  }
   @media (prefers-reduced-motion: reduce) { *, html { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 .choix button[hidden],.vignettes[hidden]{display:none}
 </style>
@@ -162,7 +170,7 @@ const adresse = (id, en) => id ? (en ? `/en/${PAGES[id][1]}/` : `/${PAGES[id][0]
 const T = {
   en: { panier: "Cart", nt: "Outfits", t1: "Full outfits", t2: "Everything you need, in one click. Free shipping.", h1: "No logo. <br>No brand. <br>Just the clothes.",
     sous: "Plain basics in black, white and grey. You pay for the clothes, not a name on your chest.",
-    livr: "Free shipping across Canada. Prices in Canadian dollars. Order today, get it <span class='dates'></span> (estimate).",
+    livr: "<strong>Free shipping across Canada.</strong> Prices in Canadian dollars. Order today, get it <span class='dates'></span> (estimate).",
     a1t: "Shipping",
     a1: `Clothes made in China, shipped directly from the workshop: 10 to 20 business days. Order today: delivered <span class="dates"></span> (estimate). Free across Canada. Taxes shown before payment. Tracking number by email. Lost parcel: we resend it or refund you.`,
     a2t: "Returns",
@@ -223,7 +231,7 @@ const ARTICLES = [
     texte_en: "70% combed cotton, wide leg, elastic waist.",
     couleurs: ["Noir", "Gris"], tailles: ["S", "M", "L"], vues: 1,
     images: { "Noir": ["/img/jcdu_noir_0"], "Gris": ["/img/jcd_gris_0"] } },
-  { id: "bas", compo: "coton et polyester", compo_en: "cotton and polyester", pre: "bqu", nom: "Bas courts", nom_en: "Short socks", url: "https://payhip.com/b/VaeGA", formats: [{ prix: 21.99 }],
+  { id: "bas", compo: "coton et polyester", compo_en: "cotton and polyester", pre: "bqu", nom: "Bas courts (paquet de 3)", nom_en: "Short socks (3-pack)", url: "https://payhip.com/b/VaeGA", formats: [{ prix: 21.99 }],
     texte: "Coton et polyester, unis, paquet de 3 paires. Taille unique (39-45).",
     texte_en: "Cotton and polyester, plain, pack of 3 pairs. One size (EU 39-45).",
     couleurs: ["Noir", "Blanc"], tailles: ["Unique"], vues: 1,
@@ -445,6 +453,7 @@ function afficher() {
     const bouton = carte.querySelector(".ajouter"), direct = carte.querySelector(".direct");
     bouton.onclick = () => { ajouter(a, choix); compter("panier-" + a.id); };
     direct.onclick = () => compter("achat-" + a.id);
+    if (!PAGE.id) carte.querySelector("h2 a").onclick = () => { if (matchMedia("(max-width: 620px)").matches) compter("grille-" + a.id); };
     const cadre = carte.querySelector(".photo"), vign = carte.querySelector(".vignettes");
     const NOMS = [en ? "Front" : "Face", en ? "Back" : "Dos", en ? "Sizes" : "Tailles", en ? "More" : "Autre"], L = a.images ? a.images[a.couleurs[0]].map((_, k) => k ? 3 : 0) : a.vues === 1 ? [0, 2] : [0, 1, 2];
     let attendue = "";
@@ -459,7 +468,7 @@ function afficher() {
       const im = new Image();
       im.alt = `${nom} — ${coul(choix.couleur)} — ${NOMS[L[choix.vue]]}`;
       im.decoding = "async";
-      im.sizes = "(max-width: 700px) 90vw, 440px";
+      im.sizes = (PAGE.id ? "" : "(max-width: 620px) 45vw, ") + "(max-width: 700px) 90vw, 440px";
       if (F(u) !== u) im.srcset = `${u}_s.webp 560w, ${u}.webp 1000w`;
       im.src = F(u);
       im.onload = () => {  // fondu : l'ancienne photo reste jusqu'à ce que la nouvelle soit prête
