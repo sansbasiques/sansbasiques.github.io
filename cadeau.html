@@ -82,7 +82,7 @@ const lire = () => { try { return localStorage.getItem("langue"); } catch { retu
 let langue = [P.get("l"), lire()].find(l => l === "fr" || l === "en") || ((navigator.language || "fr").startsWith("fr") ? "fr" : "en");
 // « en janvier » seulement si c'est vrai : la page d'accueil le calcule et le dit dans le lien (m=1) ; sans lien, vrai jusqu'au 29 décembre.
 const J = new Date(), janvier = P.has("m") ? P.get("m") === "1" : J.getMonth() === 11 && J.getDate() < 30;
-const noel = J.getMonth() === 11 && J.getDate() <= 25;
+const M = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Toronto" })), noel = M.getMonth() === 11 && M.getDate() <= 25;
 let choisie = Math.max(0, PHOTOS.findIndex(p => p.id === P.get("article") && (!P.get("couleur") || p.c === P.get("couleur"))));
 const zone = document.querySelector(".photos");
 PHOTOS.forEach((p, i) => {

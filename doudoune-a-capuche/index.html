@@ -147,7 +147,7 @@
 
 <section class="aide" id="aide">
   <div><h2 data-t="a1t">Livraison</h2><p data-t="a1">Vêtements fabriqués en Chine et expédiés directement de l'atelier : 10 à 20 jours ouvrables. Commandé aujourd'hui : reçu <span class="dates"></span> environ. Gratuite partout au Canada. Taxes affichées avant le paiement. Numéro de suivi par courriel. Colis perdu : on le renvoie ou on te rembourse.</p><p class="cadeau"><a></a></p></div>
-  <div><h2 data-t="a2t">Retours</h2><p data-t="a2">Article abîmé, défectueux ou différent de la commande : écris-nous dans les 30 jours avec une photo, on le remplace ou on te rembourse, sans frais. Mauvaise taille&nbsp;? Écris-nous dans les 30 jours : on t'envoie la bonne à −30 %, et tu gardes la première. <a href="/conditions.html">Conditions de vente</a></p></div>
+  <div><h2 data-t="a2t">Retours</h2><p data-t="a2">Article abîmé, défectueux ou différent de la commande : écris-nous dans les 30 jours avec une photo, on le remplace ou on te rembourse, sans frais. Mauvaise taille&nbsp;? Écris-nous dans les 30 jours suivant la réception : on t'envoie la bonne à −30 %, et tu gardes la première. <a href="/conditions.html">Conditions de vente</a></p></div>
   <div><h2 data-t="a3t">Tailles</h2><p data-t="a3">Guides en centimètres et en pouces sous les articles. Mesure à plat un vêtement que tu portes déjà et compare. Entre deux tailles, prends la plus grande.</p></div>
   <div><h2 data-t="a4t">Contact</h2><p data-t="a4"><a href="mailto:kinda.useful.sans@gmail.com">kinda.useful.sans@gmail.com</a><br>Réponse en moins de 48 h.</p></div>
 </section>
@@ -176,7 +176,7 @@ const T = {
     a1t: "Shipping",
     a1: `Clothes made in China, shipped directly from the workshop: 10 to 20 business days. Order today: delivered <span class="dates"></span> (estimate). Free across Canada. Taxes shown before payment. Tracking number by email. Lost parcel: we resend it or refund you.`,
     a2t: "Returns",
-    a2: 'Damaged, defective or different from what you ordered: email us within 30 days with a photo and we replace or refund it at no cost. Wrong size? Email us within 30 days: we send you the right one at 30% off, and you keep the first one. <a href="/conditions.html#en">Terms of sale</a>',
+    a2: 'Damaged, defective or different from what you ordered: email us within 30 days with a photo and we replace or refund it at no cost. Wrong size? Email us within 30 days of delivery: we send you the right one at 30% off, and you keep the first one. <a href="/conditions.html#en">Terms of sale</a>',
     a3t: "Sizes",
     a3: "Size guides in centimetres and inches are under the items. Lay a piece you already wear flat, measure it and compare. Between two sizes, size up.",
     a4t: "Contact",
@@ -418,7 +418,8 @@ addEventListener("load", () => setTimeout(() => ARTICLES.forEach(a => a.couleurs
 
 // Carte à imprimer (cadeau.html) pour les cadeaux qui arrivent après Noël. « En janvier » n'est dit que si les deux dates de livraison y sont (m=1).
 function lienCadeau(en) {
-  const d = new Date(), noel = d.getMonth() === 11 && d.getDate() <= 25, m = [10, 20].every(n => dansOuvrables(n).getMonth() === 0) ? 1 : 0;
+  const d = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Toronto" })), noel = d.getMonth() === 11 && d.getDate() <= 25, m = [10, 20].every(n => dansOuvrables(n).getMonth() === 0) ? 1 : 0;
+  document.querySelectorAll(".cadeau").forEach(e => e.hidden = !noel);  // plus de carte-cadeau à partir du 26 décembre, heure de Montréal
   document.querySelectorAll(".cadeau a").forEach(e => {
     e.textContent = noel ? (en ? "For Christmas? It will arrive in January: print the card to put under the tree" : "C'est pour Noël ? Il arrivera en janvier : imprime la carte à mettre sous le sapin") : en ? "Is it a gift? Print the card" : "C'est un cadeau ? Imprime la carte";
     const vers = () => e.href = `/cadeau.html?l=${langue}&m=${m}` + (PAGE.id ? `&article=${PAGE.id}&couleur=${SLUG(CHOIX[PAGE.id].couleur)}` : "");
