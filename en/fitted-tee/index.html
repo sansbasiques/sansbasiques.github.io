@@ -155,7 +155,9 @@
 const PAGE = {"id": "ajuste", "langue": "en"};
 // Adresse de chaque article : /<français>/ et /en/<anglais>/. Ne plus changer une fois en ligne (Google).
 const PAGES = { doudoune: ["doudoune-a-capuche", "hooded-puffer"], ajuste: ["t-shirt-ajuste", "fitted-tee"], debardeur: ["debardeur", "tank-top"], hoodie: ["hoodie-sans-cordon", "no-drawstring-hoodie"],
-  veste: ["veste-zippee", "zip-hoodie"], large: ["jogging-large", "wide-sweatpants"], bas: ["bas-courts", "short-socks"] };
+  veste: ["veste-zippee", "zip-hoodie"], large: ["jogging-large", "wide-sweatpants"], bas: ["bas-courts", "short-socks"],
+  quart: ["chandail-quart-de-zip", "quarter-zip-sweater"],
+  tuque: ["tuque", "beanie"] };
 const adresse = (id, en) => id ? (en ? `/en/${PAGES[id][1]}/` : `/${PAGES[id][0]}/`) : en ? "/en/" : "/";
 const T = {
   en: { panier: "Cart", nt: "Outfits", t1: "Full outfits", t2: "Everything you need, in one click. Free shipping.", h1: "No logo. <br>No brand. <br>Just the clothes.",
@@ -211,6 +213,11 @@ const ARTICLES = [
     texte_en: "Heavyweight, loose fit, silver zip, no drawstrings.",
     couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L"], vues: 1,
     images: { "Noir": ["/img/vagu_noir_0"], "Blanc": ["/img/vagu_blanc_0"] } },
+  { id: "quart", compo: "100 % polyester, selon le fabricant", compo_en: "100% polyester, per the manufacturer", pre: "qzu", nom: "Chandail quart de zip", nom_en: "Quarter-zip sweater", url: "https://payhip.com/b/Y5HBK", formats: [{ prix: 49.49 }],
+    texte: "100 % polyester, maille côtelée, col montant, coupe ample.",
+    texte_en: "100% polyester, ribbed knit, stand collar, loose fit.",
+    couleurs: ["Noir"], tailles: ["S", "M", "L", "XL"], vues: 1,
+    images: { "Noir": ["/img/qzu_noir_0"] } },
   { id: "large", compo: "70 % coton peigné, 30 % polyester", compo_en: "70% combed cotton, 30% polyester", pre: "jcd", nom: "Jogging large", nom_en: "Wide sweatpants", url: "https://payhip.com/b/SVMjH", formats: [{ prix: 39.99 }],
     texte: "70 % coton peigné, jambe large, taille élastique.",
     texte_en: "70% combed cotton, wide leg, elastic waist.",
@@ -221,6 +228,11 @@ const ARTICLES = [
     texte_en: "Cotton and polyester, plain, pack of 3 pairs. One size (EU 39-45).",
     couleurs: ["Noir", "Blanc"], tailles: ["Unique"], vues: 1,
     images: { "Noir": ["/img/bqu_noir_0"], "Blanc": ["/img/bqu_blanc_0"] } },
+  { id: "tuque", compo: "acrylique, selon le fabricant", compo_en: "acrylic, per the manufacturer", pre: "tqu", nom: "Tuque (paquet de 2)", nom_en: "Beanie (2-pack)", url: "https://payhip.com/b/x4oUJ", formats: [{ prix: 24.99 }],
+    texte: "Acrylique, unie, à revers. Paquet de 2, taille unique.",
+    texte_en: "Acrylic, plain, cuffed. Pack of 2, one size.",
+    couleurs: ["Noir"], tailles: ["Unique"], vues: 1,
+    images: { "Noir": ["/img/tqu_noir_0"] } },
 ];
 const GUIDES = {
   hoodie: [{ lignes: [["S", 112, 63], ["M", 117, 66], ["L", 122, 69], ["XL", 127, 72]] }],
@@ -229,6 +241,8 @@ const GUIDES = {
   veste: [{ lignes: [["S", 126, 70], ["M", 130, 72], ["L", 134, 74]] }],
   doudoune: [{ titre: "Noir mat", titre_en: "Matte black", lignes: [["S", 124, 68], ["M", 128, 70], ["L", 132, 72], ["XL", 136, 74]] }, { titre: "Noir brillant", titre_en: "Glossy black", lignes: [["S", 116, 72], ["M", 120, 74], ["L", 124, 75], ["XL", 128, 77]] }],
   debardeur: [{ tete: ["Poitrine (au repos)", "Longueur"], tete_en: ["Chest (relaxed)", "Length"], lignes: [["S", 80, 68], ["M", 85, 70], ["L", 90, 70]], note: "Très ajusté : le tissu s'étire. Entre deux tailles, prends la plus grande.", note_en: "Very fitted: the fabric stretches. Between two sizes, size up." }],
+  quart: [{ lignes: [["S", 112, 64], ["M", 116, 66], ["L", 120, 68], ["XL", 124, 70]], note: "Mesures du fabricant, à 1 à 3 cm près.", note_en: "Manufacturer's measurements, within 1 to 3 cm." }],
+  tuque: [{ tete: ["Largeur à plat", "Hauteur, revers plié"], tete_en: ["Width, laid flat", "Height, cuff folded"], lignes: [["Unique", 20, 21]], lignes_en: [["One size", 20, 21]], note: "Revers de 7 cm. Mesures du fabricant.", note_en: "7 cm cuff. Manufacturer's measurements." }],
 };
 const cmpo = (v, en, brut) => typeof v !== "number" || brut ? v : `${v} cm <span class="po">(${Math.round(v / 2.54)}${en ? " in" : " po"})</span>`;
 // Dit sous la description, visible sans ouvrir le guide des tailles
@@ -246,6 +260,8 @@ const CLES = {
   doudoune: { couleur: { "Mat": "1797712000172", "Brillant": "1797715687255" }, taille: T_("179718841611", "179718841612", "179718841613", "1797610125692") },
   ajuste: { couleur: { "Noir": "1797178584661", "Blanc": "1797178584665" }, taille: T_("1797178599830", "1797178599832", "1797178599833", "1797178599836") },  bas: { couleur: { "Noir": "179731745700", "Blanc": "179731745701" }, taille: {} },
   debardeur: { couleur: { "Noir": "179739141700", "Blanc": "179739141701" }, taille: { S: "179739141710", M: "179739141711", L: "179739141712" } },
+  quart: { couleur: { "Noir": "1797983741763" }, taille: T_("1797983753916", "1797983753918", "1797983753919", "1797983753921") },
+  tuque: { couleur: { "Noir": "1797983803513" }, taille: {} },
 };
 function variante(a, choix) {
   const k = CLES[a.id];
@@ -278,6 +294,7 @@ const TENUES = [
   { nom: "Tout noir", nom_en: "All black", pieces: [["hoodie", "Noir"], ["large", "Noir"], ["bas", "Noir"]] },
   { nom: "Noir et blanc", nom_en: "Black and white", pieces: [["ajuste", "Blanc"], ["large", "Noir"], ["bas", "Blanc"]] },
   { nom: "Grand froid", nom_en: "Cold days", froid: true, pieces: [["doudoune", "Mat"], ["large", "Gris"], ["hoodie", "Noir"]] },
+  { nom: "Noir et gris", nom_en: "Black and grey", pieces: [["quart", "Noir"], ["large", "Gris"], ["tuque", "Noir"]] },
 ];
 const TAILLES_TENUE = TENUES.map(() => ({ haut: "M", bas: "M" }));
 
@@ -521,7 +538,7 @@ function afficherTenues(en) {
     const lien = carte.querySelector(".acheter");
     const maj = () => {
       carte.querySelectorAll(".choix button").forEach(b => { const on = tailles[b.parentNode.dataset.k] === b.dataset.v; b.classList.toggle("actif", on); b.setAttribute("aria-pressed", on); });
-      lien.href = lienPaiement(...ps.map(([a, c]) => [a, { couleur: c, taille: a.id === "bas" ? "Unique" : a.id === "large" ? tailles.bas : tailles.haut }]));
+      lien.href = lienPaiement(...ps.map(([a, c]) => [a, { couleur: c, taille: a.tailles[0] === "Unique" ? "Unique" : a.id === "large" ? tailles.bas : tailles.haut }]));
     };
     carte.querySelectorAll(".choix button").forEach(b => b.onclick = () => { tailles[b.parentNode.dataset.k] = b.dataset.v; maj(); });
     lien.onclick = () => compter("tenue-" + (i + 1));
