@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jogging large sans logo | SANS Basiques</title>
-<meta name="description" content="70 % coton peigné, jambe large, taille élastique. En noir ou gris pâle. Aucun logo. 39,99 $, livré au Canada.">
+<meta name="description" content="70 % coton peigné, jambe large, taille élastique. En noir ou gris pâle. Aucun logo. 39,99 $, livraison gratuite au Canada.">
 <meta property="og:title" content="Jogging large sans logo | SANS Basiques">
-<meta property="og:description" content="70 % coton peigné, jambe large, taille élastique. En noir ou gris pâle. Aucun logo. 39,99 $, livré au Canada.">
+<meta property="og:description" content="70 % coton peigné, jambe large, taille élastique. En noir ou gris pâle. Aucun logo. 39,99 $, livraison gratuite au Canada.">
 <meta property="og:image" content="https://sansbasiques.github.io/img/jcdu_noir_0.jpg">
 <meta property="og:url" content="https://sansbasiques.github.io/jogging-large/">
 <meta property="og:type" content="product">
@@ -67,6 +67,7 @@
   .libelle { font-size: 13px; color: var(--gris); margin-bottom: -6px; }
   .libelle b { color: var(--noir); font-weight: 600; }
   .note { font-size: 12px !important; text-align: center; margin-top: -4px; }
+  .infos .conseil { text-align: left; }
   .choix { display: flex; gap: 6px; flex-wrap: wrap; }
   .choix button { border: 1px solid var(--noir); background: #fff; color: var(--noir); padding: 7px 12px; font-size: 13px; cursor: pointer; min-width: 44px; min-height: 44px; transition: background .18s, color .18s; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
   .choix button i { width: 13px; height: 13px; border-radius: 50%; border: 1px solid #999; display: inline-block; }
@@ -140,13 +141,13 @@
 
 <p class="retour"><a href="/">← Tous les articles</a></p>
 
-<section class="grille" id="collection"><h1>Jogging large sans logo | SANS Basiques</h1><p>70 % coton peigné, jambe large, taille élastique. En noir ou gris pâle. Aucun logo. 39,99 $, livré au Canada.</p></section>
+<section class="grille" id="collection"><h1>Jogging large sans logo | SANS Basiques</h1><p>70 % coton peigné, jambe large, taille élastique. En noir ou gris pâle. Aucun logo. 39,99 $, livraison gratuite au Canada.</p></section>
 
 
 
 <section class="aide" id="aide">
   <div><h2 data-t="a1t">Livraison</h2><p data-t="a1">Vêtements fabriqués en Chine et expédiés directement de l'atelier : 10 à 20 jours ouvrables. Commandé aujourd'hui : reçu <span class="dates"></span> environ. Gratuite partout au Canada. Taxes affichées avant le paiement. Numéro de suivi par courriel. Colis perdu : on le renvoie ou on te rembourse.</p><p class="cadeau"><a></a></p></div>
-  <div><h2 data-t="a2t">Retours</h2><p data-t="a2">Article abîmé, défectueux ou différent de la commande : écris-nous dans les 30 jours avec une photo, on le remplace ou on te rembourse, sans frais. Pas d'échange de taille pour l'instant. <a href="/conditions.html">Conditions de vente</a></p></div>
+  <div><h2 data-t="a2t">Retours</h2><p data-t="a2">Article abîmé, défectueux ou différent de la commande : écris-nous dans les 30 jours avec une photo, on le remplace ou on te rembourse, sans frais. Mauvaise taille&nbsp;? Écris-nous dans les 30 jours : on t'envoie la bonne à −30 %, et tu gardes la première. <a href="/conditions.html">Conditions de vente</a></p></div>
   <div><h2 data-t="a3t">Tailles</h2><p data-t="a3">Guides en centimètres et en pouces sous les articles. Mesure à plat un vêtement que tu portes déjà et compare. Entre deux tailles, prends la plus grande.</p></div>
   <div><h2 data-t="a4t">Contact</h2><p data-t="a4"><a href="mailto:kinda.useful.sans@gmail.com">kinda.useful.sans@gmail.com</a><br>Réponse en moins de 48 h.</p></div>
 </section>
@@ -175,7 +176,7 @@ const T = {
     a1t: "Shipping",
     a1: `Clothes made in China, shipped directly from the workshop: 10 to 20 business days. Order today: delivered <span class="dates"></span> (estimate). Free across Canada. Taxes shown before payment. Tracking number by email. Lost parcel: we resend it or refund you.`,
     a2t: "Returns",
-    a2: 'Damaged, defective or different from what you ordered: email us within 30 days with a photo and we replace or refund it at no cost. No size exchanges for now. <a href="/conditions.html#en">Terms of sale</a>',
+    a2: 'Damaged, defective or different from what you ordered: email us within 30 days with a photo and we replace or refund it at no cost. Wrong size? Email us within 30 days: we send you the right one at 30% off, and you keep the first one. <a href="/conditions.html#en">Terms of sale</a>',
     a3t: "Sizes",
     a3: "Size guides in centimetres and inches are under the items. Lay a piece you already wear flat, measure it and compare. Between two sizes, size up.",
     a4t: "Contact",
@@ -259,7 +260,7 @@ const PRECISION = { hoodie: ["Petit texte du fabricant à l'intérieur du col, r
 const guide = (a, en) => `<details class="guide"${PAGE.id ? " open" : ""}><summary>${!GUIDES[a.id] ? (en ? "Fabric" : "Matière") : en ? "Sizes and fabric" : "Tailles et matière"}</summary>${(GUIDES[a.id] || []).map(g => {
   const t = (en ? g.tete_en : g.tete) || (en ? ["Chest", "Length"] : ["Poitrine", "Longueur"]);
   return `<table>${g.titre ? `<caption>${en ? g.titre_en : g.titre}</caption>` : ""}<tr><th></th><th>${t[0]}</th><th>${t[1]}</th></tr>${(en && g.lignes_en || g.lignes).map(l => `<tr><th>${l[0]}</th><td>${cmpo(l[1], en, g.brut)}</td><td>${cmpo(l[2], en, g.brut)}</td></tr>`).join("")}</table>${g.note ? `<p class="note">${en ? g.note_en : g.note}</p>` : ""}`;
-}).join("")}<p class="note">${en ? "Fabric: " + a.compo_en : "Matière : " + a.compo}.</p></details>`;
+}).join("")}${a.tailles[0] === "Unique" ? "" : `<p class="note">${en ? "Wrong size? Get the right one at 30% off and keep the first." : "Mauvaise taille&nbsp;? La bonne à −30 %, et tu gardes la première."}</p>`}<p class="note">${en ? "Fabric: " + a.compo_en : "Matière : " + a.compo}.</p></details>`;
 // Références des options sur Payhip : le bouton ouvre le paiement avec la variante déjà choisie.
 const T_ = (s, m, l, xl) => ({ S: s, M: m, L: l, XL: xl });
 const CLES = {
@@ -287,6 +288,7 @@ function lienPayhip(produits, pieces) {  // produits : [code, quantité, variant
 }
 const argent = (n, en) => { const s = Number.isInteger(n) ? String(n) : n.toFixed(2); return en ? `$${s}` : `${s.replace(".", ",")} $`; };
 const offert = en => GRATUIT ? "" : en ? "free shipping" : "livraison gratuite";
+const recu = en => en ? `Arrives ${dates(en)} (estimate), free shipping.` : `Reçu ${dates(en)} environ, livraison gratuite.`;
 const caisse = en => en ? "Secure checkout by Payhip (card or PayPal). The page is in French." : "Paiement sécurisé par Payhip (carte ou PayPal).";
 // D'où vient la visite : ?s=tiktok, instagram, facebook ou youtube (liens de nos profils). Sur la page d'un article, lu dans l'adresse de la page d'avant : rien n'est gardé dans le navigateur.
 const SOURCE = [location.search, document.referrer.startsWith(location.origin + "/") ? document.referrer : ""].map(u => (/[?&]s=(tiktok|instagram|facebook|youtube)(?=&|#|$)/.exec(u) || [])[1]).find(Boolean);
@@ -311,9 +313,11 @@ const TENUES = [
 const TAILLES_TENUE = TENUES.map(() => ({ haut: "M", bas: "M" }));
 
 // Livraison : 10 à 20 jours ouvrables, comptés à partir d'aujourd'hui (fins de semaine, fériés et Nouvel An chinois exclus).
+// Nouvel An chinois du 6 février 2027 : les ateliers ferment 1 à 2 semaines avant, donc une commande du 16 janvier ou après ne part qu'après la fête.
+const CONGE = new Date() >= new Date(2027, 0, 16) ? "01-22" : "02-05";
 const FERMES = ["12-25", "12-26", "01-01"], ferme = d => {
   const j = `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  return [0, 6].includes(d.getDay()) || FERMES.includes(j) || (d.getFullYear() === 2027 && j >= "02-05" && j <= "02-14");
+  return [0, 6].includes(d.getDay()) || FERMES.includes(j) || (d.getFullYear() === 2027 && j >= CONGE && j <= "02-14");
 };
 function dansOuvrables(n) { const d = new Date(); while (n) { d.setDate(d.getDate() + 1); if (!ferme(d)) n--; } return d; }
 function dates(en) {
@@ -379,8 +383,9 @@ function dessinerPanier() {
         <div class="q"><button type="button" data-i="${i}" data-d="-1" aria-label="${en ? "Remove one" : "Retirer un"} : ${nom}">−</button><span>${l.q}</span><button type="button" data-i="${i}" data-d="1" aria-label="${en ? "Add one" : "Ajouter un"} : ${nom}"${l.q >= MAX ? " disabled" : ""}>+</button></div></div>`;
     }).join("") || `<p class="vide">${en ? "Your cart is empty." : "Ton panier est vide."}</p>`}</div>
     ${n ? `<div class="bilan"><div class="total"><span>${en ? "Subtotal" : "Sous-total"}</span><span>${argent(total, en)}</span></div>
-      <p>${total >= GRATUIT ? (en ? "Free shipping." : "Livraison gratuite.") : en ? `Shipping ${argent(PORT, en)}. Add ${argent(rond(GRATUIT - total), en)} for free shipping.` : `Livraison ${argent(PORT)}. Plus que ${argent(rond(GRATUIT - total))} pour la livraison gratuite.`}</p>
+      <p>${total >= GRATUIT ? recu(en) : en ? `Shipping ${argent(PORT, en)}. Add ${argent(rond(GRATUIT - total), en)} for free shipping.` : `Livraison ${argent(PORT)}. Plus que ${argent(rond(GRATUIT - total))} pour la livraison gratuite.`}</p>
       <a class="acheter payer" rel="noopener" href="${lienPaiement(...PANIER.map(l => [article(l.id), l]))}">${en ? "Checkout" : "Payer"}</a>
+      <p>${en ? "Lost, damaged or wrong item: replaced or refunded, free." : "Perdu, abîmé ou différent : remplacé ou remboursé, sans frais."}</p>
       <p>${en ? "Secure payment on Payhip, by card or PayPal. The page is in French. Taxes shown before you pay." : "Paiement sécurisé sur Payhip, par carte ou PayPal. Taxes affichées avant de payer."}</p></div>` : ""}`;
 }
 function ouvrirPanier() {
@@ -428,7 +433,7 @@ function afficher() {
   document.querySelectorAll(".dates").forEach(e => e.textContent = dates(en));
   lienCadeau(en);
   document.getElementById("langue").textContent = en ? "FR" : "EN";
-  if (!PAGE.id) document.title = en ? "SANS Basiques — No-logo clothing" : "SANS Basiques — Vêtements sans logo";
+  if (!PAGE.id) document.title = en ? "No-logo clothing in Canada | SANS Basiques" : "Vêtements sans logo au Canada | SANS Basiques";
   grille.innerHTML = "";
   for (const a of ARTICLES.filter(a => !PAGE.id || a.id === PAGE.id)) {
     const nom = en ? a.nom_en : a.nom;
@@ -449,8 +454,10 @@ function afficher() {
         <div class="choix" data-k="couleur">${a.couleurs.map(c => `<button type="button" data-v="${c}" aria-label="${coul(c)}"><i style="background:${TEINTE[c]}"></i>${coul(c)}</button>`).join("")}</div>
         <div class="libelle">${en ? "Size" : "Taille"}</div>
         <div class="choix" data-k="taille">${a.tailles.map(t => `<button type="button" data-v="${t}">${t === "Unique" ? (en ? "One size" : "Taille unique") : t}</button>`).join("")}</div>
+        ${PAGE.id && a.tailles[0] !== "Unique" ? `<p class="note conseil">${en ? "Between two sizes, size up." : "Entre deux tailles, prends la plus grande."}</p>` : ""}
         ${guide(a, en)}
         <button type="button" class="acheter ajouter"></button>
+        ${PAGE.id ? `<p class="note">${recu(en)}</p>` : ""}
         <a class="direct" rel="noopener">${en ? "Buy now" : "Acheter maintenant"}</a>
         <p class="note">${caisse(en)}</p>
               </div>`;
