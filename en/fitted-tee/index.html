@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fitted tee, no logo | SANS Basiques</title>
+<title>Men&#x27;s fitted t-shirt (unisex), no logo | SANS Basiques</title>
 <meta name="description" content="100% combed cotton, close fit. In black or white. No logo. $27.99, free shipping in Canada.">
 <meta property="og:title" content="Fitted tee, no logo · $27.99 · free shipping in Canada">
 <meta property="og:description" content="100% combed cotton, close fit. In black or white. No logo. $27.99, free shipping in Canada.">
@@ -319,7 +319,7 @@ const argent2 = (n, en) => { const s = (Math.round(n * 100 + 1e-6) / 100).toFixe
 const offert = en => GRATUIT ? "" : en ? "free shipping" : "livraison gratuite";
 const recu = en => en ? `Arrives ${dates(en)} (estimate), free shipping.` : `Reçu ${dates(en)} environ, livraison gratuite.`;
 const caisse = en => en ? "Secure checkout by Payhip (card or PayPal). The page is in French." : "Paiement sécurisé par Payhip (carte ou PayPal).";
-const SOURCE = [location.search, document.referrer.startsWith(location.origin + "/") ? document.referrer : ""].map(u => (/[?&]s=(tiktok|instagram|facebook|youtube|pinterest|threads)(?=&|#|$)/.exec(u) || [])[1]).find(Boolean);
+const SOURCE = [location.search, document.referrer.startsWith(location.origin + "/") ? document.referrer : ""].map(u => (/[?&]s=(tiktok|instagram|facebook|youtube|pinterest|threads|amis)(?=&|#|$)/.exec(u) || [])[1]).find(Boolean);
 window.goatcounter = { referrer: r => SOURCE || r };
 const MOI = new URLSearchParams(location.search).get("moi");
 let NOUS = navigator.webdriver;

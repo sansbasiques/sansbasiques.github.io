@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doudoune à capuche sans logo | SANS Basiques</title>
+<title>Manteau puffer noir homme et femme sans logo | SANS Basiques</title>
 <meta name="description" content="Coupe ample, bien matelassée. Environ 1 kg en noir mat. Matière : 100 % polyester, garnissage synthétique. En noir mat ou noir brillant. Aucun logo. Dès 54,99 $, livraison gratuite au Canada.">
 <meta property="og:title" content="Doudoune à capuche sans logo · dès 54,99 $ · livraison gratuite au Canada">
 <meta property="og:description" content="Coupe ample, bien matelassée. Environ 1 kg en noir mat. Matière : 100 % polyester, garnissage synthétique. En noir mat ou noir brillant. Aucun logo. Dès 54,99 $, livraison gratuite au Canada.">
@@ -319,7 +319,7 @@ const argent2 = (n, en) => { const s = (Math.round(n * 100 + 1e-6) / 100).toFixe
 const offert = en => GRATUIT ? "" : en ? "free shipping" : "livraison gratuite";
 const recu = en => en ? `Arrives ${dates(en)} (estimate), free shipping.` : `Reçu ${dates(en)} environ, livraison gratuite.`;
 const caisse = en => en ? "Secure checkout by Payhip (card or PayPal). The page is in French." : "Paiement sécurisé par Payhip (carte ou PayPal).";
-const SOURCE = [location.search, document.referrer.startsWith(location.origin + "/") ? document.referrer : ""].map(u => (/[?&]s=(tiktok|instagram|facebook|youtube|pinterest|threads)(?=&|#|$)/.exec(u) || [])[1]).find(Boolean);
+const SOURCE = [location.search, document.referrer.startsWith(location.origin + "/") ? document.referrer : ""].map(u => (/[?&]s=(tiktok|instagram|facebook|youtube|pinterest|threads|amis)(?=&|#|$)/.exec(u) || [])[1]).find(Boolean);
 window.goatcounter = { referrer: r => SOURCE || r };
 const MOI = new URLSearchParams(location.search).get("moi");
 let NOUS = navigator.webdriver;
