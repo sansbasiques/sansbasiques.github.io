@@ -62,6 +62,9 @@
   .hero .cadeau, .aide .cadeau { font-size: 14px; margin-top: 8px; } .cadeau a { color: var(--noir); text-underline-offset: 3px; display: inline-block; padding: 6px 0; }
   .prix small { font-size: 13px; font-weight: 400; color: var(--gris); }
   .infos .moins { color: var(--noir); font-weight: 600; }
+  .en-tenue { display: block; font-size: 13px; line-height: 1.4; color: var(--noir); text-underline-offset: 3px; padding: 6px 0; } .en-tenue[hidden] { display: none; } .infos .en-tenue { text-align: center; font-size: 12px; }
+  #panier .completer { padding: 12px 0 14px; border-bottom: 1px solid var(--ligne); font-size: 14px; } #panier .completer div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; color: var(--gris); }
+  #panier .completer button { border: 1px solid var(--noir); font-size: 13px; }
   .libelle { font-size: 13px; color: var(--gris); margin-bottom: -6px; }
   .libelle b { color: var(--noir); font-weight: 600; }
   .note { font-size: 12px !important; text-align: center; margin-top: -4px; }
@@ -232,7 +235,7 @@ const ARTICLES = [
   { id: "debardeur", compo: "coton", compo_en: "cotton", pre: "dr", nom: "Débardeur", nom_en: "Tank top", url: "https://payhip.com/b/wyS8Z", formats: [{ prix: 23.99 }],
     texte: "Coton, ajusté.",
     texte_en: "Cotton, fitted.",
-    couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L"], vues: 1,
+    couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L", "XL"], vues: 1,
     images: { "Noir": ["img/dru_noir_0"], "Blanc": ["img/dru_blanc_0"] } },
   { id: "hoodie", compo: "85 % coton", compo_en: "85% cotton", detail: "Poids : 630 à 690 g selon la taille, d'après le fabricant", detail_en: "Weight: 630 to 690 g depending on size, per the manufacturer", pre: "h85", nom: "Hoodie sans cordon", nom_en: "No-drawstring hoodie", url: "https://payhip.com/b/3MbUn", formats: [{ prix: 47.99 }],
     texte: "85 % coton, coupe ample, sans cordon. Environ 650 g en taille M.",
@@ -242,7 +245,7 @@ const ARTICLES = [
   { id: "veste", compo: "mélange à majorité de polyester", compo_en: "mostly polyester blend", detail: "Poids : 640 à 680 g selon la taille, d'après le fabricant", detail_en: "Weight: 640 to 680 g depending on size, per the manufacturer", pre: "vag", nom: "Veste zippée", nom_en: "Zip hoodie", url: "https://payhip.com/b/BG87O", formats: [{ prix: 53.99 }],
     texte: "Épaisse, coupe ample, zip argenté, sans cordon. Environ 660 g en taille M.",
     texte_en: "Heavyweight, loose fit, silver zip, no drawstrings. About 660 g in size M.",
-    couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L"], vues: 1,
+    couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L", "XL"], vues: 1,
     images: { "Noir": ["img/vagu_noir_0"], "Blanc": ["img/vagu_blanc_0"] } },
   { id: "quart", compo: "100 % polyester, selon le fabricant", compo_en: "100% polyester, per the manufacturer", detail: "Poids : 560 à 710 g selon la taille, d'après le fabricant", detail_en: "Weight: 560 to 710 g depending on size, per the manufacturer", pre: "qzu", nom: "Chandail quart de zip", nom_en: "Quarter-zip sweater", url: "https://payhip.com/b/Y5HBK", formats: [{ prix: 49.49 }],
     texte: "100 % polyester, maille côtelée, col montant, coupe ample. Environ 680 g en taille M.",
@@ -252,7 +255,7 @@ const ARTICLES = [
   { id: "large", compo: "70 % coton peigné, 30 % polyester", compo_en: "70% combed cotton, 30% polyester", detail: "330 g/m², intérieur gratté, selon le fabricant", detail_en: "330 g/m², brushed inside, per the manufacturer", pre: "jcd", nom: "Jogging large", nom_en: "Wide sweatpants", url: "https://payhip.com/b/SVMjH", formats: [{ prix: 39.99 }],
     texte: "70 % coton peigné, jambe large, taille élastique.",
     texte_en: "70% combed cotton, wide leg, elastic waist.",
-    couleurs: ["Noir", "Gris"], tailles: ["S", "M", "L"], vues: 1,
+    couleurs: ["Noir", "Gris"], tailles: ["S", "M", "L", "XL"], vues: 1,
     images: { "Noir": ["img/jcdu_noir_0"], "Gris": ["img/jcd_gris_0"] } },
   { id: "bas", compo: "coton et polyester", compo_en: "cotton and polyester", pre: "bqu", nom: "Bas courts (paquet de 3)", nom_en: "Short socks (3-pack)", url: "https://payhip.com/b/VaeGA", formats: [{ prix: 21.99 }],
     texte: "Coton et polyester, unis, paquet de 3 paires. Taille unique (39-45).",
@@ -267,11 +270,11 @@ const ARTICLES = [
 ];
 const GUIDES = {
   hoodie: [{ lignes: [["S", 112, 63], ["M", 117, 66], ["L", 122, 69], ["XL", 127, 72]] }],
-  large: [{ tete: ["Taille élastique (au repos)", "Longueur"], tete_en: ["Elastic waist (relaxed)", "Length"], lignes: [["S", 72, 101], ["M", 76, 103], ["L", 80, 105]] }],
+  large: [{ tete: ["Taille élastique (au repos)", "Longueur"], tete_en: ["Elastic waist (relaxed)", "Length"], lignes: [["S", 72, 101], ["M", 76, 103], ["L", 80, 105], ["XL", 84, 107]] }],
   ajuste: [{ lignes: [["S", 94, 66], ["M", 98, 68], ["L", 102, 70], ["XL", 106, 72]], note: "Taille conseillée, selon le fabricant :<br>S : 160 à 165 cm, 52,5 à 57,5 kg<br>M : 165 à 170 cm, 57,5 à 65 kg<br>L : 170 à 175 cm, 65 à 75 kg<br>XL : 175 à 180 cm, 75 à 85 kg", note_en: "Suggested size, per the manufacturer:<br>S: 160 to 165 cm, 52.5 to 57.5 kg<br>M: 165 to 170 cm, 57.5 to 65 kg<br>L: 170 to 175 cm, 65 to 75 kg<br>XL: 175 to 180 cm, 75 to 85 kg" }],
-  veste: [{ lignes: [["S", 126, 70], ["M", 130, 72], ["L", 134, 74]] }],
+  veste: [{ lignes: [["S", 126, 70], ["M", 130, 72], ["L", 134, 74], ["XL", 138, 76]] }],
   doudoune: [{ titre: "Noir mat", titre_en: "Matte black", lignes: [["S", 124, 68], ["M", 128, 70], ["L", 132, 72], ["XL", 136, 74]] }, { titre: "Noir brillant", titre_en: "Glossy black", lignes: [["S", 116, 72], ["M", 120, 74], ["L", 124, 75], ["XL", 128, 77]] }],
-  debardeur: [{ tete: ["Poitrine (au repos)", "Longueur"], tete_en: ["Chest (relaxed)", "Length"], lignes: [["S", 80, 68], ["M", 85, 70], ["L", 90, 70]], note: "Très ajusté : le tissu s'étire. Entre deux tailles, prends la plus grande.", note_en: "Very fitted: the fabric stretches. Between two sizes, size up." }],
+  debardeur: [{ tete: ["Poitrine (au repos)", "Longueur"], tete_en: ["Chest (relaxed)", "Length"], lignes: [["S", 80, 68], ["M", 85, 70], ["L", 90, 70], ["XL", 95, 72]], note: "Très ajusté : le tissu s'étire. Entre deux tailles, prends la plus grande.", note_en: "Very fitted: the fabric stretches. Between two sizes, size up." }],
   quart: [{ lignes: [["S", 112, 64], ["M", 116, 66], ["L", 120, 68], ["XL", 124, 70]], note: "Mesures du fabricant, à 1 à 3 cm près.", note_en: "Manufacturer's measurements, within 1 to 3 cm." }],
   tuque: [{ tete: ["Largeur à plat", "Hauteur, revers plié"], tete_en: ["Width, laid flat", "Height, cuff folded"], lignes: [["Unique", 20, 21]], lignes_en: [["One size", 20, 21]], note: "Revers de 7 cm. Mesures du fabricant.", note_en: "7 cm cuff. Manufacturer's measurements." }],
 };
@@ -291,17 +294,18 @@ const PAQUETS = {"ajuste": [{"n": 2, "prix": 37.99, "code": "0wMyB", "mix": "1 n
     {"n": 3, "prix": 35.99, "code": "58x3c", "mix": "2 noirs et 1 blanc", "mix_en": "2 black and 1 white", "couleurs": {"Noir": "1798070398120", "Blanc": "1798070398127", "Mix": "1798070398140"}, "tailles": {"S": "1798070401712", "M": "1798070401716", "L": "1798070401721"}}],
   "bas": [{"n": 6, "prix": 26.99, "code": "1J0D3", "mix": "3 noires et 3 blanches", "mix_en": "3 black and 3 white", "couleurs": {"Noir": "1798070424366", "Blanc": "1798070424373", "Mix": "1798070424391"}, "tailles": {}}]};
 const paquet = (a, c) => c.lot ? PAQUETS[a.id]?.find(p => p.n === c.lot) : undefined;
+const enTaille = (p, t) => t === "Unique" || !!p.tailles[t];  // ce paquet existe-t-il dans cette taille ?
 const prixDe = (a, c) => paquet(a, c)?.prix ?? a.prix_couleur?.[c.couleur] ?? a.formats[0].prix;
 const nomDe = (a, c, en) => { const p = paquet(a, c), n = en ? a.nom_en : a.nom; return p ? n.replace(/ \(.*\)$/, "") + (en ? ` (${p.n}-pack)` : ` (paquet de ${p.n})`) : n; };
 const coulDe = (a, c, en) => c.couleur === "Mix" ? paquet(a, c)?.[en ? "mix_en" : "mix"] : (en ? COULEURS_EN : COULEURS_FR)[c.couleur] || c.couleur;
 const montree = c => c === "Mix" ? "Noir" : c;  // photo et liens d'un paquet aux deux couleurs
 const CLES = {
   hoodie: { couleur: { "Noir": "179678076410", "Blanc": "1797190428830" }, taille: T_("179678076420", "179678076421", "179678076422", "179678076423") },
-  veste: { couleur: { "Noir": "1797190519942", "Blanc": "1797190519946" }, taille: { S: "1797190534204", M: "1797190534205", L: "1797190534207" } },
-  large: { couleur: { "Noir": "1797178663708", "Gris": "1797178663711" }, taille: { S: "1797178670088", M: "1797178670090", L: "1797178670092" } },
+  veste: { couleur: { "Noir": "1797190519942", "Blanc": "1797190519946" }, taille: { S: "1797190534204", M: "1797190534205", L: "1797190534207", XL: "1798072518200" } },
+  large: { couleur: { "Noir": "1797178663708", "Gris": "1797178663711" }, taille: { S: "1797178670088", M: "1797178670090", L: "1797178670092", XL: "1797709830896" } },
   doudoune: { couleur: { "Mat": "1797712000172", "Brillant": "1797715687255" }, taille: T_("179718841611", "179718841612", "179718841613", "1797610125692") },
   ajuste: { couleur: { "Noir": "1797178584661", "Blanc": "1797178584665" }, taille: T_("1797178599830", "1797178599832", "1797178599833", "1797178599836") },  bas: { couleur: { "Noir": "179731745700", "Blanc": "179731745701" }, taille: {} },
-  debardeur: { couleur: { "Noir": "179739141700", "Blanc": "179739141701" }, taille: { S: "179739141710", M: "179739141711", L: "179739141712" } },
+  debardeur: { couleur: { "Noir": "179739141700", "Blanc": "179739141701" }, taille: { S: "179739141710", M: "179739141711", L: "179739141712", XL: "179739141713" } },
   quart: { couleur: { "Noir": "1797983741763" }, taille: T_("1797983753916", "1797983753918", "1797983753919", "1797983753921") },
   tuque: { couleur: { "Noir": "1797983803513" }, taille: {} },
 };
@@ -310,7 +314,10 @@ function variante(a, choix) {
   return [k.format?.[choix.format], k.couleur?.[choix.couleur], k.taille[choix.taille]].filter(Boolean).sort((x, y) => x - y).join("-");  // Payhip attend les références en ordre croissant
 }
 function lienPaiement(...pieces) {  // [article, choix], ... : une ou plusieurs pièces dans la même commande
-  return lienPayhip(pieces.map(([a, c]) => { const p = paquet(a, c); return p ? [p.code, c.q || 1, [p.couleurs[c.couleur], p.tailles[c.taille]].filter(Boolean).sort((x, y) => x - y).join("-")] : [a.url.split("/").pop(), c.q || 1, variante(a, c)]; }), pieces);
+  return lienPayhip(pieces.map(produit), pieces);
+}
+function produit([a, c]) {
+  const p = paquet(a, c); return p ? [p.code, c.q || 1, [p.couleurs[c.couleur], p.tailles[c.taille]].filter(Boolean).sort((x, y) => x - y).join("-")] : [a.url.split("/").pop(), c.q || 1, variante(a, c)];
 }
 function lienPayhip(produits, pieces) {  // produits : [code, quantité, variantes] ; pieces : les articles à commander
   const p = [["s", "1"]];
@@ -338,12 +345,27 @@ const VIDEO = {"id": "hoodie", "couleur": "Noir", "t": 1798048509};
 
 // Tenues : des articles d'ARTICLES. Avec un code Payhip : prix fixe de la tenue (le même que dans Payhip) ; sans code : les articles séparés, total calculé.
 const TENUES = [
-  { prix: 99.97, code: "k0PL4", cles: {"haut": {"S": "1798059733009", "M": "1798059733018", "L": "1798059733024"}, "bas": {"S": "1798059744091", "M": "1798059744097", "L": "1798059744101"}}, nom: "Tout noir", nom_en: "All black", pieces: [["hoodie", "Noir"], ["large", "Noir"], ["bas", "Noir"]] },
-  { prix: 79.97, code: "fC6NH", cles: {"haut": {"S": "1798059843213", "M": "1798059843223", "L": "1798059843232"}, "bas": {"S": "1798059846840", "M": "1798059846849", "L": "1798059846855"}}, nom: "Noir et blanc", nom_en: "Black and white", pieces: [["ajuste", "Blanc"], ["large", "Noir"], ["bas", "Blanc"]] },
-  { prix: 136.97, code: "Fm2Dh", cles: {"haut": {"S": "1798059899883", "M": "1798059899887", "L": "1798059899891"}, "bas": {"S": "1798059903477", "M": "1798059903482", "L": "1798059903487"}}, nom: "Grand froid", nom_en: "Cold days", froid: true, pieces: [["doudoune", "Mat"], ["large", "Gris"], ["hoodie", "Noir"]] },
-  { prix: 104.47, code: "wzlEN", cles: {"haut": {"S": "1798059963818", "M": "1798059963824", "L": "1798059963829"}, "bas": {"S": "1798059967416", "M": "1798059967420", "L": "1798059967425"}}, nom: "Noir et gris", nom_en: "Black and grey", pieces: [["quart", "Noir"], ["large", "Gris"], ["tuque", "Noir"]] },
+  { prix: 99.97, code: "k0PL4", cles: {"haut": {"S": "1798059733009", "M": "1798059733018", "L": "1798059733024", "XL": "1798072719644"}, "bas": {"S": "1798059744091", "M": "1798059744097", "L": "1798059744101", "XL": "1798072724285"}}, nom: "Tout noir", nom_en: "All black", pieces: [["hoodie", "Noir"], ["large", "Noir"], ["bas", "Noir"]] },
+  { prix: 79.97, code: "fC6NH", cles: {"haut": {"S": "1798059843213", "M": "1798059843223", "L": "1798059843232", "XL": "1798072770746"}, "bas": {"S": "1798059846840", "M": "1798059846849", "L": "1798059846855", "XL": "1798072775218"}}, nom: "Noir et blanc", nom_en: "Black and white", pieces: [["ajuste", "Blanc"], ["large", "Noir"], ["bas", "Blanc"]] },
+  { prix: 136.97, code: "Fm2Dh", cles: {"haut": {"S": "1798059899883", "M": "1798059899887", "L": "1798059899891", "XL": "1798072795666"}, "bas": {"S": "1798059903477", "M": "1798059903482", "L": "1798059903487", "XL": "1798072800143"}}, nom: "Grand froid", nom_en: "Cold days", froid: true, pieces: [["doudoune", "Mat"], ["large", "Gris"], ["hoodie", "Noir"]] },
+  { prix: 104.47, code: "wzlEN", cles: {"haut": {"S": "1798059963818", "M": "1798059963824", "L": "1798059963829", "XL": "1798072820449"}, "bas": {"S": "1798059967416", "M": "1798059967420", "L": "1798059967425", "XL": "1798072824928"}}, nom: "Noir et gris", nom_en: "Black and grey", pieces: [["quart", "Noir"], ["large", "Gris"], ["tuque", "Noir"]] },
+  { prix: 83.98, code: "zIvV6", cles: {"haut": {"S": "1798072307514", "M": "1798072307518", "L": "1798072307523", "XL": "1798072307528"}, "bas": {"S": "1798072311111", "M": "1798072311115", "L": "1798072311119", "XL": "1798072311124"}}, nom: "Veste + jogging", nom_en: "Zip hoodie + sweatpants", pieces: [["veste", "Noir"], ["large", "Noir"]] },
+  { prix: 88.98, code: "Ihs8v", cles: {"haut": {"S": "1798072348178", "M": "1798072348185", "L": "1798072348194", "XL": "1798072348200"}, "bas": {"S": "1798072351854", "M": "1798072351860", "L": "1798072351865", "XL": "1798072351874"}}, nom: "Doudoune + jogging", nom_en: "Puffer + sweatpants", pieces: [["doudoune", "Mat"], ["large", "Noir"]] },
 ];
-const TAILLES_TENUE = TENUES.map(() => ({ haut: "M", bas: "M" }));
+// Tenues en vente (code Payhip et vrai rabais), toujours calculées : tenueDe = celle qui montre le mieux cette pièce, d'abord comme pièce principale, puis de la même couleur, puis la moins chère.
+const COURT = {"hoodie Noir": ["le hoodie noir", "the black hoodie"], "large Noir": ["le jogging noir", "the black sweatpants"], "large Gris": ["le jogging gris pâle", "the light grey sweatpants"], "bas Noir": ["3 paires de bas noirs", "3 pairs of black socks"], "bas Blanc": ["3 paires de bas blancs", "3 pairs of white socks"], "ajuste Blanc": ["le t-shirt blanc", "the white tee"], "doudoune Mat": ["la doudoune noir mat", "the matte black puffer"], "quart Noir": ["le chandail quart de zip noir", "the black quarter-zip"], "tuque Noir": ["2 tuques noires", "2 black beanies"], "veste Noir": ["la veste noire", "the black zip hoodie"]};
+const totalDe = t => Math.round(t.pieces.reduce((s, [id, c]) => s + prixDe(article(id), { couleur: c }), 0) * 100) / 100;
+const tenueDe = (id, c) => {
+  const rang = t => (t.pieces[0][0] === id ? 0 : 2) + (t.pieces[0][1] === c ? 0 : 1);
+  return TENUES.filter(t => t.code && t.prix < totalDe(t) && t.pieces.some(p => p[0] === id && p[1] === c)).sort((x, y) => rang(x) - rang(y) || x.prix - y.prix)[0];
+};
+const cote = id => id === "large" ? "bas" : "haut";  // quelle taille de la tenue cette pièce suit
+const piecesDe = (t, tailles, q) => t.pieces.map(([id, c]) => [article(id), { couleur: c, taille: article(id).tailles[0] === "Unique" ? "Unique" : tailles[cote(id)], q }]);
+const clesTenue = (t, tailles) => [t.cles.haut[tailles.haut], t.cles.bas[tailles.bas]].sort((x, y) => x - y).join("-");
+const colle = s => s.replace(/ \$/g, "\u00a0$");  // le « $ » ne passe jamais seul à la ligne
+const enTenue = (t, en) => colle( `${en ? "As an outfit" : "En tenue"}${en ? ":" : " :"} ${en ? t.nom_en : t.nom}, ${argent(t.prix, en)} ${en ? "instead of" : "au lieu de"} ${argent(totalDe(t), en)}`);
+// Lien d'une fiche vers sa tenue : /?haut=L#tenue-<code>, la taille déjà choisie est gardée
+const TAILLES_TENUE = TENUES.map(t => { const v = k => { const x = new URLSearchParams(location.search).get(k); return location.hash === "#tenue-" + t.code && t.cles?.[k][x] ? x : "M"; }; return { haut: v("haut"), bas: v("bas") }; });
 
 // Livraison : 10 à 20 jours ouvrables, comptés à partir d'aujourd'hui (fins de semaine, fériés et Nouvel An chinois exclus).
 // Nouvel An chinois du 6 février 2027 : les ateliers ferment 1 à 2 semaines avant, donc une commande du 16 janvier ou après ne part qu'après la fête.
@@ -394,16 +416,33 @@ document.addEventListener("keydown", e => {
 // (témoins tiers bloqués). Payhip n'accepte qu'une couleur et une taille par article et par commande : un autre choix remplace le premier, et on le dit.
 const GRATUIT = 0, PORT = 0, MAX = 3;  // 23/12 : livraison gratuite partout au Canada (mêmes valeurs dans Payhip et publier_site.py)
 const panier = document.getElementById("panier"), volet = panier.querySelector(".volet"), article = id => ARTICLES.find(a => a.id === id);
+const tenue = l => TENUES.find(t => t.code && t.code === l.tenue);
 let PANIER = [], avantPanier = null, remplace = false;
-try { PANIER = JSON.parse(localStorage.getItem("panier")).filter(l => (l.lot ? paquet(article(l.id) || {}, l)?.couleurs[l.couleur] : article(l.id)?.couleurs.includes(l.couleur)) && article(l.id).tailles.includes(l.taille) && l.q >= 1 && l.q <= MAX); } catch {}
+try { PANIER = JSON.parse(localStorage.getItem("panier")).filter(l => l.tenue ? tenue(l)?.cles.haut[l.haut] && tenue(l).cles.bas[l.bas] && l.q >= 1 && l.q <= MAX : (l.lot ? paquet(article(l.id) || {}, l)?.couleurs[l.couleur] && enTaille(paquet(article(l.id), l), l.taille) : article(l.id)?.couleurs.includes(l.couleur)) && article(l.id).tailles.includes(l.taille) && l.q >= 1 && l.q <= MAX); } catch {}
 // Paquet moins cher que la ligne du panier (même couleur, même taille) : proposé, jamais automatique. Rien si ce paquet est déjà au panier dans un autre choix : Payhip n'en accepte qu'un.
 const mieux = l => {
+  if (l.tenue) return null;
   const a = article(l.id), p = !l.lot && PAQUETS[l.id]?.find(p => p.n === l.q * (l.id === "bas" ? 3 : 1)), d = p && PANIER.find(x => x.id === l.id && x.lot === p.n);
-  return p && p.prix < prixDe(a, l) * l.q && (!d || (d.couleur === l.couleur && d.taille === l.taille && d.q < MAX)) ? p : null;
+  return p && enTaille(p, l.taille) && p.prix < prixDe(a, l) * l.q && (!d || (d.couleur === l.couleur && d.taille === l.taille && d.q < MAX)) ? p : null;
 };
 function enPaquet(i) {
   const l = PANIER[i], p = mieux(l), d = PANIER.find(x => x.id === l.id && x.lot === p.n);
   if (d) { d.q++; PANIER.splice(i, 1); } else Object.assign(l, { lot: p.n, q: 1 });
+}
+// Une seule pièce d'une tenue au panier : proposer le reste. Une seule proposition, jamais avec un paquet ni une autre tenue ; la taille qui manque est toujours touchée par le client.
+function completer() {
+  if (PANIER.some(l => l.tenue || mieux(l))) return null;
+  const cotes = new Set(PANIER.filter(l => l.taille !== "Unique").map(l => cote(l.id)));
+  if (cotes.size > 1) return null;  // un haut et un jogging déjà choisis : le client a sa tenue
+  for (const [i, l] of PANIER.entries()) {
+    const t = !l.lot && l.q === 1 && l.taille !== "Unique" && tenueDe(l.id, l.couleur), k = cote(l.id);
+    if (t && t.cles[k][l.taille] && !t.pieces.some(([id]) => id !== l.id && PANIER.some(x => x.id === id))) return { i, t, k, autre: k === "haut" ? "bas" : "haut" };
+  }
+  return null;
+}
+function lienPanier() {
+  const L = [...PANIER.filter(l => l.tenue), ...PANIER.filter(l => !l.tenue)];  // la tenue d'abord : l'alerte de vente lui rend ses pièces en premier
+  return lienPayhip(L.map(l => l.tenue ? [l.tenue, l.q, clesTenue(tenue(l), l)] : produit([article(l.id), l])), L.flatMap(l => l.tenue ? piecesDe(tenue(l), l, l.q) : [[article(l.id), l]]));
 }
 function ajouter(a, choix) {
   const l = PANIER.find(x => x.id === a.id && (x.lot || 0) === choix.lot);  // un paquet est un article à part
@@ -413,20 +452,26 @@ function ajouter(a, choix) {
   else { remplace = true; Object.assign(l, { couleur: choix.couleur, taille: choix.taille, q: 1 }); }
   ouvrirPanier();
 }
+function proposer({ t, k, autre }, l, en) {
+  const reste = t.pieces.filter(([id]) => id !== l.id).map(p => COURT[p.join(" ")][+en]), seul = prixDe(article(l.id), l), plus = x => colle(argent(Math.round((x - seul) * 100) / 100, en));
+  return `<div class="completer"><p>${en ? "Add" : "Ajoute"} ${reste.join(en ? " and " : " et ")}${en ? ":" : " :"} <b>+ ${plus(t.prix)}</b> ${en ? "instead of" : "au lieu de"} ${plus(totalDe(t))}</p>
+    <div>${autre === "bas" ? (en ? "Pants size:" : "Taille du jogging :") : en ? "Top size:" : "Taille du haut :"} ${Object.keys(t.cles[autre]).map(x => `<button type="button" data-complete="${x}">${x}</button>`).join("")}</div></div>`;
+}
 function dessinerPanier() {
   const en = langue === "en", rond = x => Math.round(x * 100) / 100, n = PANIER.reduce((s, l) => s + l.q, 0);
-  const prix = l => prixDe(article(l.id), l), total = rond(PANIER.reduce((s, l) => s + prix(l) * l.q, 0));
+  const prix = l => l.tenue ? tenue(l).prix : prixDe(article(l.id), l), offre = completer(), total = rond(PANIER.reduce((s, l) => s + prix(l) * l.q, 0));
   try { localStorage.setItem("panier", JSON.stringify(PANIER)); } catch {}
   document.getElementById("voir-panier").textContent = (en ? "Cart" : "Panier") + (n ? ` (${n})` : "");
   volet.innerHTML = `<div class="tete"><h2 id="titre-panier">${en ? "Cart" : "Panier"}</h2><button type="button" class="fermer" aria-label="${en ? "Close" : "Fermer"}">×</button></div>
     <div class="lignes">${remplace ? `<p class="avis" role="status">${en ? "One color and one size per item per order: we kept your latest choice." : "Une seule couleur et une seule taille par article et par commande : ton dernier choix est gardé."}</p>` : ""}${PANIER.map((l, i) => {
-      const a = article(l.id), nom = nomDe(a, l, en), coul = coulDe(a, l, en);
-      return `<div class="ligne"><img src="${F(photos(a, l.couleur)[0], 1)}" alt="" width="72" height="72"><div><b>${nom}</b><span>${coul}${l.taille === "Unique" ? "" : " · " + l.taille}</span><em>${argent(prix(l), en)}</em>${mieux(l) ? `<button type="button" class="mieux" data-lot="${i}">${mieux(l).n}${l.id === "bas" ? (en ? " pairs" : " paires") : ""} ${en ? "for" : "pour"} ${argent(mieux(l).prix, en)}</button>` : ""}</div>
-        <div class="q"><button type="button" data-i="${i}" data-d="-1" aria-label="${en ? "Remove one" : "Retirer un"} : ${nom}">−</button><span>${l.q}</span><button type="button" data-i="${i}" data-d="1" aria-label="${en ? "Add one" : "Ajouter un"} : ${nom}"${l.q >= MAX ? " disabled" : ""}>+</button></div></div>`;
+      const u = l.tenue && tenue(l), a = article(u ? u.pieces[0][0] : l.id), nom = u ? (en ? `Outfit: ${u.nom_en}` : `Tenue : ${u.nom}`) : nomDe(a, l, en);
+      const coul = u ? `${u.pieces.map(([id]) => article(id)[en ? "nom_en" : "nom"]).join(" + ")}<br>${en ? `Top ${l.haut} · pants ${l.bas}` : `Haut ${l.haut} · jogging ${l.bas}`}` : coulDe(a, l, en);
+      return `<div class="ligne"><img src="${F(photos(a, u ? u.pieces[0][1] : l.couleur)[0], 1)}" alt="" width="72" height="72"><div><b>${nom}</b><span>${coul}${u || l.taille === "Unique" ? "" : " · " + l.taille}</span><em>${argent(prix(l), en)}</em>${mieux(l) ? `<button type="button" class="mieux" data-lot="${i}">${mieux(l).n}${l.id === "bas" ? (en ? " pairs" : " paires") : ""} ${en ? "for" : "pour"} ${argent(mieux(l).prix, en)}</button>` : ""}</div>
+        <div class="q"><button type="button" data-i="${i}" data-d="-1" aria-label="${en ? "Remove one" : "Retirer un"} : ${nom}">−</button><span>${l.q}</span><button type="button" data-i="${i}" data-d="1" aria-label="${en ? "Add one" : "Ajouter un"} : ${nom}"${l.q >= MAX ? " disabled" : ""}>+</button></div></div>${offre?.i === i ? proposer(offre, l, en) : ""}`;
     }).join("") || `<p class="vide">${en ? "Your cart is empty." : "Ton panier est vide."}</p>`}</div>
     ${n ? `<div class="bilan"><div class="total"><span>${en ? "Subtotal" : "Sous-total"}</span><span>${argent(total, en)}</span></div>
       <p>${total >= GRATUIT ? recu(en) : en ? `Shipping ${argent(PORT, en)}. Add ${argent(rond(GRATUIT - total), en)} for free shipping.` : `Livraison ${argent(PORT)}. Plus que ${argent(rond(GRATUIT - total))} pour la livraison gratuite.`}</p>
-      <a class="acheter payer" rel="noopener" href="${lienPaiement(...PANIER.map(l => [article(l.id), l]))}">${en ? "Checkout" : "Payer"}</a>
+      <a class="acheter payer" rel="noopener" href="${lienPanier()}">${en ? "Checkout" : "Payer"}</a>
       <p>${en ? "Lost, damaged or wrong item: replaced or refunded, free." : "Perdu, abîmé ou différent : remplacé ou remboursé, sans frais."}</p>
       <p>${en ? "Secure payment on Payhip, by card or PayPal. The page is in French. Taxes shown before you pay." : "Paiement sécurisé sur Payhip, par carte ou PayPal. Taxes affichées avant de payer."}</p></div>` : ""}`;
 }
@@ -443,6 +488,11 @@ panier.addEventListener("click", e => {
   if (e.target.classList.contains("payer")) return compter("payer");
   const m = e.target.closest("[data-lot]");
   if (m) { remplace = false; enPaquet(+m.dataset.lot); dessinerPanier(); return volet.querySelector(".fermer").focus(); }
+  const o = e.target.closest("[data-complete]") && completer();
+  if (o) {  // la pièce devient la tenue, avec la taille touchée
+    remplace = false; PANIER[o.i] = { tenue: o.t.code, [o.k]: PANIER[o.i].taille, [o.autre]: e.target.dataset.complete, q: 1 };
+    compter("panier-tenue"); dessinerPanier(); return volet.querySelector(".fermer").focus();
+  }
   if (!b) return;
   const i = +b.dataset.i, d = b.dataset.d;
   remplace = false; PANIER[i].q += +d;
@@ -504,6 +554,7 @@ function afficher() {
         ${lots ? `<div class="libelle">${en ? "Quantity" : "Quantité"}</div><div class="choix" data-k="lot">${[0, ...lots.map(p => p.n)].map(n => `<button type="button" data-v="${n}">${paires ? (n || 3) + (en ? " pairs" : " paires") : n || 1}</button>`).join("")}</div>` : ""}
         ${guide(a, en)}
         <button type="button" class="acheter ajouter"></button>
+        ${PAGE.id ? `<a class="en-tenue" hidden></a>` : ""}
         ${PAGE.id ? `<p class="note">${recu(en)}</p>` : ""}
         <a class="direct" rel="noopener">${en ? "Buy now" : "Acheter maintenant"}</a>
         <p class="note">${caisse(en)}</p>
@@ -563,11 +614,20 @@ function afficher() {
         const on = b.dataset.v === String(choix[g.dataset.k]);
         b.classList.toggle("actif", on); b.setAttribute("aria-pressed", on);
       }));
+      if (lots) {  // paquet choisi : seulement ses tailles ; taille choisie : seulement ses paquets
+        carte.querySelectorAll("[data-k=taille] button").forEach(b => b.hidden = !!choix.lot && !enTaille(paquet(a, choix), b.dataset.v));
+        carte.querySelectorAll("[data-k=lot] button").forEach(b => b.hidden = +b.dataset.v > 0 && !enTaille(lots.find(p => p.n === +b.dataset.v), choix.taille));
+      }
       const mix = carte.querySelector('button[data-v="Mix"]');
       if (mix) { mix.hidden = !choix.lot; mix.querySelector("span").textContent = choix.lot ? paquet(a, choix)[en ? "mix_en" : "mix"] : ""; }  // les deux couleurs : en paquet seulement
       const f = a.formats[choix.format], lot = paquet(a, choix), note = [lot && `${argent2(lot.prix / lot.n, en)} ${paires ? (en ? "a pair" : "la paire") : en ? "each" : "chacun"}`, en ? f.note_en : f.note, offert(en)].filter(Boolean).join(" · ");
       carte.querySelector(".prix").innerHTML = `${argent(prixDe(a, choix), en)}${note ? ` <small>${note}</small>` : ""}`;
       direct.href = lienPaiement([a, choix]);
+      const mene = carte.querySelector(".en-tenue"), t = !lot && tenueDe(a.id, choix.couleur), k = cote(a.id), unique = choix.taille === "Unique";
+      if (mene) {  // seulement si la tenue existe dans cette taille
+        mene.hidden = !t || !(unique || t.cles[k][choix.taille]);
+        if (!mene.hidden) { mene.textContent = enTenue(t, en); mene.href = `${adresse(null, en)}${unique ? "" : `?${k}=${choix.taille}`}#tenue-${t.code}`; mene.onclick = () => { retenir(langue); compter("fiche-tenue-" + a.id); }; }
+      }
       bouton.textContent = (en ? "Add to cart" : "Ajouter au panier") + (choix.taille === "Unique" ? "" : ` · ${choix.taille}`);  // la taille est rappelée : pas d'échange possible
       if (barre) {
         barre.querySelector("button").textContent = bouton.textContent; barre.querySelector("b").textContent = argent(prixDe(a, choix), en);
@@ -596,8 +656,9 @@ function afficherVideo(en) {
   if (zone.hidden) return;
   const nom = en ? a.nom_en : a.nom, coul = ((en ? COULEURS_EN : COULEURS_FR)[c] || c).toLowerCase();
   zone.innerHTML = `<img width="132" height="132" src="${F(photos(a, c)[0], 1)}" alt="${nom}, ${coul}"><div><p>${en ? "Seen in the video" : "Vu dans la vidéo"}</p><h2>${nom}, ${coul}</h2>
-    <span class="prix">${argent(a.prix_couleur?.[c] ?? a.formats[0].prix, en)} <small>${offert(en)}</small></span><a class="cta" href="${adresse(a.id, en)}?couleur=${SLUG(c)}">${en ? "Choose my size" : "Choisir ma taille"}</a></div>`;
+    <span class="prix">${argent(a.prix_couleur?.[c] ?? a.formats[0].prix, en)} <small>${offert(en)}</small></span><a class="cta" href="${adresse(a.id, en)}?couleur=${SLUG(c)}">${en ? "Choose my size" : "Choisir ma taille"}</a>${tenueDe(a.id, c) ? `<a class="en-tenue" href="#tenue-${tenueDe(a.id, c).code}">${enTenue(tenueDe(a.id, c), en)}</a>` : ""}</div>`;
   zone.querySelector("a").onclick = () => compter("video-" + a.id);
+  zone.querySelector(".en-tenue")?.addEventListener("click", () => compter("video-tenue"));
 }
 function afficherTenues(en) {
   const zone = document.getElementById("looks");
@@ -608,8 +669,8 @@ function afficherTenues(en) {
     const total = ps.reduce((s, [a, c]) => s + (a.prix_couleur?.[c] ?? a.formats[0].prix), 0);
     const prix = t.code ? t.prix : total, moins = Math.round((total - prix) * 100) / 100;
     const carte = document.createElement("article");
-    carte.className = "carte";
-    const rang = (k, nom) => `<div class="libelle">${nom}</div><div class="choix" data-k="${k}">${["S", "M", "L"].map(x => `<button type="button" data-v="${x}" aria-label="${nom} ${x}">${x}</button>`).join("")}</div>`;
+    carte.className = "carte"; if (t.code) carte.id = "tenue-" + t.code;
+    const rang = (k, nom) => `<div class="libelle">${nom}</div><div class="choix" data-k="${k}">${(t.cles ? Object.keys(t.cles[k]) : ["S", "M", "L"]).map(x => `<button type="button" data-v="${x}" aria-label="${nom} ${x}">${x}</button>`).join("")}</div>`;
     carte.innerHTML = `<div class="pose${t.froid ? " froid" : ""}">${ps.map(([a, c]) => `<img loading="lazy" width="560" height="560" src="${F(photos(a, c)[0], 1)}" alt="${en ? a.nom_en : a.nom}, ${((en ? COULEURS_EN : COULEURS_FR)[c] || c).toLowerCase()}">`).join("")}</div>
       <div class="infos"><h2>${en ? t.nom_en : t.nom}</h2>
         <p>${ps.map(([a, c]) => `${en ? a.nom_en : a.nom} (${((en ? COULEURS_EN : COULEURS_FR)[c] || c).toLowerCase()})`).join(" + ")}</p>
