@@ -132,6 +132,16 @@
     body:not(.fiche) :is(#ajuste, #debardeur, #bas) { order: 1; }  /* l'hiver d'abord */
     body:not(.fiche) #collection h2 a::after { content: ""; position: absolute; inset: 0; }
   }
+  .achat { display: none; }
+  @media (max-width: 620px) {  /* fiche sur téléphone : le bouton d'achat reste en bas tant que le vrai n'est pas entier à l'écran */
+    .fiche { padding: 0 env(safe-area-inset-right) calc(68px + env(safe-area-inset-bottom)) env(safe-area-inset-left); }
+    .fiche #panier .bilan { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+    .achat:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; display: flex; align-items: center; gap: 12px; background: #fff; border-top: 1px solid var(--ligne); padding: 10px 5vw calc(10px + env(safe-area-inset-bottom)); }
+    .achat div { min-width: 0; line-height: 1.25; } .achat b, .achat span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .achat b { font-size: 17px; } .achat span { font-size: 12px; color: var(--gris); }
+    .achat .acheter { flex: 1 0 auto; margin: 0; padding: 12px 10px; min-height: 47px; }
+    :is(#panier, #zoom):not([hidden]) ~ .achat { display: none; }
+  }
+  @media (max-width: 360px) { .achat:not([hidden]) { gap: 8px; } .achat .acheter { padding: 12px 6px; letter-spacing: 0; font-size: 14px; } }
   @media (prefers-reduced-motion: reduce) { *, html { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 .choix button[hidden],.vignettes[hidden]{display:none}
 </style>
@@ -492,6 +502,15 @@ function afficher() {
     const bouton = carte.querySelector(".ajouter"), direct = carte.querySelector(".direct");
     bouton.onclick = () => { ajouter(a, choix); compter("panier-" + a.id); };
     direct.onclick = () => compter("achat-" + a.id);
+    let barre = null;
+    if (PAGE.id) {  // barre d'achat du téléphone : elle appuie sur le vrai bouton, donc même panier et même compte
+      barre = document.createElement("div"); barre.className = "achat"; barre.hidden = true;
+      barre.innerHTML = `<div><b></b><span></span></div><button type="button" class="acheter"></button>`;
+      barre.querySelector("button").onclick = () => bouton.click();
+      document.querySelector("footer").before(barre);
+      document.querySelector('meta[name="viewport"]').content += ", viewport-fit=cover";  // sans lui, env(safe-area-inset-bottom) vaut 0 sur iPhone
+      new IntersectionObserver(es => barre.hidden = es.at(-1).intersectionRatio > .98, { threshold: [0, .5, .98, .99, 1] }).observe(bouton);
+    }
     if (!PAGE.id) carte.querySelector("h2 a").onclick = () => { if (matchMedia("(max-width: 620px)").matches) compter("grille-" + a.id); };
     const cadre = carte.querySelector(".photo"), vign = carte.querySelector(".vignettes");
     const NOMS = [en ? "Front" : "Face", en ? "Back" : "Dos", en ? "Sizes" : "Tailles", en ? "More" : "Autre"], L = a.images ? a.images[a.couleurs[0]].map((_, k) => k ? 3 : 0) : a.vues === 1 ? [0, 2] : [0, 1, 2];
@@ -541,6 +560,10 @@ function afficher() {
       carte.querySelector(".prix").innerHTML = `${argent(prixDe(a, choix), en)}${note ? ` <small>${note}</small>` : ""}`;
       direct.href = lienPaiement([a, choix]);
       bouton.textContent = (en ? "Add to cart" : "Ajouter au panier") + (choix.taille === "Unique" ? "" : ` · ${choix.taille}`);  // la taille est rappelée : pas d'échange possible
+      if (barre) {
+        barre.querySelector("button").textContent = bouton.textContent; barre.querySelector("b").textContent = argent(prixDe(a, choix), en);
+        barre.querySelector("span").textContent = (lot && choix.couleur !== "Mix" ? `${lot.n}${paires ? (en ? " pairs" : " paires") : ""} · ` : "") + coulDe(a, choix, en);
+      }
     };
     carte.querySelectorAll(".choix").forEach(g => g.addEventListener("click", e => {
       const b = e.target.closest("button");
