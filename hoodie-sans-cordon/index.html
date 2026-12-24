@@ -39,10 +39,8 @@
   @media (max-width: 480px) { .vu-video { margin: 18px 5vw 0; gap: 14px; padding: 12px; } .vu-video img { width: 112px; height: 112px; } } @media (max-width: 360px) { .vu-video img { width: 88px; height: 88px; } .vu-video .cta { white-space: nowrap; } }
   .hero { padding: 12vh 6vw 9vh; max-width: 980px; }
   .cta { display: inline-block; margin-top: 30px; background: var(--noir); color: #fff; text-decoration: none; padding: 15px 26px; font-weight: 700; font-size: 15px; transition: opacity .2s; }
-  .cta:hover, a.acheter:hover { opacity: .82; }
+  @media (hover: hover) { .cta:hover, a.acheter:hover { opacity: .82; } }
   .hero h1 { font-size: clamp(38px, 7vw, 84px); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; }
-  .decompte b { display: block; font-size: clamp(30px, 6vw, 56px); font-weight: 800; letter-spacing: -.01em; color: var(--noir); font-variant-numeric: tabular-nums; margin: 6px 0; }
-  .decompte small { display: block; font-size: 14px; }
   .hero p { margin-top: 22px; font-size: 19px; color: var(--gris); max-width: 560px; }
   .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 28px; padding: 0 6vw 10vh; max-width: 1500px; margin: 0 auto; }
   .carte { background: #fff; border: 1px solid var(--ligne); display: flex; flex-direction: column; }
@@ -89,15 +87,6 @@
   .fiche .grille { display: block; max-width: 1100px; padding-top: 28px; } .retour { max-width: 1100px; margin: 0 auto; padding: 28px 6vw 0; font-size: 14px; } .retour a { color: var(--noir); }
   .infos h1 { font-size: 26px; line-height: 1.2; } @media (min-width: 800px) { .fiche .carte { display: grid; grid-template-columns: 1fr 1fr; } .fiche .infos { padding: 36px; } .fiche .acheter { margin-top: 8px; } }
   @media (max-width: 700px) { .fiche .guide { order: 1; } } nav a { padding: 12px 4px; margin: -12px -4px; }
-  .promesse { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; padding: 8vh 6vw; border-top: 1px solid var(--ligne); }
-  .promesse h3 { font-size: 15px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
-  .promesse p { color: var(--gris); font-size: 15px; }
-  .faq { padding: 8vh 6vw; border-top: 1px solid var(--ligne); max-width: 900px; }
-  .faq h2 { font-size: 26px; margin-bottom: 18px; }
-  .faq details { border-bottom: 1px solid var(--ligne); padding: 14px 0; }
-  .faq summary { cursor: pointer; font-weight: 600; font-size: 16px; }
-  .faq details p { color: var(--gris); font-size: 15px; margin-top: 8px; }
-  .faq a { color: var(--noir); }
   .aide { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; padding: 48px 6vw; border-top: 1px solid var(--ligne); max-width: 1500px; margin: 0 auto; }
   .aide h2 { font-size: 15px; font-weight: 700; margin-bottom: 8px; } .aide p { font-size: 14px; color: var(--gris); } .aide a { color: var(--noir); overflow-wrap: anywhere; }
   .precision { display: block; font-size: 12px; margin-top: 2px; }
@@ -125,18 +114,17 @@
   #zoom .prec { left: 8px; } #zoom .suiv { right: 8px; }
   footer { padding: 30px 6vw; border-top: 1px solid var(--ligne); font-size: 13px; color: var(--gris); display: flex; flex-wrap: wrap; gap: 10px 24px; }
   footer a { color: inherit; }
-  .legal { flex-basis: 100%; font-size: 11px; } .legal summary { cursor: pointer; list-style: none; } .legal p { margin: 6px 0 0; }
   @media (max-width: 480px) { header { padding: 16px 5vw; } .logo { letter-spacing: .1em; font-size: 15px; } nav { gap: 14px; } .hero { padding: 9vh 5vw 7vh; } .hero p { font-size: 17px; } .grille { padding: 0 5vw 8vh; } }
-  @media (max-width: 620px) {  /* accueil sur téléphone : 2 articles par ligne, toute la case ouvre la page de l'article */
+  @media (max-width: 620px) {
     body:not(.fiche) #collection { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     body:not(.fiche) #collection .carte { position: relative; } body:not(.fiche) #collection .photo { visibility: hidden; } body:not(.fiche) #collection .photo img { visibility: visible; }
     body:not(.fiche) #collection .carte > .vignettes, body:not(.fiche) #collection .infos > :not(h2):not(.prix):not(.lot) { display: none; }
     body:not(.fiche) #collection .infos { padding: 12px; gap: 4px; } body:not(.fiche) #collection h2 { font-size: 15px; line-height: 1.3; } body:not(.fiche) #collection .prix { font-size: 17px; margin-top: auto; } body:not(.fiche) #collection .prix small { display: none; }
-    body:not(.fiche) :is(#ajuste, #debardeur, #bas) { order: 1; }  /* l'hiver d'abord */
+    body:not(.fiche) :is(#ajuste, #debardeur, #bas) { order: 1; }
     body:not(.fiche) #collection h2 a::after { content: ""; position: absolute; inset: 0; }
   }
   .achat { display: none; }
-  @media (max-width: 620px) {  /* fiche sur téléphone : le bouton d'achat reste en bas tant que le vrai n'est pas entier à l'écran */
+  @media (max-width: 620px) {
     .fiche { padding: 0 env(safe-area-inset-right) calc(68px + env(safe-area-inset-bottom)) env(safe-area-inset-left); }
     .fiche #panier .bilan { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
     .achat:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; display: flex; align-items: center; gap: 12px; background: #fff; border-top: 1px solid var(--ligne); padding: 10px 5vw calc(10px + env(safe-area-inset-bottom)); }
@@ -145,6 +133,22 @@
     :is(#panier, #zoom):not([hidden]) ~ .achat { display: none; }
   }
   @media (max-width: 360px) { .achat:not([hidden]) { gap: 8px; } .achat .acheter { padding: 12px 6px; letter-spacing: 0; font-size: 14px; } }
+
+  .infos h2, .infos h1, .prix, .logo { font-weight: 600; } .prix { font-size: 20px; font-variant-numeric: tabular-nums; } .hero h1 { font-weight: 700; } .acheter, .cta { font-weight: 600; } .acheter { font-size: 14px; }
+  .photo { background: #fff; } .photo img { transform: scale(var(--e, 1)); }
+  .fiche .infos { padding: 28px 24px 32px; gap: 16px; } .fiche .infos h1 { font-size: 30px; line-height: 1.12; letter-spacing: -.02em; } .fiche .infos > p:not(.note) { font-size: 16px; } .fiche .infos > .prix { margin-bottom: 6px; } .fiche .libelle { font-size: 12px; margin-bottom: -8px; }
+  .fiche .infos .direct { font-size: 14px; padding: 6px; } .fiche .infos .en-tenue { margin: -4px 0; }
+  .points { display: grid; grid-template-columns: auto 1fr; font-size: 14px; line-height: 1.45; border-top: 1px solid var(--ligne); } .points > * { padding: 12px 0; border-bottom: 1px solid var(--ligne); } .points dt { font-weight: 600; padding-right: 20px; } .points dd { color: var(--gris); }
+  .fiche .grille { padding-bottom: 56px; } .faq { max-width: 1100px; margin: 0 auto; padding: 0 6vw 72px; } .faq h2 { font-size: 20px; font-weight: 600; margin-bottom: 12px; } .faq details { border-bottom: 1px solid var(--ligne); } .faq details:first-of-type { border-top: 1px solid var(--ligne); }
+  .faq summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0; list-style: none; font-size: 16px; font-weight: 500; line-height: 1.35; } .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ""; flex: none; width: 13px; height: 13px; background: linear-gradient(var(--noir), var(--noir)) center / 13px 1px no-repeat, linear-gradient(var(--noir), var(--noir)) center / 1px 13px no-repeat; transition: transform .16s ease-out; } .faq [open] summary::after { transform: rotate(45deg); }
+  .faq details p { font-size: 14px; line-height: 1.6; max-width: 65ch; padding: 0 36px 20px 0; color: var(--gris); } .faq a { color: var(--noir); } .faq details .cadeau { margin-top: -12px; } .faq [open] p { animation: entre .16s ease-out; }
+  .fiche .aide > :nth-child(1), .fiche .aide > :nth-child(3) { display: none; }
+  @media (min-width: 800px) { .fiche .infos { padding: 44px 40px; } .fiche .photo { position: sticky; top: 72px; align-self: start; } .faq { padding-bottom: 96px; } }
+  .acheter, .cta, .choix button { transition: transform .16s ease-out, background .16s ease, color .16s ease, opacity .16s ease; } :is(.acheter, .cta, .choix button):active { transform: scale(.98); }
+  @media (hover: hover) { button.acheter:hover { opacity: .82; } .choix button:not(.actif):hover { background: var(--fond); } }
+  #panier .volet { animation: glisse .2s cubic-bezier(.32,.72,0,1); } @keyframes glisse { from { transform: translateX(100%); } }
+  @media (prefers-reduced-motion: reduce) { :is(.acheter, .cta, .choix button):active { transform: none; } }
   @media (prefers-reduced-motion: reduce) { *, html { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 .choix button[hidden],.vignettes[hidden]{display:none}
 </style>
@@ -175,10 +179,7 @@
 <footer><span>© 2026 SANS Basiques · Québec, Canada</span><a href="/conditions.html" data-t="f1">Conditions de vente</a><a href="/confidentialite.html" data-t="f2">Confidentialité</a><a href="mailto:kinda.useful.sans@gmail.com">Contact</a></footer>
 
 <script>
-// Langue : français par défaut, anglais si le navigateur n'est pas en français (bouton FR/EN pour changer).
-// Pages créées par publier_site.py : la même page, réglée sur un article (id) et une langue. Ici : l'accueil, langue du navigateur.
 const PAGE = {"id": "hoodie", "langue": "fr"};
-// Adresse de chaque article : /<français>/ et /en/<anglais>/. Ne plus changer une fois en ligne (Google).
 const PAGES = { doudoune: ["doudoune-a-capuche", "hooded-puffer"], ajuste: ["t-shirt-ajuste", "fitted-tee"], debardeur: ["debardeur", "tank-top"], hoodie: ["hoodie-sans-cordon", "no-drawstring-hoodie"],
   veste: ["veste-zippee", "zip-hoodie"], large: ["jogging-large", "wide-sweatpants"], bas: ["bas-courts", "short-socks"],
   quart: ["chandail-quart-de-zip", "quarter-zip-sweater"],
@@ -208,9 +209,6 @@ const COULEURS_FR = { "Gris": "Gris pâle", "Mat": "Noir mat", "Brillant": "Noir
 const COULEURS_EN = { "Mat": "Matte black", "Brillant": "Glossy black", "Noir": "Black", "Blanc": "White", "Gris": "Light grey" };
 const TEINTE = { "Mat": "#1c1c1c", "Brillant": "linear-gradient(135deg,#000 35%,#aaa 50%,#000 65%)", "Noir": "#111", "Blanc": "#fff", "Gris": "#b9b9b7", "Mix": "linear-gradient(90deg,#111 50%,#fff 50%)" };
 
-// Un seul endroit à modifier : les articles, leurs prix et leur lien de paiement (vide = « Bientôt disponible »).
-// Photos : img/<pre>_<couleur>_0.jpg (face), puis img/<pre>_tailles.jpg. Pas de vue retouchée ou recolorée.
-// Prix en dollars canadiens (les mêmes que sur Payhip), Canada seulement depuis le 22/12/2026.
 const ARTICLES = [
   { id: "doudoune", compo: "100 % polyester, garnissage synthétique", compo_en: "100% polyester, synthetic fill", detail: "Poids : noir mat environ 1 kg, noir brillant 650 à 680 g, d'après le fabricant", detail_en: "Weight: matte black about 1 kg, glossy black 650 to 680 g, per the manufacturer", pre: "dm", nom: "Doudoune à capuche", nom_en: "Hooded puffer", url: "https://payhip.com/b/VNlA2", formats: [{ prix: 58.99 }], prix_couleur: { "Brillant": 54.99 },
     texte: "Coupe ample, bien matelassée. Environ 1 kg en noir mat.",
@@ -270,15 +268,12 @@ const GUIDES = {
   tuque: [{ tete: ["Largeur à plat", "Hauteur, revers plié"], tete_en: ["Width, laid flat", "Height, cuff folded"], lignes: [["Unique", 20, 21]], lignes_en: [["One size", 20, 21]], note: "Revers de 7 cm. Mesures du fabricant.", note_en: "7 cm cuff. Manufacturer's measurements." }],
 };
 const cmpo = (v, en, brut) => typeof v !== "number" || brut ? v : `${v} cm <span class="po">(${Math.round(v / 2.54)}${en ? " in" : " po"})</span>`;
-// Dit sous la description, visible sans ouvrir le guide des tailles
 const PRECISION = { hoodie: ["Petit texte du fabricant à l'intérieur du col, rien à l'extérieur.", "Small maker's text inside the collar, nothing on the outside."] };
 const guide = (a, en) => `<details class="guide"${PAGE.id ? " open" : ""}><summary>${!GUIDES[a.id] ? (en ? "Fabric" : "Matière") : en ? "Sizes and fabric" : "Tailles et matière"}</summary>${(GUIDES[a.id] || []).map(g => {
   const t = (en ? g.tete_en : g.tete) || (en ? ["Chest", "Length"] : ["Poitrine", "Longueur"]);
   return `<table>${g.titre ? `<caption>${en ? g.titre_en : g.titre}</caption>` : ""}<tr><th></th><th>${t[0]}</th><th>${t[1]}</th></tr>${(en && g.lignes_en || g.lignes).map(l => `<tr><th>${l[0]}</th><td>${cmpo(l[1], en, g.brut)}</td><td>${cmpo(l[2], en, g.brut)}</td></tr>`).join("")}</table>${g.note ? `<p class="note">${en ? g.note_en : g.note}</p>` : ""}`;
-}).join("")}${a.tailles[0] === "Unique" ? "" : `<p class="note">${en ? "Wrong size? Get the right one at 30% off and keep the first." : "Mauvaise taille&nbsp;? La bonne à −30 %, et tu gardes la première."}</p>`}<p class="note">${en ? "Fabric: " + a.compo_en : "Matière : " + a.compo}.${a.detail ? ` ${en ? a.detail_en : a.detail}.` : ""}</p></details>`;
-// Références des options sur Payhip : le bouton ouvre le paiement avec la variante déjà choisie.
+}).join("")}${PAGE.id || a.tailles[0] === "Unique" ? "" : `<p class="note">${en ? "Wrong size? Get the right one at 30% off and keep the first." : "Mauvaise taille&nbsp;? La bonne à −30 %, et tu gardes la première."}</p>`}<p class="note">${en ? "Fabric: " + a.compo_en : "Matière : " + a.compo}.${a.detail ? ` ${en ? a.detail_en : a.detail}.` : ""}</p></details>`;
 const T_ = (s, m, l, xl) => ({ S: s, M: m, L: l, XL: xl });
-// Paquets : un produit Payhip chacun, codes et prix de KIT/paquets_2312/codes.json (relancer faire.py). n = nombre de pièces (paires pour les bas) ; « Mix » = les deux couleurs.
 const PAQUETS = {"ajuste": [{"n": 2, "prix": 37.99, "code": "0wMyB", "mix": "1 noir et 1 blanc", "mix_en": "1 black and 1 white", "couleurs": {"Noir": "1798070237991", "Blanc": "1798070237997", "Mix": "1798070238008"}, "tailles": {"S": "1798070241596", "M": "1798070241601", "L": "1798070241605", "XL": "1798070241610"}},
     {"n": 3, "prix": 47.99, "code": "uHWdM", "mix": "2 noirs et 1 blanc", "mix_en": "2 black and 1 white", "couleurs": {"Noir": "1798070323533", "Blanc": "1798070323541", "Mix": "1798070323555"}, "tailles": {"S": "1798070327142", "M": "1798070327147", "L": "1798070327152", "XL": "1798070327156"}}],
   "debardeur": [{"n": 2, "prix": 29.99, "code": "fwj1d", "mix": "1 noir et 1 blanc", "mix_en": "1 black and 1 white", "couleurs": {"Noir": "1798070350324", "Blanc": "1798070350333", "Mix": "1798070350349"}, "tailles": {"S": "1798070353927", "M": "1798070353931", "L": "1798070353936"}},
@@ -321,29 +316,24 @@ const argent2 = (n, en) => { const s = (Math.round(n * 100 + 1e-6) / 100).toFixe
 const offert = en => GRATUIT ? "" : en ? "free shipping" : "livraison gratuite";
 const recu = en => en ? `Arrives ${dates(en)} (estimate), free shipping.` : `Reçu ${dates(en)} environ, livraison gratuite.`;
 const caisse = en => en ? "Secure checkout by Payhip (card or PayPal). The page is in French." : "Paiement sécurisé par Payhip (carte ou PayPal).";
-// D'où vient la visite : ?s=tiktok, instagram, facebook, youtube, pinterest ou threads (liens de nos profils). Sur la page d'un article, lu dans l'adresse de la page d'avant : rien n'est gardé dans le navigateur.
 const SOURCE = [location.search, document.referrer.startsWith(location.origin + "/") ? document.referrer : ""].map(u => (/[?&]s=(tiktok|instagram|facebook|youtube|pinterest|threads)(?=&|#|$)/.exec(u) || [])[1]).find(Boolean);
 window.goatcounter = { referrer: r => SOURCE || r };
-// Nos appareils : ouvrir une fois /?moi=1 et ils ne sont plus jamais comptés (?moi=0 pour annuler). « skipgc » est la clé que GoatCounter respecte déjà.
 const MOI = new URLSearchParams(location.search).get("moi");
 let NOUS = navigator.webdriver;
 try { if (MOI === "1") localStorage.setItem("skipgc", "t"); if (MOI === "0") localStorage.removeItem("skipgc"); NOUS ||= localStorage.getItem("skipgc") === "t"; } catch {}
 if (MOI) document.querySelector("main").insertAdjacentHTML("afterbegin", `<p class="retour">${NOUS ? "Cet appareil n'est plus compté dans les visites." : "Cet appareil est compté dans les visites."}</p>`);
 const compter = nom => { try { window.goatcounter?.count({ path: nom, title: nom, event: true }); } catch {} };  // clics d'achat, anonymes
 
-// Article de la dernière vidéo publiée, rempli par publier_site.py et video_site.py (vide ou plus de 7 jours : le bloc n'apparaît pas).
 const VIDEO = {};
 
-// Tenues : des articles d'ARTICLES. Avec un code Payhip : prix fixe de la tenue (le même que dans Payhip) ; sans code : les articles séparés, total calculé.
 const TENUES = [
   { prix: 99.97, code: "k0PL4", cles: {"haut": {"S": "1798059733009", "M": "1798059733018", "L": "1798059733024", "XL": "1798072719644"}, "bas": {"S": "1798059744091", "M": "1798059744097", "L": "1798059744101", "XL": "1798072724285"}}, nom: "Tout noir", nom_en: "All black", pieces: [["hoodie", "Noir"], ["large", "Noir"], ["bas", "Noir"]] },
   { prix: 79.97, code: "fC6NH", cles: {"haut": {"S": "1798059843213", "M": "1798059843223", "L": "1798059843232", "XL": "1798072770746"}, "bas": {"S": "1798059846840", "M": "1798059846849", "L": "1798059846855", "XL": "1798072775218"}}, nom: "Noir et blanc", nom_en: "Black and white", pieces: [["ajuste", "Blanc"], ["large", "Noir"], ["bas", "Blanc"]] },
   { prix: 136.97, code: "Fm2Dh", cles: {"haut": {"S": "1798059899883", "M": "1798059899887", "L": "1798059899891", "XL": "1798072795666"}, "bas": {"S": "1798059903477", "M": "1798059903482", "L": "1798059903487", "XL": "1798072800143"}}, nom: "Grand froid", nom_en: "Cold days", froid: true, pieces: [["doudoune", "Mat"], ["large", "Gris"], ["hoodie", "Noir"]] },
   { prix: 104.47, code: "wzlEN", cles: {"haut": {"S": "1798059963818", "M": "1798059963824", "L": "1798059963829", "XL": "1798072820449"}, "bas": {"S": "1798059967416", "M": "1798059967420", "L": "1798059967425", "XL": "1798072824928"}}, nom: "Noir et gris", nom_en: "Black and grey", pieces: [["quart", "Noir"], ["large", "Gris"], ["tuque", "Noir"]] },
-  { prix: 83.98, code: "zIvV6", cles: {"haut": {"S": "1798072307514", "M": "1798072307518", "L": "1798072307523", "XL": "1798072307528"}, "bas": {"S": "1798072311111", "M": "1798072311115", "L": "1798072311119", "XL": "1798072311124"}}, nom: "Veste + jogging", nom_en: "Zip hoodie + sweatpants", pieces: [["veste", "Noir"], ["large", "Noir"]] },
-  { prix: 88.98, code: "Ihs8v", cles: {"haut": {"S": "1798072348178", "M": "1798072348185", "L": "1798072348194", "XL": "1798072348200"}, "bas": {"S": "1798072351854", "M": "1798072351860", "L": "1798072351865", "XL": "1798072351874"}}, nom: "Doudoune + jogging", nom_en: "Puffer + sweatpants", pieces: [["doudoune", "Mat"], ["large", "Noir"]] },
+  { prix: 88.98, code: "zIvV6", cles: {"haut": {"S": "1798072307514", "M": "1798072307518", "L": "1798072307523", "XL": "1798072307528"}, "bas": {"S": "1798072311111", "M": "1798072311115", "L": "1798072311119", "XL": "1798072311124"}}, nom: "Veste + jogging", nom_en: "Zip hoodie + sweatpants", pieces: [["veste", "Noir"], ["large", "Noir"]] },
+  { prix: 91.98, code: "Ihs8v", cles: {"haut": {"S": "1798072348178", "M": "1798072348185", "L": "1798072348194", "XL": "1798072348200"}, "bas": {"S": "1798072351854", "M": "1798072351860", "L": "1798072351865", "XL": "1798072351874"}}, nom: "Doudoune + jogging", nom_en: "Puffer + sweatpants", pieces: [["doudoune", "Mat"], ["large", "Noir"]] },
 ];
-// Tenues en vente (code Payhip et vrai rabais), toujours calculées : tenueDe = celle qui montre le mieux cette pièce, d'abord comme pièce principale, puis de la même couleur, puis la moins chère.
 const COURT = {"hoodie Noir": ["le hoodie noir", "the black hoodie"], "large Noir": ["le jogging noir", "the black sweatpants"], "large Gris": ["le jogging gris pâle", "the light grey sweatpants"], "bas Noir": ["3 paires de bas noirs", "3 pairs of black socks"], "bas Blanc": ["3 paires de bas blancs", "3 pairs of white socks"], "ajuste Blanc": ["le t-shirt blanc", "the white tee"], "doudoune Mat": ["la doudoune noir mat", "the matte black puffer"], "quart Noir": ["le chandail quart de zip noir", "the black quarter-zip"], "tuque Noir": ["2 tuques noires", "2 black beanies"], "veste Noir": ["la veste noire", "the black zip hoodie"]};
 const totalDe = t => Math.round(t.pieces.reduce((s, [id, c]) => s + prixDe(article(id), { couleur: c }), 0) * 100) / 100;
 const tenueDe = (id, c) => {
@@ -355,11 +345,8 @@ const piecesDe = (t, tailles, q) => t.pieces.map(([id, c]) => [article(id), { co
 const clesTenue = (t, tailles) => [t.cles.haut[tailles.haut], t.cles.bas[tailles.bas]].sort((x, y) => x - y).join("-");
 const colle = s => s.replace(/ \$/g, "\u00a0$");  // le « $ » ne passe jamais seul à la ligne
 const enTenue = (t, en) => colle( `${en ? "As an outfit" : "En tenue"}${en ? ":" : " :"} ${en ? t.nom_en : t.nom}, ${argent(t.prix, en)} ${en ? "instead of" : "au lieu de"} ${argent(totalDe(t), en)}`);
-// Lien d'une fiche vers sa tenue : /?haut=L#tenue-<code>, la taille déjà choisie est gardée
 const TAILLES_TENUE = TENUES.map(t => { const v = k => { const x = new URLSearchParams(location.search).get(k); return location.hash === "#tenue-" + t.code && t.cles?.[k][x] ? x : "M"; }; return { haut: v("haut"), bas: v("bas") }; });
 
-// Livraison : 10 à 20 jours ouvrables, comptés à partir d'aujourd'hui (fins de semaine, fériés et Nouvel An chinois exclus).
-// Nouvel An chinois du 6 février 2027 : les ateliers ferment 1 à 2 semaines avant, donc une commande du 16 janvier ou après ne part qu'après la fête.
 const CONGE = new Date() >= new Date(2027, 0, 16) ? "01-22" : "02-05";
 const FERMES = ["12-25", "12-26", "01-01"], ferme = d => {
   const j = `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -371,19 +358,18 @@ function dates(en) {
   return en ? `between ${f(a)} and ${m ? b.getDate() : f(b)}` : `entre le ${m ? (a.getDate() === 1 ? "1er" : a.getDate()) : f(a)} et le ${f(b)}`;
 }
 
+const ECHELLE = {"dmu_mat_0": 1.05, "dwu_brillant_0": 0.97, "tfu_noir_0": 0.95, "tfu_blanc_0": 0.95, "dru_noir_0": 1.04, "dru_blanc_0": 1.04, "h85u_noir_0": 0.94, "h85u_blanc_0": 0.94, "vagu_noir_0": 0.88, "vagu_blanc_0": 0.88, "qzu_noir_0": 0.93, "jcdu_noir_0": 1.0, "jcd_gris_0": 1.0};  // même place pour chaque vêtement dans sa photo, mesurée par KIT/fiches_chic_2312/faire.py
 const F = (u, petit) => /\.(jpe?g|png|webp)$/.test(u) ? u : u + (petit ? "_s.webp" : ".webp"); // photo externe (lien complet) ou photo du dossier img/
 const photos = (a, c) => (c = montree(c), a.images?.[c] ? a.images[c] : [`/img/${a.pre}_${SLUG(c)}_0`, ...(a.vues === 1 ? [] : [`/img/${a.pre}_${SLUG(c)}_1`]), `/img/${a.pre}_tailles`]);
 const lire = () => { try { return localStorage.getItem("langue"); } catch { return null; } };  // navigation privée : pas de plantage
 const retenir = v => { try { localStorage.setItem("langue", v); } catch {} };
 const CHOIX = {};  // gardé quand on change de langue
-// Adresse d'une couleur et d'une taille : /doudoune-a-capuche/?couleur=brillant&taille=l (liens des fiches Google). Inconnue : choix habituel.
 const COULEUR = new URLSearchParams(location.search).get("couleur"), TAILLE = new URLSearchParams(location.search).get("taille")?.toUpperCase();
 ARTICLES.forEach(a => CHOIX[a.id] = { couleur: (PAGE.id === a.id && a.couleurs.find(c => SLUG(c) === COULEUR)) || a.couleurs[0], taille: (PAGE.id === a.id && a.tailles.find(t => t.toUpperCase() === TAILLE)) || (a.tailles[1] ?? a.tailles[0]), format: 0, lot: 0, vue: 0 });
 
 let langue = PAGE.langue || (["fr", "en"].includes(lire()) ? lire() : ((navigator.language || "fr").startsWith("fr") ? "fr" : "en"));
 const grille = document.getElementById("collection");
 
-// Agrandissement d'une photo (clic sur la grande image)
 const zoom = document.getElementById("zoom"), zoomImg = zoom.querySelector("img");
 let zoomListe = [], zoomI = 0, avantZoom = null;
 const zoomVoir = i => { zoomI = (i + zoomListe.length) % zoomListe.length; zoomImg.src = F(zoomListe[zoomI]); };
@@ -403,14 +389,11 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") zoomVoir(zoomI + 1);
 });
 
-// Panier : gardé dans le navigateur du client, payé en un seul lien Payhip. Celui de Payhip ne s'ouvre pas dans TikTok et Instagram sur iPhone
-// (témoins tiers bloqués). Payhip n'accepte qu'une couleur et une taille par article et par commande : un autre choix remplace le premier, et on le dit.
 const GRATUIT = 0, PORT = 0, MAX = 3;  // 23/12 : livraison gratuite partout au Canada (mêmes valeurs dans Payhip et publier_site.py)
 const panier = document.getElementById("panier"), volet = panier.querySelector(".volet"), article = id => ARTICLES.find(a => a.id === id);
 const tenue = l => TENUES.find(t => t.code && t.code === l.tenue);
 let PANIER = [], avantPanier = null, remplace = false;
 try { PANIER = JSON.parse(localStorage.getItem("panier")).filter(l => l.tenue ? tenue(l)?.cles.haut[l.haut] && tenue(l).cles.bas[l.bas] && l.q >= 1 && l.q <= MAX : (l.lot ? paquet(article(l.id) || {}, l)?.couleurs[l.couleur] && enTaille(paquet(article(l.id), l), l.taille) : article(l.id)?.couleurs.includes(l.couleur)) && article(l.id).tailles.includes(l.taille) && l.q >= 1 && l.q <= MAX); } catch {}
-// Paquet moins cher que la ligne du panier (même couleur, même taille) : proposé, jamais automatique. Rien si ce paquet est déjà au panier dans un autre choix : Payhip n'en accepte qu'un.
 const mieux = l => {
   if (l.tenue) return null;
   const a = article(l.id), p = !l.lot && PAQUETS[l.id]?.find(p => p.n === l.q * (l.id === "bas" ? 3 : 1)), d = p && PANIER.find(x => x.id === l.id && x.lot === p.n);
@@ -420,7 +403,6 @@ function enPaquet(i) {
   const l = PANIER[i], p = mieux(l), d = PANIER.find(x => x.id === l.id && x.lot === p.n);
   if (d) { d.q++; PANIER.splice(i, 1); } else Object.assign(l, { lot: p.n, q: 1 });
 }
-// Une seule pièce d'une tenue au panier : proposer le reste. Une seule proposition, jamais avec un paquet ni une autre tenue ; la taille qui manque est toujours touchée par le client.
 function completer() {
   if (PANIER.some(l => l.tenue || mieux(l))) return null;
   const cotes = new Set(PANIER.filter(l => l.taille !== "Unique").map(l => cote(l.id)));
@@ -498,10 +480,8 @@ panier.addEventListener("keydown", e => {
   e.preventDefault(); bs[(i + (e.shiftKey ? -1 : 1) + bs.length) % bs.length].focus();
 });
 
-// Une fois la page affichée, les autres photos se chargent en arrière-plan : changer de couleur est instantané
 addEventListener("load", () => setTimeout(() => ARTICLES.forEach(a => a.couleurs.forEach(c => photos(a, c).forEach(u => { new Image().src = F(u, 1); }))), 400));
 
-// Carte à imprimer (cadeau.html) pour les cadeaux qui arrivent après Noël. « En janvier » n'est dit que si les deux dates de livraison y sont (m=1).
 function lienCadeau(en) {
   const d = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Toronto" })), noel = d.getMonth() === 11 && d.getDate() <= 25, m = [10, 20].every(n => dansOuvrables(n).getMonth() === 0) ? 1 : 0;
   document.querySelectorAll(".cadeau").forEach(e => e.hidden = !noel);  // plus de carte-cadeau à partir du 26 décembre, heure de Montréal
@@ -511,12 +491,34 @@ function lienCadeau(en) {
     vers(); e.onclick = () => { vers(); compter("carte-cadeau"); };  // la couleur choisie au moment du clic
   });
 }
+const points = (a, en) => `<dl class="points">${[
+  en ? ["Shipping", `Free in Canada. Arrives ${dates(en)} (estimate).`] : ["Livraison", `Gratuite au Canada. Reçu ${dates(en)} environ.`],
+  en ? ["Returns", "Lost, damaged or wrong item: replaced or refunded."] : ["Retours", "Perdu, abîmé ou différent : remplacé ou remboursé."],
+  ...(a.tailles[0] === "Unique" ? [] : [en ? ["Size", "Wrong size: the right one at 30% off."] : ["Taille", "Mauvaise taille : la bonne à −30 %."]]),
+  en ? ["Payment", "Secure: card or PayPal."] : ["Paiement", "Sécurisé : carte ou PayPal."]
+].map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>`;
+function faq(a, en) {
+  const col = PRECISION[a.id], unique = a.tailles[0] === "Unique", Q = [
+    en ? ["When will it arrive, and why does it take that long?", `Order today, get it ${dates(en)} (estimate): 10 to 20 business days. Our clothes are made in China and ship directly from the workshop, with a tracking number by email.`]
+       : ["Quand vais-je le recevoir, et pourquoi ce délai ?", `Commandé aujourd'hui, reçu ${dates(en)} environ : 10 à 20 jours ouvrables. Nos vêtements sont fabriqués en Chine et partent directement de l'atelier, avec un numéro de suivi par courriel.`],
+    unique ? (en ? ["Will it fit me?", a.id === "bas" ? "One size, for EU sizes 39 to 45." : `One size: ${GUIDES[a.id][0].lignes[0][1]} cm wide laid flat, ${GUIDES[a.id][0].lignes[0][2]} cm high with the cuff folded.`]
+                 : ["Est-ce que ça va me faire ?", a.id === "bas" ? "Taille unique, pour les pointures 39 à 45." : `Taille unique : ${GUIDES[a.id][0].lignes[0][1]} cm de large à plat, ${GUIDES[a.id][0].lignes[0][2]} cm de haut avec le revers plié.`])
+           : en ? ["How do I pick my size?", "Lay a piece you already wear flat, measure it and compare with the size table. If it still doesn't fit, email us within 30 days of delivery: the right size is 30% off and you keep the first one."]
+                : ["Comment choisir ma taille ?", "Mesure à plat un vêtement que tu portes déjà et compare avec le tableau des tailles. Si ça ne va pas, écris-nous dans les 30 jours suivant la réception : la bonne taille est à −30 % et tu gardes la première."],
+    en ? ["Really no logo?", "Nothing on the outside: no logo, no name. " + (col ? "Inside the collar, there is a small maker's text." : "Inside, there may be a maker's label.")]
+       : ["Vraiment aucun logo ?", "Rien à l'extérieur : ni logo, ni nom. " + (col ? "À l'intérieur du col, il y a un petit texte du fabricant." : "À l'intérieur, il peut y avoir une étiquette du fabricant.")],
+    en ? ["How do I pay?", "By card or PayPal on Payhip's secure page, which is in French. We never see your card number, and taxes are shown before you pay."]
+       : ["Comment payer ?", "Par carte ou PayPal, sur la page sécurisée de Payhip. Nous ne voyons jamais ton numéro de carte, et les taxes s'affichent avant de payer."]];
+  document.getElementById("faq")?.remove();
+  grille.insertAdjacentHTML("afterend", `<section class="faq" id="faq"><h2>Questions</h2>${Q.map(([q, r], i) => `<details><summary>${q}</summary><p>${r}</p>${i ? "" : `<p class="cadeau"><a></a></p>`}</details>`).join("")}</section>`);
+}
 function afficher() {
   const en = langue === "en";
   document.documentElement.lang = langue;
   document.querySelectorAll("[data-t]").forEach(e => e.innerHTML = T[langue][e.dataset.t]);
   document.querySelectorAll('footer a[href*=".html"]').forEach(e => e.hash = en ? "en" : "");  // conditions et confidentialité : directement en anglais
   document.querySelectorAll(".dates").forEach(e => e.textContent = dates(en));
+  if (PAGE.id) faq(article(PAGE.id), en);
   lienCadeau(en);
   document.getElementById("langue").textContent = en ? "FR" : "EN";
   if (!PAGE.id) document.title = en ? "No-logo clothing in Canada | SANS Basiques" : "Vêtements sans logo au Canada | SANS Basiques";
@@ -546,9 +548,8 @@ function afficher() {
         ${guide(a, en)}
         <button type="button" class="acheter ajouter"></button>
         ${PAGE.id ? `<a class="en-tenue" hidden></a>` : ""}
-        ${PAGE.id ? `<p class="note">${recu(en)}</p>` : ""}
         <a class="direct" rel="noopener">${en ? "Buy now" : "Acheter maintenant"}</a>
-        <p class="note">${caisse(en)}</p>
+        ${PAGE.id ? points(a, en) : `<p class="note">${caisse(en)}</p>`}
               </div>`;
     const bouton = carte.querySelector(".ajouter"), direct = carte.querySelector(".direct");
     bouton.onclick = () => { ajouter(a, choix); compter("panier-" + a.id); };
@@ -576,7 +577,7 @@ function afficher() {
       attendue = u;
       const im = new Image();
       im.alt = `${nom} — ${coul(montree(choix.couleur))} — ${NOMS[L[choix.vue]]}`;
-      im.decoding = "async";
+      im.decoding = "async"; im.style.setProperty("--e", ECHELLE[u.split("/").pop()] || 1);
       im.sizes = (PAGE.id ? "" : "(max-width: 620px) 45vw, ") + "(max-width: 700px) 90vw, 440px";
       if (F(u) !== u) im.srcset = `${u}_s.webp 560w, ${u}.webp 1000w`;
       im.src = F(u);
@@ -591,7 +592,6 @@ function afficher() {
     vign.innerHTML = L.map(n => `<button type="button"><img alt="" width="64" height="64"><span>${NOMS[n]}</span></button>`).join("");
     vign.querySelectorAll("button").forEach((v, k) => v.onclick = () => { choix.vue = k; montrer(); });
     vign.hidden = L.length < 2;  // une seule photo : pas de vignette inutile
-    // Glisser du doigt pour passer d'une photo à l'autre
     let x0 = null, glisse = false;
     cadre.onpointerdown = e => { x0 = e.clientX; glisse = false; };
     cadre.onpointerup = e => {
@@ -684,7 +684,6 @@ document.getElementById("langue").addEventListener("click", e => {
   if (PAGE.langue) location.href = adresse(PAGE.id, langue === "en") + (PAGE.id ? "?couleur=" + SLUG(montree(CHOIX[PAGE.id].couleur)) : ""); else afficher();
 });
 afficher();
-// Lien direct vers un article (ex. sansbasiques.github.io/#hoodie) : les cartes n'existent qu'après afficher()
 if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 </script>
 <script>
