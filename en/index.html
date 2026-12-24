@@ -136,7 +136,7 @@
   .photo { background: #fff; } .photo img { transform: scale(var(--e, 1)); }
   .fiche .infos { padding: 28px 24px 32px; gap: 16px; } .fiche .infos h1 { font-size: 30px; line-height: 1.12; letter-spacing: -.02em; } .fiche .infos > p:not(.note) { font-size: 16px; } .fiche .infos > .prix { margin-bottom: 6px; } .fiche .libelle { font-size: 12px; margin-bottom: -8px; }
   .fiche .infos .direct { font-size: 14px; padding: 6px; } .fiche .infos .en-tenue { margin: -4px 0; }
-  .points { display: grid; grid-template-columns: auto 1fr; font-size: 14px; line-height: 1.45; border-top: 1px solid var(--ligne); } .points > * { padding: 12px 0; border-bottom: 1px solid var(--ligne); } .points dt { font-weight: 600; padding-right: 20px; } .points dd { color: var(--gris); }
+  .points { display: grid; grid-template-columns: auto 1fr; font-size: 14px; line-height: 1.45; border-top: 1px solid var(--ligne); } .points > * { padding: 12px 0; border-bottom: 1px solid var(--ligne); } .points dt { font-weight: 600; padding-right: 16px; } .points dd { color: var(--gris); }
   .fiche .grille { padding-bottom: 56px; } .faq { max-width: 1100px; margin: 0 auto; padding: 0 6vw 72px; } .faq h2 { font-size: 20px; font-weight: 600; margin-bottom: 12px; } .faq details { border-bottom: 1px solid var(--ligne); } .faq details:first-of-type { border-top: 1px solid var(--ligne); }
   .faq summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0; list-style: none; font-size: 16px; font-weight: 500; line-height: 1.35; } .faq summary::-webkit-details-marker { display: none; }
   .faq summary::after { content: ""; flex: none; width: 13px; height: 13px; background: linear-gradient(var(--noir), var(--noir)) center / 13px 1px no-repeat, linear-gradient(var(--noir), var(--noir)) center / 1px 13px no-repeat; transition: transform .16s ease-out; } .faq [open] summary::after { transform: rotate(45deg); }
@@ -175,7 +175,7 @@
 
 <section class="aide" id="aide">
   <div><h2 data-t="a1t">Livraison</h2><p data-t="a1">Vêtements fabriqués en Chine et expédiés directement de l'atelier : 10 à 20 jours ouvrables. Commandé aujourd'hui : reçu <span class="dates"></span> environ. Gratuite partout au Canada. Taxes affichées avant le paiement. Numéro de suivi par courriel. Colis perdu : on le renvoie ou on te rembourse.</p><p class="cadeau"><a></a></p></div>
-  <div><h2 data-t="a2t">Retours</h2><p data-t="a2">Article abîmé, défectueux ou différent de la commande : écris-nous dans les 30 jours avec une photo, on le remplace ou on te rembourse, sans frais. Mauvaise taille&nbsp;? Écris-nous dans les 30 jours suivant la réception : on t'envoie la bonne à −30 %, et tu gardes la première. <a href="/conditions.html">Conditions de vente</a></p></div>
+  <div><h2 data-t="a2t">Retours</h2><p data-t="a2">Article abîmé, défectueux ou différent de la commande : écris-nous dans les 30 jours avec une photo, on le remplace ou on te rembourse, sans frais. Mauvaise taille&nbsp;? Écris-nous dans les 30 jours suivant la réception : on t'envoie la bonne à −30 %, et tu gardes la première. <a href="/conditions.html">Conditions de vente</a></p></div>
   <div><h2 data-t="a3t">Tailles</h2><p data-t="a3">Guides en centimètres et en pouces sous les articles. Mesure à plat un vêtement que tu portes déjà et compare. Entre deux tailles, prends la plus grande.</p></div>
   <div><h2 data-t="a4t">Contact</h2><p data-t="a4"><a href="mailto:kinda.useful.sans@gmail.com">kinda.useful.sans@gmail.com</a><br>Réponse en moins de 48 h.</p></div>
 </section>
@@ -281,7 +281,7 @@ const PRECISION = { hoodie: ["Petit texte du fabricant à l'intérieur du col, r
 const guide = (a, en) => `<details class="guide"${PAGE.id ? " open" : ""}><summary>${!GUIDES[a.id] ? (en ? "Fabric" : "Matière") : en ? "Sizes and fabric" : "Tailles et matière"}</summary>${(GUIDES[a.id] || []).map(g => {
   const t = (en ? g.tete_en : g.tete) || (en ? ["Chest", "Length"] : ["Poitrine", "Longueur"]);
   return `<table>${g.titre ? `<caption>${en ? g.titre_en : g.titre}</caption>` : ""}<tr><th></th><th>${t[0]}</th><th>${t[1]}</th></tr>${(en && g.lignes_en || g.lignes).map(l => `<tr><th>${l[0]}</th><td>${cmpo(l[1], en, g.brut)}</td><td>${cmpo(l[2], en, g.brut)}</td></tr>`).join("")}</table>${g.note ? `<p class="note">${en ? g.note_en : g.note}</p>` : ""}`;
-}).join("")}${PAGE.id || a.tailles[0] === "Unique" ? "" : `<p class="note">${en ? "Wrong size? Get the right one at 30% off and keep the first." : "Mauvaise taille&nbsp;? La bonne à −30 %, et tu gardes la première."}</p>`}<p class="note">${en ? "Fabric: " + a.compo_en : "Matière : " + a.compo}.${a.detail ? ` ${en ? a.detail_en : a.detail}.` : ""}</p></details>`;
+}).join("")}${PAGE.id || a.tailles[0] === "Unique" ? "" : `<p class="note">${en ? "Wrong size? Get the right one at 30% off and keep the first." : "Mauvaise taille&nbsp;? La bonne à −30 %, et tu gardes la première."}</p>`}<p class="note">${en ? "Fabric: " + a.compo_en : "Matière : " + a.compo}.${a.detail ? ` ${en ? a.detail_en : a.detail}.` : ""}</p></details>`;
 const T_ = (s, m, l, xl) => ({ S: s, M: m, L: l, XL: xl });
 const PAQUETS = {"ajuste": [{"n": 2, "prix": 37.99, "code": "0wMyB", "mix": "1 noir et 1 blanc", "mix_en": "1 black and 1 white", "couleurs": {"Noir": "1798070237991", "Blanc": "1798070237997", "Mix": "1798070238008"}, "tailles": {"S": "1798070241596", "M": "1798070241601", "L": "1798070241605", "XL": "1798070241610"}},
     {"n": 3, "prix": 47.99, "code": "uHWdM", "mix": "2 noirs et 1 blanc", "mix_en": "2 black and 1 white", "couleurs": {"Noir": "1798070323533", "Blanc": "1798070323541", "Mix": "1798070323555"}, "tailles": {"S": "1798070327142", "M": "1798070327147", "L": "1798070327152", "XL": "1798070327156"}}],
@@ -503,7 +503,7 @@ function lienCadeau(en) {
 const points = (a, en) => `<dl class="points">${[
   en ? ["Shipping", `Free in Canada. Arrives ${dates(en)} (estimate).`] : ["Livraison", `Gratuite au Canada. Reçu ${dates(en)} environ.`],
   en ? ["Returns", "Lost, damaged or wrong item: replaced or refunded."] : ["Retours", "Perdu, abîmé ou différent : remplacé ou remboursé."],
-  ...(a.tailles[0] === "Unique" ? [] : [en ? ["Size", "Wrong size: the right one at 30% off."] : ["Taille", "Mauvaise taille : la bonne à −30 %."]]),
+  ...(a.tailles[0] === "Unique" ? [] : [en ? ["Size", "Wrong size: the right one at 30% off."] : ["Taille", "Mauvaise taille : la bonne à −30 %."]]),
   en ? ["Payment", "Secure: card or PayPal."] : ["Paiement", "Sécurisé : carte ou PayPal."]
 ].map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>`;
 function faq(a, en) {
@@ -513,7 +513,7 @@ function faq(a, en) {
     unique ? (en ? ["Will it fit me?", a.id === "bas" ? "One size, for EU sizes 39 to 45." : `One size: ${GUIDES[a.id][0].lignes[0][1]} cm wide laid flat, ${GUIDES[a.id][0].lignes[0][2]} cm high with the cuff folded.`]
                  : ["Est-ce que ça va me faire ?", a.id === "bas" ? "Taille unique, pour les pointures 39 à 45." : `Taille unique : ${GUIDES[a.id][0].lignes[0][1]} cm de large à plat, ${GUIDES[a.id][0].lignes[0][2]} cm de haut avec le revers plié.`])
            : en ? ["How do I pick my size?", "Lay a piece you already wear flat, measure it and compare with the size table. If it still doesn't fit, email us within 30 days of delivery: the right size is 30% off and you keep the first one."]
-                : ["Comment choisir ma taille ?", "Mesure à plat un vêtement que tu portes déjà et compare avec le tableau des tailles. Si ça ne va pas, écris-nous dans les 30 jours suivant la réception : la bonne taille est à −30 % et tu gardes la première."],
+                : ["Comment choisir ma taille ?", "Mesure à plat un vêtement que tu portes déjà et compare avec le tableau des tailles. Si ça ne va pas, écris-nous dans les 30 jours suivant la réception : la bonne taille est à −30 % et tu gardes la première."],
     en ? ["Really no logo?", "Nothing on the outside: no logo, no name. " + (col ? "Inside the collar, there is a small maker's text." : "Inside, there may be a maker's label.")]
        : ["Vraiment aucun logo ?", "Rien à l'extérieur : ni logo, ni nom. " + (col ? "À l'intérieur du col, il y a un petit texte du fabricant." : "À l'intérieur, il peut y avoir une étiquette du fabricant.")],
     en ? ["How do I pay?", "By card or PayPal on Payhip's secure page, which is in French. We never see your card number, and taxes are shown before you pay."]
