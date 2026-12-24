@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tuque (paquet de 2) sans logo | SANS Basiques</title>
 <meta name="description" content="Acrylique, unie, à revers. Paquet de 2, taille unique. En noir. Aucun logo. 24,99 $, livraison gratuite au Canada.">
-<meta property="og:title" content="Tuque (paquet de 2) sans logo | SANS Basiques">
+<meta property="og:title" content="Tuque (paquet de 2) sans logo · 24,99 $ · livraison gratuite au Canada">
 <meta property="og:description" content="Acrylique, unie, à revers. Paquet de 2, taille unique. En noir. Aucun logo. 24,99 $, livraison gratuite au Canada.">
 <meta property="og:image" content="https://sansbasiques.github.io/img/tqu_noir_0.jpg">
 <meta property="og:url" content="https://sansbasiques.github.io/tuque/">
@@ -13,6 +13,7 @@
 <meta property="product:price:amount" content="24.99">
 <meta property="product:price:currency" content="CAD">
 <meta property="product:availability" content="in stock">
+<meta name="p:domain_verify" content="a8549a0e2f7582f4bc2a3a2b0d530e3e">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
@@ -113,7 +114,8 @@
   #zoom .fermer { top: 10px; right: 14px; font-size: 34px; }
   #zoom .prec { left: 8px; } #zoom .suiv { right: 8px; }
   footer { padding: 30px 6vw; border-top: 1px solid var(--ligne); font-size: 13px; color: var(--gris); display: flex; flex-wrap: wrap; gap: 10px 24px; }
-  footer a { color: inherit; }
+  footer a, .liens a { color: inherit; }
+  .liens { padding: 30px 6vw; font-size: 13px; color: var(--gris); display: flex; flex-wrap: wrap; gap: 10px 24px; }
   @media (max-width: 480px) { header { padding: 16px 5vw; } .logo { letter-spacing: .1em; font-size: 15px; } nav { gap: 14px; } .hero { padding: 9vh 5vw 7vh; } .hero p { font-size: 17px; } .grille { padding: 0 5vw 8vh; } }
   @media (max-width: 620px) {
     body:not(.fiche) #collection { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -176,6 +178,7 @@
 
 <div id="zoom" role="dialog" aria-modal="true" aria-label="Photo" hidden><button class="fermer" aria-label="Fermer">×</button><button class="prec" aria-label="Précédente">‹</button><img alt=""><button class="suiv" aria-label="Suivante">›</button></div>
 
+<nav class="liens"><a href="/doudoune-a-capuche/" data-fr="Doudoune à capuche|/doudoune-a-capuche/" data-en="Hooded puffer|/en/hooded-puffer/">Doudoune à capuche</a><a href="/t-shirt-ajuste/" data-fr="T-shirt ajusté|/t-shirt-ajuste/" data-en="Fitted tee|/en/fitted-tee/">T-shirt ajusté</a><a href="/debardeur/" data-fr="Débardeur|/debardeur/" data-en="Tank top|/en/tank-top/">Débardeur</a><a href="/hoodie-sans-cordon/" data-fr="Hoodie sans cordon|/hoodie-sans-cordon/" data-en="No-drawstring hoodie|/en/no-drawstring-hoodie/">Hoodie sans cordon</a><a href="/veste-zippee/" data-fr="Veste zippée|/veste-zippee/" data-en="Zip hoodie|/en/zip-hoodie/">Veste zippée</a><a href="/chandail-quart-de-zip/" data-fr="Chandail quart de zip|/chandail-quart-de-zip/" data-en="Quarter-zip sweater|/en/quarter-zip-sweater/">Chandail quart de zip</a><a href="/jogging-large/" data-fr="Jogging large|/jogging-large/" data-en="Wide sweatpants|/en/wide-sweatpants/">Jogging large</a><a href="/bas-courts/" data-fr="Bas courts (paquet de 3)|/bas-courts/" data-en="Short socks (3-pack)|/en/short-socks/">Bas courts (paquet de 3)</a><a href="/tuque/" data-fr="Tuque (paquet de 2)|/tuque/" data-en="Beanie (2-pack)|/en/beanie/">Tuque (paquet de 2)</a></nav>
 <footer><span>© 2026 SANS Basiques · Québec, Canada</span><a href="/conditions.html" data-t="f1">Conditions de vente</a><a href="/confidentialite.html" data-t="f2">Confidentialité</a><a href="mailto:kinda.useful.sans@gmail.com">Contact</a></footer>
 
 <script>
@@ -516,6 +519,7 @@ function afficher() {
   const en = langue === "en";
   document.documentElement.lang = langue;
   document.querySelectorAll("[data-t]").forEach(e => e.innerHTML = T[langue][e.dataset.t]);
+  document.querySelectorAll('.liens a').forEach(e => [e.textContent, e.href] = e.dataset[en ? "en" : "fr"].split("|"));
   document.querySelectorAll('footer a[href*=".html"]').forEach(e => e.hash = en ? "en" : "");  // conditions et confidentialité : directement en anglais
   document.querySelectorAll(".dates").forEach(e => e.textContent = dates(en));
   if (PAGE.id) faq(article(PAGE.id), en);
