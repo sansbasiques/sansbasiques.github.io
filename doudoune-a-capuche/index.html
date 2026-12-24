@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Doudoune à capuche sans logo | SANS Basiques</title>
-<meta name="description" content="Coupe ample, bien matelassée. Matière : 100 % polyester, garnissage synthétique. En noir mat ou noir brillant. Aucun logo. Dès 54,99 $, livraison gratuite au Canada.">
+<meta name="description" content="Coupe ample, bien matelassée. Environ 1 kg en noir mat. Matière : 100 % polyester, garnissage synthétique. En noir mat ou noir brillant. Aucun logo. Dès 54,99 $, livraison gratuite au Canada.">
 <meta property="og:title" content="Doudoune à capuche sans logo | SANS Basiques">
-<meta property="og:description" content="Coupe ample, bien matelassée. Matière : 100 % polyester, garnissage synthétique. En noir mat ou noir brillant. Aucun logo. Dès 54,99 $, livraison gratuite au Canada.">
+<meta property="og:description" content="Coupe ample, bien matelassée. Environ 1 kg en noir mat. Matière : 100 % polyester, garnissage synthétique. En noir mat ou noir brillant. Aucun logo. Dès 54,99 $, livraison gratuite au Canada.">
 <meta property="og:image" content="https://sansbasiques.github.io/img/dmu_mat_0.jpg">
 <meta property="og:url" content="https://sansbasiques.github.io/doudoune-a-capuche/">
 <meta property="og:type" content="product">
@@ -67,6 +67,7 @@
   .libelle { font-size: 13px; color: var(--gris); margin-bottom: -6px; }
   .libelle b { color: var(--noir); font-weight: 600; }
   .note { font-size: 12px !important; text-align: center; margin-top: -4px; }
+  .infos .lot { font-size: 13px; margin-top: -8px; }
   .infos .conseil { text-align: left; }
   .choix { display: flex; gap: 6px; flex-wrap: wrap; }
   .choix button { border: 1px solid var(--noir); background: #fff; color: var(--noir); padding: 7px 12px; font-size: 13px; cursor: pointer; min-width: 44px; min-height: 44px; transition: background .18s, color .18s; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
@@ -106,6 +107,7 @@
   #panier .lignes { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px; } #panier .vide { padding: 28px 0; color: var(--gris); }
   #panier .ligne { display: grid; grid-template-columns: 72px 1fr auto; gap: 4px 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--ligne); font-size: 14px; }
   #panier .ligne img { width: 72px; height: 72px; object-fit: cover; background: #f2f2f0; } #panier .ligne b { display: block; font-size: 15px; } #panier .ligne em { display: block; font-style: normal; white-space: nowrap; } #panier .ligne span { color: var(--gris); }
+  #panier .mieux { font-size: 14px; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
   #panier .q { display: flex; align-items: center; border: 1px solid var(--ligne); } #panier .q span { color: var(--noir); min-width: 18px; text-align: center; } #panier .q button { font-size: 20px; }
   #panier .bilan { padding: 16px 20px 20px; border-top: 1px solid var(--ligne); font-size: 14px; } #panier .total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; margin-bottom: 4px; }
   @media (max-width: 360px) { #panier .ligne { grid-template-columns: 52px 1fr auto; column-gap: 10px; } #panier .ligne img { width: 52px; height: 52px; } #panier .lignes { padding: 0 14px; } #panier .q button { min-width: 38px; } }
@@ -125,7 +127,7 @@
   @media (max-width: 620px) {  /* accueil sur téléphone : 2 articles par ligne, toute la case ouvre la page de l'article */
     body:not(.fiche) #collection { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     body:not(.fiche) #collection .carte { position: relative; } body:not(.fiche) #collection .photo { visibility: hidden; } body:not(.fiche) #collection .photo img { visibility: visible; }
-    body:not(.fiche) #collection .carte > .vignettes, body:not(.fiche) #collection .infos > :not(h2):not(.prix) { display: none; }
+    body:not(.fiche) #collection .carte > .vignettes, body:not(.fiche) #collection .infos > :not(h2):not(.prix):not(.lot) { display: none; }
     body:not(.fiche) #collection .infos { padding: 12px; gap: 4px; } body:not(.fiche) #collection h2 { font-size: 15px; line-height: 1.3; } body:not(.fiche) #collection .prix { font-size: 17px; margin-top: auto; } body:not(.fiche) #collection .prix small { display: none; }
     body:not(.fiche) :is(#ajuste, #debardeur, #bas) { order: 1; }  /* l'hiver d'abord */
     body:not(.fiche) #collection h2 a::after { content: ""; position: absolute; inset: 0; }
@@ -133,7 +135,7 @@
   @media (prefers-reduced-motion: reduce) { *, html { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 .choix button[hidden],.vignettes[hidden]{display:none}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProductGroup", "productGroupID": "doudoune", "name": "Doudoune à capuche sans logo", "description": "Coupe ample, bien matelassée.", "url": "https://sansbasiques.github.io/doudoune-a-capuche/", "material": "100 % polyester, garnissage synthétique", "brand": {"@type": "Brand", "name": "SANS Basiques"}, "audience": {"@type": "PeopleAudience", "suggestedGender": "unisex", "suggestedAge": {"@type": "QuantitativeValue", "minValue": 13, "unitCode": "ANN"}}, "variesBy": ["https://schema.org/color", "https://schema.org/size"], "hasVariant": [{"@type": "Product", "sku": "doudoune-mat-s", "name": "Doudoune à capuche sans logo, noir mat, S", "image": "https://sansbasiques.github.io/img/dmu_mat_0.jpg", "color": "Noir mat", "size": "S", "offers": {"@type": "Offer", "url": "https://sansbasiques.github.io/doudoune-a-capuche/?couleur=mat&taille=s", "price": "58.99", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@id": "#livraison"}, "hasMerchantReturnPolicy": {"@id": "#retours"}}}, {"@type": "Product", "sku": "doudoune-mat-m", "name": "Doudoune à capuche sans logo, noir mat, M", "image": "https://sansbasiques.github.io/img/dmu_mat_0.jpg", "color": "Noir mat", "size": "M", "offers": {"@type": "Offer", "url": "https://sansbasiques.github.io/doudoune-a-capuche/?couleur=mat&taille=m", "price": "58.99", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@id": "#livraison"}, "hasMerchantReturnPolicy": {"@id": "#retours"}}}, {"@type": "Product", "sku": "doudoune-mat-l", "name": "Doudoune à capuche sans logo, noir mat, L", "image": "https://sansbasiques.github.io/img/dmu_mat_0.jpg", "color": "Noir mat", "size": "L", "offers": {"@type": "Offer", "url": "https://sansbasiques.github.io/doudoune-a-capuche/?couleur=mat&taille=l", "price": "58.99", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@id": "#livraison"}, "hasMerchantReturnPolicy": {"@id": "#retours"}}}, {"@type": "Product", "sku": "doudoune-mat-xl", "name": "Doudoune à capuche sans logo, noir mat, XL", "image": "https://sansbasiques.github.io/img/dmu_mat_0.jpg", "color": "Noir mat", "size": "XL", "offers": {"@type": "Offer", "url": "https://sansbasiques.github.io/doudoune-a-capuche/?couleur=mat&taille=xl", "price": "58.99", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@id": "#livraison"}, "hasMerchantReturnPolicy": {"@id": "#retours"}}}, {"@type": "Product", "sku": "doudoune-brillant-s", "name": "Doudoune à capuche sans logo, noir brillant, S", "image": "https://sansbasiques.github.io/img/dwu_brillant_0.jpg", "color": "Noir brillant", "size": "S", "offers": {"@type": "Offer", "url": "https://sansbasiques.github.io/doudoune-a-capuche/?couleur=brillant&taille=s", "price": "54.99", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@id": "#livraison"}, "hasMerchantReturnPolicy": {"@id": "#retours"}}}, {"@type": "Product", "sku": "doudoune-brillant-m", "name": "Doudoune à capuche sans logo, noir brillant, M", "image": "https://sansbasiques.github.io/img/dwu_brillant_0.jpg", "color": "Noir brillant", "size": "M", "offers": {"@type": "Offer", "url": "https://sansbasiques.github.io/doudoune-a-capuche/?couleur=brillant&taille=m", "price": "54.99", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@id": "#livraison"}, "hasMerchantReturnPolicy": {"@id": "#retours"}}}, {"@type": "Product", "sku": "doudoune-brillant-l", "name": "Doudoune à capuche sans logo, noir brillant, L", "image": "https://sansbasiques.github.io/img/dwu_brillant_0.jpg", "color": "Noir brillant", "size": "L", "offers": {"@type": "Offer", "url": "https://sansbasiques.github.io/doudoune-a-capuche/?couleur=brillant&taille=l", "price": "54.99", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@id": "#livraison"}, "hasMerchantReturnPolicy": {"@id": "#retours"}}}, {"@type": "Product", "sku": "doudoune-brillant-xl", "name": "Doudoune à capuche sans logo, noir brillant, XL", "image": "https://sansbasiques.github.io/img/dwu_brillant_0.jpg", "color": "Noir brillant", "size": "XL", "offers": {"@type": "Offer", "url": "https://sansbasiques.github.io/doudoune-a-capuche/?couleur=brillant&taille=xl", "price": "54.99", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@id": "#livraison"}, "hasMerchantReturnPolicy": {"@id": "#retours"}}}]}, {"@type": "OfferShippingDetails", "@id": "#livraison", "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "CAD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "CA"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 9, "maxValue": 17, "unitCode": "DAY"}}}, {"@type": "MerchantReturnPolicy", "@id": "#retours", "merchantReturnLink": "https://sansbasiques.github.io/conditions.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProductGroup", "productGroupID": "doudoune", "name": "Doudoune à capuche sans logo", "description": "Coupe ample, bien matelassée. Environ 1 kg en noir mat.", "url": "https://sansbasiques.github.io/doudoune-a-capuche/", "material": "100 % polyester, garnissage synthétique", "brand": {"@type": "Brand", "name": "SANS Basiques"}, "audience": {"@type": "PeopleAudience", "suggestedGender": "unisex", "suggestedAge": {"@type": "QuantitativeValue", "minValue": 13, "unitCode": "ANN"}}, "variesBy": ["https://schema.org/color", "https://schema.org/size"], "hasVariant": [{"@type": "Product", "sku": "doudoune-mat-s", "name": "Doudoune à capuche sans logo, noir mat, S", "image": "https://sansbasiques.github.io/img/dmu_mat_0.jpg", "color": "Noir mat", "size": "S", "offers": {"@type": "Offer", "url": "https://sansbasiques.github.io/doudoune-a-capuche/?couleur=mat&taille=s", "price": "58.99", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@id": "#livraison"}, "hasMerchantReturnPolicy": {"@id": "#retours"}}}, {"@type": "Product", "sku": "doudoune-mat-m", "name": "Doudoune à capuche sans logo, noir mat, M", "image": "https://sansbasiques.github.io/img/dmu_mat_0.jpg", "color": "Noir mat", "size": "M", "offers": {"@type": "Offer", "url": "https://sansbasiques.github.io/doudoune-a-capuche/?couleur=mat&taille=m", "price": "58.99", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@id": "#livraison"}, "hasMerchantReturnPolicy": {"@id": "#retours"}}}, {"@type": "Product", "sku": "doudoune-mat-l", "name": "Doudoune à capuche sans logo, noir mat, L", "image": "https://sansbasiques.github.io/img/dmu_mat_0.jpg", "color": "Noir mat", "size": "L", "offers": {"@type": "Offer", "url": "https://sansbasiques.github.io/doudoune-a-capuche/?couleur=mat&taille=l", "price": "58.99", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@id": "#livraison"}, "hasMerchantReturnPolicy": {"@id": "#retours"}}}, {"@type": "Product", "sku": "doudoune-mat-xl", "name": "Doudoune à capuche sans logo, noir mat, XL", "image": "https://sansbasiques.github.io/img/dmu_mat_0.jpg", "color": "Noir mat", "size": "XL", "offers": {"@type": "Offer", "url": "https://sansbasiques.github.io/doudoune-a-capuche/?couleur=mat&taille=xl", "price": "58.99", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@id": "#livraison"}, "hasMerchantReturnPolicy": {"@id": "#retours"}}}, {"@type": "Product", "sku": "doudoune-brillant-s", "name": "Doudoune à capuche sans logo, noir brillant, S", "image": "https://sansbasiques.github.io/img/dwu_brillant_0.jpg", "color": "Noir brillant", "size": "S", "offers": {"@type": "Offer", "url": "https://sansbasiques.github.io/doudoune-a-capuche/?couleur=brillant&taille=s", "price": "54.99", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@id": "#livraison"}, "hasMerchantReturnPolicy": {"@id": "#retours"}}}, {"@type": "Product", "sku": "doudoune-brillant-m", "name": "Doudoune à capuche sans logo, noir brillant, M", "image": "https://sansbasiques.github.io/img/dwu_brillant_0.jpg", "color": "Noir brillant", "size": "M", "offers": {"@type": "Offer", "url": "https://sansbasiques.github.io/doudoune-a-capuche/?couleur=brillant&taille=m", "price": "54.99", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@id": "#livraison"}, "hasMerchantReturnPolicy": {"@id": "#retours"}}}, {"@type": "Product", "sku": "doudoune-brillant-l", "name": "Doudoune à capuche sans logo, noir brillant, L", "image": "https://sansbasiques.github.io/img/dwu_brillant_0.jpg", "color": "Noir brillant", "size": "L", "offers": {"@type": "Offer", "url": "https://sansbasiques.github.io/doudoune-a-capuche/?couleur=brillant&taille=l", "price": "54.99", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@id": "#livraison"}, "hasMerchantReturnPolicy": {"@id": "#retours"}}}, {"@type": "Product", "sku": "doudoune-brillant-xl", "name": "Doudoune à capuche sans logo, noir brillant, XL", "image": "https://sansbasiques.github.io/img/dwu_brillant_0.jpg", "color": "Noir brillant", "size": "XL", "offers": {"@type": "Offer", "url": "https://sansbasiques.github.io/doudoune-a-capuche/?couleur=brillant&taille=xl", "price": "54.99", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "shippingDetails": {"@id": "#livraison"}, "hasMerchantReturnPolicy": {"@id": "#retours"}}}]}, {"@type": "OfferShippingDetails", "@id": "#livraison", "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "CAD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "CA"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 9, "maxValue": 17, "unitCode": "DAY"}}}, {"@type": "MerchantReturnPolicy", "@id": "#retours", "merchantReturnLink": "https://sansbasiques.github.io/conditions.html"}]}</script>
 </head>
 <body class="fiche">
 <header><span class="logo">SANS Basiques</span><nav><a href="/#tenues" data-t="nt">Tenues</a><a href="#panier" id="voir-panier" data-t="panier">Panier</a><a href="#" id="langue" aria-label="Changer de langue / Change language">EN</a></nav></header>
@@ -141,7 +143,7 @@
 
 <p class="retour"><a href="/">← Tous les articles</a></p>
 
-<section class="grille" id="collection"><h1>Doudoune à capuche sans logo | SANS Basiques</h1><p>Coupe ample, bien matelassée. Matière : 100 % polyester, garnissage synthétique. En noir mat ou noir brillant. Aucun logo. Dès 54,99 $, livraison gratuite au Canada.</p></section>
+<section class="grille" id="collection"><h1>Doudoune à capuche sans logo | SANS Basiques</h1><p>Coupe ample, bien matelassée. Environ 1 kg en noir mat. Matière : 100 % polyester, garnissage synthétique. En noir mat ou noir brillant. Aucun logo. Dès 54,99 $, livraison gratuite au Canada.</p></section>
 
 
 
@@ -190,16 +192,16 @@ document.querySelectorAll("[data-t]").forEach(e => FR[e.dataset.t] = e.innerHTML
 T.fr = FR;
 const SLUG = c => c.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/ /g, "_");
 const COULEURS_FR = { "Gris": "Gris pâle", "Mat": "Noir mat", "Brillant": "Noir brillant" };
-const COULEURS_EN = { "Mat": "Matte black", "Brillant": "Glossy black", "Noir": "Black", "Blanc": "White", "Gris": "Light grey", "Mix": "Mix (black + white + grey)" };
-const TEINTE = { "Mat": "#1c1c1c", "Brillant": "linear-gradient(135deg,#000 35%,#aaa 50%,#000 65%)", "Noir": "#111", "Blanc": "#fff", "Gris": "#b9b9b7", "Mix": "linear-gradient(90deg,#111 33%,#fff 33% 66%,#b9b9b7 66%)" };
+const COULEURS_EN = { "Mat": "Matte black", "Brillant": "Glossy black", "Noir": "Black", "Blanc": "White", "Gris": "Light grey" };
+const TEINTE = { "Mat": "#1c1c1c", "Brillant": "linear-gradient(135deg,#000 35%,#aaa 50%,#000 65%)", "Noir": "#111", "Blanc": "#fff", "Gris": "#b9b9b7", "Mix": "linear-gradient(90deg,#111 50%,#fff 50%)" };
 
 // Un seul endroit à modifier : les articles, leurs prix et leur lien de paiement (vide = « Bientôt disponible »).
 // Photos : img/<pre>_<couleur>_0.jpg (face), puis img/<pre>_tailles.jpg. Pas de vue retouchée ou recolorée.
 // Prix en dollars canadiens (les mêmes que sur Payhip), Canada seulement depuis le 22/12/2026.
 const ARTICLES = [
-  { id: "doudoune", compo: "100 % polyester, garnissage synthétique", compo_en: "100% polyester, synthetic fill", pre: "dm", nom: "Doudoune à capuche", nom_en: "Hooded puffer", url: "https://payhip.com/b/VNlA2", formats: [{ prix: 58.99 }], prix_couleur: { "Brillant": 54.99 },
-    texte: "Coupe ample, bien matelassée.",
-    texte_en: "Loose fit, thick padding.",
+  { id: "doudoune", compo: "100 % polyester, garnissage synthétique", compo_en: "100% polyester, synthetic fill", detail: "Poids : noir mat environ 1 kg, noir brillant 650 à 680 g, d'après le fabricant", detail_en: "Weight: matte black about 1 kg, glossy black 650 to 680 g, per the manufacturer", pre: "dm", nom: "Doudoune à capuche", nom_en: "Hooded puffer", url: "https://payhip.com/b/VNlA2", formats: [{ prix: 58.99 }], prix_couleur: { "Brillant": 54.99 },
+    texte: "Coupe ample, bien matelassée. Environ 1 kg en noir mat.",
+    texte_en: "Loose fit, thick padding. About 1 kg in matte black.",
     libelle: "Version", libelle_en: "Finish",
     couleurs: ["Mat", "Brillant"], tailles: ["S", "M", "L", "XL"], vues: 1,
     images: { "Mat": ["/img/dmu_mat_0"], "Brillant": ["/img/dwu_brillant_0"] } },
@@ -213,22 +215,22 @@ const ARTICLES = [
     texte_en: "Cotton, fitted.",
     couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L"], vues: 1,
     images: { "Noir": ["/img/dru_noir_0"], "Blanc": ["/img/dru_blanc_0"] } },
-  { id: "hoodie", compo: "85 % coton", compo_en: "85% cotton", pre: "h85", nom: "Hoodie sans cordon", nom_en: "No-drawstring hoodie", url: "https://payhip.com/b/3MbUn", formats: [{ prix: 47.99 }],
-    texte: "85 % coton, coupe ample, sans cordon.",
-    texte_en: "85% cotton, loose fit, no drawstrings.",
+  { id: "hoodie", compo: "85 % coton", compo_en: "85% cotton", detail: "Poids : 630 à 690 g selon la taille, d'après le fabricant", detail_en: "Weight: 630 to 690 g depending on size, per the manufacturer", pre: "h85", nom: "Hoodie sans cordon", nom_en: "No-drawstring hoodie", url: "https://payhip.com/b/3MbUn", formats: [{ prix: 47.99 }],
+    texte: "85 % coton, coupe ample, sans cordon. Environ 650 g en taille M.",
+    texte_en: "85% cotton, loose fit, no drawstrings. About 650 g in size M.",
     couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L", "XL"], vues: 1,
     images: { "Noir": ["/img/h85u_noir_0"], "Blanc": ["/img/h85u_blanc_0"] } },
-  { id: "veste", compo: "mélange à majorité de polyester", compo_en: "mostly polyester blend", pre: "vag", nom: "Veste zippée", nom_en: "Zip hoodie", url: "https://payhip.com/b/BG87O", formats: [{ prix: 53.99 }],
-    texte: "Épaisse, coupe ample, zip argenté, sans cordon.",
-    texte_en: "Heavyweight, loose fit, silver zip, no drawstrings.",
+  { id: "veste", compo: "mélange à majorité de polyester", compo_en: "mostly polyester blend", detail: "Poids : 640 à 680 g selon la taille, d'après le fabricant", detail_en: "Weight: 640 to 680 g depending on size, per the manufacturer", pre: "vag", nom: "Veste zippée", nom_en: "Zip hoodie", url: "https://payhip.com/b/BG87O", formats: [{ prix: 53.99 }],
+    texte: "Épaisse, coupe ample, zip argenté, sans cordon. Environ 660 g en taille M.",
+    texte_en: "Heavyweight, loose fit, silver zip, no drawstrings. About 660 g in size M.",
     couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L"], vues: 1,
     images: { "Noir": ["/img/vagu_noir_0"], "Blanc": ["/img/vagu_blanc_0"] } },
-  { id: "quart", compo: "100 % polyester, selon le fabricant", compo_en: "100% polyester, per the manufacturer", pre: "qzu", nom: "Chandail quart de zip", nom_en: "Quarter-zip sweater", url: "https://payhip.com/b/Y5HBK", formats: [{ prix: 49.49 }],
-    texte: "100 % polyester, maille côtelée, col montant, coupe ample.",
-    texte_en: "100% polyester, ribbed knit, stand collar, loose fit.",
+  { id: "quart", compo: "100 % polyester, selon le fabricant", compo_en: "100% polyester, per the manufacturer", detail: "Poids : 560 à 710 g selon la taille, d'après le fabricant", detail_en: "Weight: 560 to 710 g depending on size, per the manufacturer", pre: "qzu", nom: "Chandail quart de zip", nom_en: "Quarter-zip sweater", url: "https://payhip.com/b/Y5HBK", formats: [{ prix: 49.49 }],
+    texte: "100 % polyester, maille côtelée, col montant, coupe ample. Environ 680 g en taille M.",
+    texte_en: "100% polyester, ribbed knit, stand collar, loose fit. About 680 g in size M.",
     couleurs: ["Noir"], tailles: ["S", "M", "L", "XL"], vues: 1,
     images: { "Noir": ["/img/qzu_noir_0"] } },
-  { id: "large", compo: "70 % coton peigné, 30 % polyester", compo_en: "70% combed cotton, 30% polyester", pre: "jcd", nom: "Jogging large", nom_en: "Wide sweatpants", url: "https://payhip.com/b/SVMjH", formats: [{ prix: 39.99 }],
+  { id: "large", compo: "70 % coton peigné, 30 % polyester", compo_en: "70% combed cotton, 30% polyester", detail: "330 g/m², intérieur gratté, selon le fabricant", detail_en: "330 g/m², brushed inside, per the manufacturer", pre: "jcd", nom: "Jogging large", nom_en: "Wide sweatpants", url: "https://payhip.com/b/SVMjH", formats: [{ prix: 39.99 }],
     texte: "70 % coton peigné, jambe large, taille élastique.",
     texte_en: "70% combed cotton, wide leg, elastic waist.",
     couleurs: ["Noir", "Gris"], tailles: ["S", "M", "L"], vues: 1,
@@ -247,7 +249,7 @@ const ARTICLES = [
 const GUIDES = {
   hoodie: [{ lignes: [["S", 112, 63], ["M", 117, 66], ["L", 122, 69], ["XL", 127, 72]] }],
   large: [{ tete: ["Taille élastique (au repos)", "Longueur"], tete_en: ["Elastic waist (relaxed)", "Length"], lignes: [["S", 72, 101], ["M", 76, 103], ["L", 80, 105]] }],
-  ajuste: [{ lignes: [["S", 94, 66], ["M", 98, 68], ["L", 102, 70], ["XL", 106, 72]] }],
+  ajuste: [{ lignes: [["S", 94, 66], ["M", 98, 68], ["L", 102, 70], ["XL", 106, 72]], note: "Taille conseillée, selon le fabricant :<br>S : 160 à 165 cm, 52,5 à 57,5 kg<br>M : 165 à 170 cm, 57,5 à 65 kg<br>L : 170 à 175 cm, 65 à 75 kg<br>XL : 175 à 180 cm, 75 à 85 kg", note_en: "Suggested size, per the manufacturer:<br>S: 160 to 165 cm, 52.5 to 57.5 kg<br>M: 165 to 170 cm, 57.5 to 65 kg<br>L: 170 to 175 cm, 65 to 75 kg<br>XL: 175 to 180 cm, 75 to 85 kg" }],
   veste: [{ lignes: [["S", 126, 70], ["M", 130, 72], ["L", 134, 74]] }],
   doudoune: [{ titre: "Noir mat", titre_en: "Matte black", lignes: [["S", 124, 68], ["M", 128, 70], ["L", 132, 72], ["XL", 136, 74]] }, { titre: "Noir brillant", titre_en: "Glossy black", lignes: [["S", 116, 72], ["M", 120, 74], ["L", 124, 75], ["XL", 128, 77]] }],
   debardeur: [{ tete: ["Poitrine (au repos)", "Longueur"], tete_en: ["Chest (relaxed)", "Length"], lignes: [["S", 80, 68], ["M", 85, 70], ["L", 90, 70]], note: "Très ajusté : le tissu s'étire. Entre deux tailles, prends la plus grande.", note_en: "Very fitted: the fabric stretches. Between two sizes, size up." }],
@@ -260,9 +262,20 @@ const PRECISION = { hoodie: ["Petit texte du fabricant à l'intérieur du col, r
 const guide = (a, en) => `<details class="guide"${PAGE.id ? " open" : ""}><summary>${!GUIDES[a.id] ? (en ? "Fabric" : "Matière") : en ? "Sizes and fabric" : "Tailles et matière"}</summary>${(GUIDES[a.id] || []).map(g => {
   const t = (en ? g.tete_en : g.tete) || (en ? ["Chest", "Length"] : ["Poitrine", "Longueur"]);
   return `<table>${g.titre ? `<caption>${en ? g.titre_en : g.titre}</caption>` : ""}<tr><th></th><th>${t[0]}</th><th>${t[1]}</th></tr>${(en && g.lignes_en || g.lignes).map(l => `<tr><th>${l[0]}</th><td>${cmpo(l[1], en, g.brut)}</td><td>${cmpo(l[2], en, g.brut)}</td></tr>`).join("")}</table>${g.note ? `<p class="note">${en ? g.note_en : g.note}</p>` : ""}`;
-}).join("")}${a.tailles[0] === "Unique" ? "" : `<p class="note">${en ? "Wrong size? Get the right one at 30% off and keep the first." : "Mauvaise taille&nbsp;? La bonne à −30 %, et tu gardes la première."}</p>`}<p class="note">${en ? "Fabric: " + a.compo_en : "Matière : " + a.compo}.</p></details>`;
+}).join("")}${a.tailles[0] === "Unique" ? "" : `<p class="note">${en ? "Wrong size? Get the right one at 30% off and keep the first." : "Mauvaise taille&nbsp;? La bonne à −30 %, et tu gardes la première."}</p>`}<p class="note">${en ? "Fabric: " + a.compo_en : "Matière : " + a.compo}.${a.detail ? ` ${en ? a.detail_en : a.detail}.` : ""}</p></details>`;
 // Références des options sur Payhip : le bouton ouvre le paiement avec la variante déjà choisie.
 const T_ = (s, m, l, xl) => ({ S: s, M: m, L: l, XL: xl });
+// Paquets : un produit Payhip chacun, codes et prix de KIT/paquets_2312/codes.json (relancer faire.py). n = nombre de pièces (paires pour les bas) ; « Mix » = les deux couleurs.
+const PAQUETS = {"ajuste": [{"n": 2, "prix": 37.99, "code": "0wMyB", "mix": "1 noir et 1 blanc", "mix_en": "1 black and 1 white", "couleurs": {"Noir": "1798070237991", "Blanc": "1798070237997", "Mix": "1798070238008"}, "tailles": {"S": "1798070241596", "M": "1798070241601", "L": "1798070241605", "XL": "1798070241610"}},
+    {"n": 3, "prix": 47.99, "code": "uHWdM", "mix": "2 noirs et 1 blanc", "mix_en": "2 black and 1 white", "couleurs": {"Noir": "1798070323533", "Blanc": "1798070323541", "Mix": "1798070323555"}, "tailles": {"S": "1798070327142", "M": "1798070327147", "L": "1798070327152", "XL": "1798070327156"}}],
+  "debardeur": [{"n": 2, "prix": 29.99, "code": "fwj1d", "mix": "1 noir et 1 blanc", "mix_en": "1 black and 1 white", "couleurs": {"Noir": "1798070350324", "Blanc": "1798070350333", "Mix": "1798070350349"}, "tailles": {"S": "1798070353927", "M": "1798070353931", "L": "1798070353936"}},
+    {"n": 3, "prix": 35.99, "code": "58x3c", "mix": "2 noirs et 1 blanc", "mix_en": "2 black and 1 white", "couleurs": {"Noir": "1798070398120", "Blanc": "1798070398127", "Mix": "1798070398140"}, "tailles": {"S": "1798070401712", "M": "1798070401716", "L": "1798070401721"}}],
+  "bas": [{"n": 6, "prix": 26.99, "code": "1J0D3", "mix": "3 noires et 3 blanches", "mix_en": "3 black and 3 white", "couleurs": {"Noir": "1798070424366", "Blanc": "1798070424373", "Mix": "1798070424391"}, "tailles": {}}]};
+const paquet = (a, c) => c.lot ? PAQUETS[a.id]?.find(p => p.n === c.lot) : undefined;
+const prixDe = (a, c) => paquet(a, c)?.prix ?? a.prix_couleur?.[c.couleur] ?? a.formats[0].prix;
+const nomDe = (a, c, en) => { const p = paquet(a, c), n = en ? a.nom_en : a.nom; return p ? n.replace(/ \(.*\)$/, "") + (en ? ` (${p.n}-pack)` : ` (paquet de ${p.n})`) : n; };
+const coulDe = (a, c, en) => c.couleur === "Mix" ? paquet(a, c)?.[en ? "mix_en" : "mix"] : (en ? COULEURS_EN : COULEURS_FR)[c.couleur] || c.couleur;
+const montree = c => c === "Mix" ? "Noir" : c;  // photo et liens d'un paquet aux deux couleurs
 const CLES = {
   hoodie: { couleur: { "Noir": "179678076410", "Blanc": "1797190428830" }, taille: T_("179678076420", "179678076421", "179678076422", "179678076423") },
   veste: { couleur: { "Noir": "1797190519942", "Blanc": "1797190519946" }, taille: { S: "1797190534204", M: "1797190534205", L: "1797190534207" } },
@@ -278,20 +291,21 @@ function variante(a, choix) {
   return [k.format?.[choix.format], k.couleur?.[choix.couleur], k.taille[choix.taille]].filter(Boolean).sort((x, y) => x - y).join("-");  // Payhip attend les références en ordre croissant
 }
 function lienPaiement(...pieces) {  // [article, choix], ... : une ou plusieurs pièces dans la même commande
-  return lienPayhip(pieces.map(([a, c]) => [a.url.split("/").pop(), c.q || 1, variante(a, c)]), pieces);
+  return lienPayhip(pieces.map(([a, c]) => { const p = paquet(a, c); return p ? [p.code, c.q || 1, [p.couleurs[c.couleur], p.tailles[c.taille]].filter(Boolean).sort((x, y) => x - y).join("-")] : [a.url.split("/").pop(), c.q || 1, variante(a, c)]; }), pieces);
 }
 function lienPayhip(produits, pieces) {  // produits : [code, quantité, variantes] ; pieces : les articles à commander
   const p = [["s", "1"]];
   for (const [id, q, v] of produits) p.push(["cart_links[]", id], [`qty[${id}]`, String(q)], [`variant_combination[${id}]`, v]);
-  p.push(["metadata[commande]", pieces.map(([a, c]) => [a.id, c.couleur, c.taille, c.q || 1].join(":")).join(" ")]);  // Payhip le recopie dans l'alerte de vente (outils_boutique/ventes_webhook.py) : quoi commander
+  p.push(["metadata[commande]", pieces.map(([a, c]) => [a.id + (paquet(a, c) ? "-" + c.lot : ""), c.couleur, c.taille, c.q || 1].join(":")).join(" ")]);  // Payhip le recopie dans l'alerte de vente (outils_boutique/ventes_webhook.py) : quoi commander
   return "https://payhip.com/buy?" + new URLSearchParams(p);
 }
 const argent = (n, en) => { const s = Number.isInteger(n) ? String(n) : n.toFixed(2); return en ? `$${s}` : `${s.replace(".", ",")} $`; };
+const argent2 = (n, en) => { const s = (Math.round(n * 100 + 1e-6) / 100).toFixed(2); return en ? `$${s}` : `${s.replace(".", ",")} $`; };  // prix par pièce, toujours deux décimales
 const offert = en => GRATUIT ? "" : en ? "free shipping" : "livraison gratuite";
 const recu = en => en ? `Arrives ${dates(en)} (estimate), free shipping.` : `Reçu ${dates(en)} environ, livraison gratuite.`;
 const caisse = en => en ? "Secure checkout by Payhip (card or PayPal). The page is in French." : "Paiement sécurisé par Payhip (carte ou PayPal).";
-// D'où vient la visite : ?s=tiktok, instagram, facebook ou youtube (liens de nos profils). Sur la page d'un article, lu dans l'adresse de la page d'avant : rien n'est gardé dans le navigateur.
-const SOURCE = [location.search, document.referrer.startsWith(location.origin + "/") ? document.referrer : ""].map(u => (/[?&]s=(tiktok|instagram|facebook|youtube)(?=&|#|$)/.exec(u) || [])[1]).find(Boolean);
+// D'où vient la visite : ?s=tiktok, instagram, facebook, youtube, pinterest ou threads (liens de nos profils). Sur la page d'un article, lu dans l'adresse de la page d'avant : rien n'est gardé dans le navigateur.
+const SOURCE = [location.search, document.referrer.startsWith(location.origin + "/") ? document.referrer : ""].map(u => (/[?&]s=(tiktok|instagram|facebook|youtube|pinterest|threads)(?=&|#|$)/.exec(u) || [])[1]).find(Boolean);
 window.goatcounter = { referrer: r => SOURCE || r };
 // Nos appareils : ouvrir une fois /?moi=1 et ils ne sont plus jamais comptés (?moi=0 pour annuler). « skipgc » est la clé que GoatCounter respecte déjà.
 const MOI = new URLSearchParams(location.search).get("moi");
@@ -326,13 +340,13 @@ function dates(en) {
 }
 
 const F = (u, petit) => /\.(jpe?g|png|webp)$/.test(u) ? u : u + (petit ? "_s.webp" : ".webp"); // photo externe (lien complet) ou photo du dossier img/
-const photos = (a, c) => a.images?.[c] ? a.images[c] : [`/img/${a.pre}_${SLUG(c)}_0`, ...(a.vues === 1 ? [] : [`/img/${a.pre}_${SLUG(c)}_1`]), `/img/${a.pre}_tailles`];
+const photos = (a, c) => (c = montree(c), a.images?.[c] ? a.images[c] : [`/img/${a.pre}_${SLUG(c)}_0`, ...(a.vues === 1 ? [] : [`/img/${a.pre}_${SLUG(c)}_1`]), `/img/${a.pre}_tailles`]);
 const lire = () => { try { return localStorage.getItem("langue"); } catch { return null; } };  // navigation privée : pas de plantage
 const retenir = v => { try { localStorage.setItem("langue", v); } catch {} };
 const CHOIX = {};  // gardé quand on change de langue
 // Adresse d'une couleur et d'une taille : /doudoune-a-capuche/?couleur=brillant&taille=l (liens des fiches Google). Inconnue : choix habituel.
 const COULEUR = new URLSearchParams(location.search).get("couleur"), TAILLE = new URLSearchParams(location.search).get("taille")?.toUpperCase();
-ARTICLES.forEach(a => CHOIX[a.id] = { couleur: (PAGE.id === a.id && a.couleurs.find(c => SLUG(c) === COULEUR)) || a.couleurs[0], taille: (PAGE.id === a.id && a.tailles.find(t => t.toUpperCase() === TAILLE)) || (a.tailles[1] ?? a.tailles[0]), format: 0, vue: 0 });
+ARTICLES.forEach(a => CHOIX[a.id] = { couleur: (PAGE.id === a.id && a.couleurs.find(c => SLUG(c) === COULEUR)) || a.couleurs[0], taille: (PAGE.id === a.id && a.tailles.find(t => t.toUpperCase() === TAILLE)) || (a.tailles[1] ?? a.tailles[0]), format: 0, lot: 0, vue: 0 });
 
 let langue = PAGE.langue || (["fr", "en"].includes(lire()) ? lire() : ((navigator.language || "fr").startsWith("fr") ? "fr" : "en"));
 const grille = document.getElementById("collection");
@@ -362,24 +376,33 @@ document.addEventListener("keydown", e => {
 const GRATUIT = 0, PORT = 0, MAX = 3;  // 23/12 : livraison gratuite partout au Canada (mêmes valeurs dans Payhip et publier_site.py)
 const panier = document.getElementById("panier"), volet = panier.querySelector(".volet"), article = id => ARTICLES.find(a => a.id === id);
 let PANIER = [], avantPanier = null, remplace = false;
-try { PANIER = JSON.parse(localStorage.getItem("panier")).filter(l => article(l.id)?.couleurs.includes(l.couleur) && article(l.id).tailles.includes(l.taille) && l.q >= 1 && l.q <= MAX); } catch {}
+try { PANIER = JSON.parse(localStorage.getItem("panier")).filter(l => (l.lot ? paquet(article(l.id) || {}, l)?.couleurs[l.couleur] : article(l.id)?.couleurs.includes(l.couleur)) && article(l.id).tailles.includes(l.taille) && l.q >= 1 && l.q <= MAX); } catch {}
+// Paquet moins cher que la ligne du panier (même couleur, même taille) : proposé, jamais automatique. Rien si ce paquet est déjà au panier dans un autre choix : Payhip n'en accepte qu'un.
+const mieux = l => {
+  const a = article(l.id), p = !l.lot && PAQUETS[l.id]?.find(p => p.n === l.q * (l.id === "bas" ? 3 : 1)), d = p && PANIER.find(x => x.id === l.id && x.lot === p.n);
+  return p && p.prix < prixDe(a, l) * l.q && (!d || (d.couleur === l.couleur && d.taille === l.taille && d.q < MAX)) ? p : null;
+};
+function enPaquet(i) {
+  const l = PANIER[i], p = mieux(l), d = PANIER.find(x => x.id === l.id && x.lot === p.n);
+  if (d) { d.q++; PANIER.splice(i, 1); } else Object.assign(l, { lot: p.n, q: 1 });
+}
 function ajouter(a, choix) {
-  const l = PANIER.find(x => x.id === a.id);
+  const l = PANIER.find(x => x.id === a.id && (x.lot || 0) === choix.lot);  // un paquet est un article à part
   remplace = false;
-  if (!l) PANIER.push({ id: a.id, couleur: choix.couleur, taille: choix.taille, q: 1 });
+  if (!l) PANIER.push({ id: a.id, lot: choix.lot, couleur: choix.couleur, taille: choix.taille, q: 1 });
   else if (l.couleur === choix.couleur && l.taille === choix.taille) l.q = Math.min(MAX, l.q + 1);
   else { remplace = true; Object.assign(l, { couleur: choix.couleur, taille: choix.taille, q: 1 }); }
   ouvrirPanier();
 }
 function dessinerPanier() {
   const en = langue === "en", rond = x => Math.round(x * 100) / 100, n = PANIER.reduce((s, l) => s + l.q, 0);
-  const prix = l => article(l.id).prix_couleur?.[l.couleur] ?? article(l.id).formats[0].prix, total = rond(PANIER.reduce((s, l) => s + prix(l) * l.q, 0));
+  const prix = l => prixDe(article(l.id), l), total = rond(PANIER.reduce((s, l) => s + prix(l) * l.q, 0));
   try { localStorage.setItem("panier", JSON.stringify(PANIER)); } catch {}
   document.getElementById("voir-panier").textContent = (en ? "Cart" : "Panier") + (n ? ` (${n})` : "");
   volet.innerHTML = `<div class="tete"><h2 id="titre-panier">${en ? "Cart" : "Panier"}</h2><button type="button" class="fermer" aria-label="${en ? "Close" : "Fermer"}">×</button></div>
     <div class="lignes">${remplace ? `<p class="avis" role="status">${en ? "One color and one size per item per order: we kept your latest choice." : "Une seule couleur et une seule taille par article et par commande : ton dernier choix est gardé."}</p>` : ""}${PANIER.map((l, i) => {
-      const a = article(l.id), nom = en ? a.nom_en : a.nom, coul = (en ? COULEURS_EN : COULEURS_FR)[l.couleur] || l.couleur;
-      return `<div class="ligne"><img src="${F(photos(a, l.couleur)[0], 1)}" alt="" width="72" height="72"><div><b>${nom}</b><span>${coul}${l.taille === "Unique" ? "" : " · " + l.taille}</span><em>${argent(prix(l), en)}</em></div>
+      const a = article(l.id), nom = nomDe(a, l, en), coul = coulDe(a, l, en);
+      return `<div class="ligne"><img src="${F(photos(a, l.couleur)[0], 1)}" alt="" width="72" height="72"><div><b>${nom}</b><span>${coul}${l.taille === "Unique" ? "" : " · " + l.taille}</span><em>${argent(prix(l), en)}</em>${mieux(l) ? `<button type="button" class="mieux" data-lot="${i}">${mieux(l).n}${l.id === "bas" ? (en ? " pairs" : " paires") : ""} ${en ? "for" : "pour"} ${argent(mieux(l).prix, en)}</button>` : ""}</div>
         <div class="q"><button type="button" data-i="${i}" data-d="-1" aria-label="${en ? "Remove one" : "Retirer un"} : ${nom}">−</button><span>${l.q}</span><button type="button" data-i="${i}" data-d="1" aria-label="${en ? "Add one" : "Ajouter un"} : ${nom}"${l.q >= MAX ? " disabled" : ""}>+</button></div></div>`;
     }).join("") || `<p class="vide">${en ? "Your cart is empty." : "Ton panier est vide."}</p>`}</div>
     ${n ? `<div class="bilan"><div class="total"><span>${en ? "Subtotal" : "Sous-total"}</span><span>${argent(total, en)}</span></div>
@@ -399,6 +422,8 @@ panier.addEventListener("click", e => {
   const b = e.target.closest("[data-d]");
   if (e.target === panier || e.target.classList.contains("fermer")) return fermerPanier();
   if (e.target.classList.contains("payer")) return compter("payer");
+  const m = e.target.closest("[data-lot]");
+  if (m) { remplace = false; enPaquet(+m.dataset.lot); dessinerPanier(); return volet.querySelector(".fermer").focus(); }
   if (!b) return;
   const i = +b.dataset.i, d = b.dataset.d;
   remplace = false; PANIER[i].q += +d;
@@ -422,7 +447,7 @@ function lienCadeau(en) {
   document.querySelectorAll(".cadeau").forEach(e => e.hidden = !noel);  // plus de carte-cadeau à partir du 26 décembre, heure de Montréal
   document.querySelectorAll(".cadeau a").forEach(e => {
     e.textContent = noel ? (en ? "For Christmas? It will arrive in January: print the card to put under the tree" : "C'est pour Noël ? Il arrivera en janvier : imprime la carte à mettre sous le sapin") : en ? "Is it a gift? Print the card" : "C'est un cadeau ? Imprime la carte";
-    const vers = () => e.href = `/cadeau.html?l=${langue}&m=${m}` + (PAGE.id ? `&article=${PAGE.id}&couleur=${SLUG(CHOIX[PAGE.id].couleur)}` : "");
+    const vers = () => e.href = `/cadeau.html?l=${langue}&m=${m}` + (PAGE.id ? `&article=${PAGE.id}&couleur=${SLUG(montree(CHOIX[PAGE.id].couleur))}` : "");
     vers(); e.onclick = () => { vers(); compter("carte-cadeau"); };  // la couleur choisie au moment du clic
   });
 }
@@ -439,7 +464,7 @@ function afficher() {
   for (const a of ARTICLES.filter(a => !PAGE.id || a.id === PAGE.id)) {
     const nom = en ? a.nom_en : a.nom;
     const coul = c => (en ? COULEURS_EN : COULEURS_FR)[c] || c;
-    const choix = CHOIX[a.id];
+    const choix = CHOIX[a.id], lots = PAQUETS[a.id], paires = a.id === "bas";
     const carte = document.createElement("article");
     carte.className = "carte";
     carte.id = a.id;
@@ -450,12 +475,14 @@ function afficher() {
         ${PAGE.id ? `<h1>${nom}</h1>` : `<h2><a href="${adresse(a.id, en)}">${nom}</a></h2>`}
         <p>${en ? a.texte_en : a.texte}${PRECISION[a.id] ? `<small class="precision">${PRECISION[a.id][+en]}</small>` : ""}</p>
         <span class="prix"></span>
+        ${!PAGE.id && lots ? `<p class="lot">${lots.at(-1).n}${paires ? (en ? " pairs" : " paires") : ""} ${en ? "for" : "pour"} ${argent(lots.at(-1).prix, en)}</p>` : ""}
         ${a.formats.length > 1 ? `<div class="choix" data-k="format">${a.formats.map((f, i) => `<button type="button" data-v="${i}">${en ? f.nom_en : f.nom}</button>`).join("")}</div>` : ""}
         <div class="libelle">${(en ? a.libelle_en : a.libelle) || (en ? "Color" : "Couleur")}</div>
-        <div class="choix" data-k="couleur">${a.couleurs.map(c => `<button type="button" data-v="${c}" aria-label="${coul(c)}"><i style="background:${TEINTE[c]}"></i>${coul(c)}</button>`).join("")}</div>
+        <div class="choix" data-k="couleur">${a.couleurs.map(c => `<button type="button" data-v="${c}" aria-label="${coul(c)}"><i style="background:${TEINTE[c]}"></i>${coul(c)}</button>`).join("")}${lots ? `<button type="button" data-v="Mix" hidden><i style="background:${TEINTE.Mix}"></i><span></span></button>` : ""}</div>
         <div class="libelle">${en ? "Size" : "Taille"}</div>
         <div class="choix" data-k="taille">${a.tailles.map(t => `<button type="button" data-v="${t}">${t === "Unique" ? (en ? "One size" : "Taille unique") : t}</button>`).join("")}</div>
         ${PAGE.id && a.tailles[0] !== "Unique" ? `<p class="note conseil">${en ? "Between two sizes, size up." : "Entre deux tailles, prends la plus grande."}</p>` : ""}
+        ${lots ? `<div class="libelle">${en ? "Quantity" : "Quantité"}</div><div class="choix" data-k="lot">${[0, ...lots.map(p => p.n)].map(n => `<button type="button" data-v="${n}">${paires ? (n || 3) + (en ? " pairs" : " paires") : n || 1}</button>`).join("")}</div>` : ""}
         ${guide(a, en)}
         <button type="button" class="acheter ajouter"></button>
         ${PAGE.id ? `<p class="note">${recu(en)}</p>` : ""}
@@ -478,7 +505,7 @@ function afficher() {
       if (attendue === u) return;
       attendue = u;
       const im = new Image();
-      im.alt = `${nom} — ${coul(choix.couleur)} — ${NOMS[L[choix.vue]]}`;
+      im.alt = `${nom} — ${coul(montree(choix.couleur))} — ${NOMS[L[choix.vue]]}`;
       im.decoding = "async";
       im.sizes = (PAGE.id ? "" : "(max-width: 620px) 45vw, ") + "(max-width: 700px) 90vw, 440px";
       if (F(u) !== u) im.srcset = `${u}_s.webp 560w, ${u}.webp 1000w`;
@@ -509,17 +536,17 @@ function afficher() {
         b.classList.toggle("actif", on); b.setAttribute("aria-pressed", on);
       }));
       const mix = carte.querySelector('button[data-v="Mix"]');
-      if (mix) mix.hidden = !choix.format;  // le mix n'existe qu'en pack
-      const f = a.formats[choix.format], note = [en ? f.note_en : f.note, offert(en)].filter(Boolean).join(" · ");
-      carte.querySelector(".prix").innerHTML = `${argent(a.prix_couleur?.[choix.couleur] ?? f.prix, en)}${note ? ` <small>${note}</small>` : ""}`;
+      if (mix) { mix.hidden = !choix.lot; mix.querySelector("span").textContent = choix.lot ? paquet(a, choix)[en ? "mix_en" : "mix"] : ""; }  // les deux couleurs : en paquet seulement
+      const f = a.formats[choix.format], lot = paquet(a, choix), note = [lot && `${argent2(lot.prix / lot.n, en)} ${paires ? (en ? "a pair" : "la paire") : en ? "each" : "chacun"}`, en ? f.note_en : f.note, offert(en)].filter(Boolean).join(" · ");
+      carte.querySelector(".prix").innerHTML = `${argent(prixDe(a, choix), en)}${note ? ` <small>${note}</small>` : ""}`;
       direct.href = lienPaiement([a, choix]);
       bouton.textContent = (en ? "Add to cart" : "Ajouter au panier") + (choix.taille === "Unique" ? "" : ` · ${choix.taille}`);  // la taille est rappelée : pas d'échange possible
     };
     carte.querySelectorAll(".choix").forEach(g => g.addEventListener("click", e => {
       const b = e.target.closest("button");
       if (!b) return;
-      choix[g.dataset.k] = g.dataset.k === "format" ? +b.dataset.v : b.dataset.v;
-      if (g.dataset.k === "format" && !choix.format && choix.couleur === "Mix") { choix.couleur = "Noir"; montrer(); }
+      choix[g.dataset.k] = ["format", "lot"].includes(g.dataset.k) ? +b.dataset.v : b.dataset.v;
+      if (g.dataset.k === "lot" && !choix.lot && choix.couleur === "Mix") { choix.couleur = "Noir"; montrer(); }
       if (g.dataset.k === "couleur") montrer();
       maj();
     }));
@@ -570,7 +597,7 @@ function afficherTenues(en) {
 }
 document.getElementById("langue").addEventListener("click", e => {
   e.preventDefault(); langue = langue === "en" ? "fr" : "en"; retenir(langue);
-  if (PAGE.langue) location.href = adresse(PAGE.id, langue === "en") + (PAGE.id ? "?couleur=" + SLUG(CHOIX[PAGE.id].couleur) : ""); else afficher();
+  if (PAGE.langue) location.href = adresse(PAGE.id, langue === "en") + (PAGE.id ? "?couleur=" + SLUG(montree(CHOIX[PAGE.id].couleur)) : ""); else afficher();
 });
 afficher();
 // Lien direct vers un article (ex. sansbasiques.github.io/#hoodie) : les cartes n'existent qu'après afficher()
