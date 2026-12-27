@@ -116,6 +116,7 @@
   .liens { padding: 30px 6vw; font-size: 13px; color: var(--gris); display: flex; flex-wrap: wrap; gap: 10px 24px; }
   @media (max-width: 480px) { header { padding: 16px 5vw; } .logo { letter-spacing: .1em; font-size: 15px; } nav { gap: 14px; } .hero { padding: 9vh 5vw 7vh; } .hero p { font-size: 17px; } .grille { padding: 0 5vw 8vh; } }
   @media (max-width: 620px) {
+    body:not(.fiche) .hero { padding: 24px 5vw 22px; } body:not(.fiche) .hero h1 { font-size: 30px; line-height: 1.06; } body:not(.fiche) .hero p[data-t=sous] { display: none; } body:not(.fiche) .hero .livraison { margin-top: 10px; }
     body:not(.fiche) #collection { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     body:not(.fiche) #collection .carte { position: relative; } body:not(.fiche) #collection .photo { visibility: hidden; } body:not(.fiche) #collection .photo img { visibility: visible; }
     body:not(.fiche) #collection .carte > .vignettes, body:not(.fiche) #collection .infos > :not(h2):not(.prix):not(.lot) { display: none; }
@@ -336,7 +337,7 @@ try { if (MOI === "1") localStorage.setItem("skipgc", "t"); if (MOI === "0") loc
 if (MOI) document.querySelector("main").insertAdjacentHTML("afterbegin", `<p class="retour">${NOUS ? "Cet appareil n'est plus compté dans les visites." : "Cet appareil est compté dans les visites."}</p>`);
 const compter = nom => { try { window.goatcounter?.count({ path: nom, title: nom, event: true }); } catch {} };  // clics d'achat, anonymes
 
-const VIDEO = {"id": "hoodie", "couleur": "Noir", "t": 1798219575};
+const VIDEO = {"id": "hoodie", "couleur": "Noir", "t": 1798218638};
 
 const TENUES = [
   { prix: 99.97, code: "k0PL4", cles: {"haut": {"S": "1798059733009", "M": "1798059733018", "L": "1798059733024", "XL": "1798072719644"}, "bas": {"S": "1798059744091", "M": "1798059744097", "L": "1798059744101", "XL": "1798072724285"}}, nom: "Tout noir", nom_en: "All black", pieces: [["hoodie", "Noir"], ["large", "Noir"], ["bas", "Noir"]] },

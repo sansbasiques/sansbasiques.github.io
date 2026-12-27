@@ -118,6 +118,7 @@
   .liens { padding: 30px 6vw; font-size: 13px; color: var(--gris); display: flex; flex-wrap: wrap; gap: 10px 24px; }
   @media (max-width: 480px) { header { padding: 16px 5vw; } .logo { letter-spacing: .1em; font-size: 15px; } nav { gap: 14px; } .hero { padding: 9vh 5vw 7vh; } .hero p { font-size: 17px; } .grille { padding: 0 5vw 8vh; } }
   @media (max-width: 620px) {
+    body:not(.fiche) .hero { padding: 24px 5vw 22px; } body:not(.fiche) .hero h1 { font-size: 30px; line-height: 1.06; } body:not(.fiche) .hero p[data-t=sous] { display: none; } body:not(.fiche) .hero .livraison { margin-top: 10px; }
     body:not(.fiche) #collection { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     body:not(.fiche) #collection .carte { position: relative; } body:not(.fiche) #collection .photo { visibility: hidden; } body:not(.fiche) #collection .photo img { visibility: visible; }
     body:not(.fiche) #collection .carte > .vignettes, body:not(.fiche) #collection .infos > :not(h2):not(.prix):not(.lot) { display: none; }
