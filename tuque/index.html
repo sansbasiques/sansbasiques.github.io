@@ -124,6 +124,7 @@
     body:not(.fiche) #collection .carte > .vignettes, body:not(.fiche) #collection .infos > :not(h2):not(.prix):not(.lot) { display: none; }
     body:not(.fiche) #collection .infos { padding: 12px; gap: 4px; } body:not(.fiche) #collection h2 { font-size: 15px; line-height: 1.3; } body:not(.fiche) #collection .prix { font-size: 17px; margin-top: auto; } body:not(.fiche) #collection .prix small { display: none; }
     body:not(.fiche) :is(#ajuste, #debardeur, #bas) { order: 1; }
+    body:not(.fiche) :is(#col, #casquette) { order: 2; }
     body:not(.fiche) #collection h2 a::after { content: ""; position: absolute; inset: 0; }
   }
   .achat { display: none; }
@@ -179,7 +180,7 @@
 
 <div id="zoom" role="dialog" aria-modal="true" aria-label="Photo" hidden><button class="fermer" aria-label="Fermer">×</button><button class="prec" aria-label="Précédente">‹</button><img alt=""><button class="suiv" aria-label="Suivante">›</button></div>
 
-<nav class="liens"><a href="/doudoune-a-capuche/" data-fr="Doudoune à capuche|/doudoune-a-capuche/" data-en="Hooded puffer|/en/hooded-puffer/">Doudoune à capuche</a><a href="/t-shirt-ajuste/" data-fr="T-shirt ajusté|/t-shirt-ajuste/" data-en="Fitted tee|/en/fitted-tee/">T-shirt ajusté</a><a href="/debardeur/" data-fr="Débardeur|/debardeur/" data-en="Tank top|/en/tank-top/">Débardeur</a><a href="/hoodie-sans-cordon/" data-fr="Hoodie sans cordon|/hoodie-sans-cordon/" data-en="No-drawstring hoodie|/en/no-drawstring-hoodie/">Hoodie sans cordon</a><a href="/veste-zippee/" data-fr="Veste zippée|/veste-zippee/" data-en="Zip hoodie|/en/zip-hoodie/">Veste zippée</a><a href="/chandail-quart-de-zip/" data-fr="Chandail quart de zip|/chandail-quart-de-zip/" data-en="Quarter-zip sweater|/en/quarter-zip-sweater/">Chandail quart de zip</a><a href="/jogging-large/" data-fr="Jogging large|/jogging-large/" data-en="Wide sweatpants|/en/wide-sweatpants/">Jogging large</a><a href="/bas-courts/" data-fr="Bas courts (paquet de 3)|/bas-courts/" data-en="Short socks (3-pack)|/en/short-socks/">Bas courts (paquet de 3)</a><a href="/tuque/" data-fr="Tuque (paquet de 2)|/tuque/" data-en="Beanie (2-pack)|/en/beanie/">Tuque (paquet de 2)</a></nav>
+<nav class="liens"><a href="/doudoune-a-capuche/" data-fr="Doudoune à capuche|/doudoune-a-capuche/" data-en="Hooded puffer|/en/hooded-puffer/">Doudoune à capuche</a><a href="/t-shirt-ajuste/" data-fr="T-shirt ajusté|/t-shirt-ajuste/" data-en="Fitted tee|/en/fitted-tee/">T-shirt ajusté</a><a href="/debardeur/" data-fr="Débardeur|/debardeur/" data-en="Tank top|/en/tank-top/">Débardeur</a><a href="/hoodie-sans-cordon/" data-fr="Hoodie sans cordon|/hoodie-sans-cordon/" data-en="No-drawstring hoodie|/en/no-drawstring-hoodie/">Hoodie sans cordon</a><a href="/veste-zippee/" data-fr="Veste zippée|/veste-zippee/" data-en="Zip hoodie|/en/zip-hoodie/">Veste zippée</a><a href="/chandail-quart-de-zip/" data-fr="Chandail quart de zip|/chandail-quart-de-zip/" data-en="Quarter-zip sweater|/en/quarter-zip-sweater/">Chandail quart de zip</a><a href="/jogging-large/" data-fr="Jogging large|/jogging-large/" data-en="Wide sweatpants|/en/wide-sweatpants/">Jogging large</a><a href="/bas-courts/" data-fr="Bas courts (paquet de 3)|/bas-courts/" data-en="Short socks (3-pack)|/en/short-socks/">Bas courts (paquet de 3)</a><a href="/tuque/" data-fr="Tuque (paquet de 2)|/tuque/" data-en="Beanie (2-pack)|/en/beanie/">Tuque (paquet de 2)</a><a href="/chandail-col-rond/" data-fr="Chandail à col rond|/chandail-col-rond/" data-en="Crewneck sweatshirt|/en/crewneck-sweatshirt/">Chandail à col rond</a><a href="/casquette/" data-fr="Casquette|/casquette/" data-en="Cap|/en/cap/">Casquette</a></nav>
 <footer><span>© 2026 SANS Basiques · Québec, Canada</span><a href="/conditions.html" data-t="f1">Conditions de vente</a><a href="/confidentialite.html" data-t="f2">Confidentialité</a><a href="mailto:kinda.useful.sans@gmail.com">Contact</a></footer>
 
 <script>
@@ -187,7 +188,8 @@ const PAGE = {"id": "tuque", "langue": "fr"};
 const PAGES = { doudoune: ["doudoune-a-capuche", "hooded-puffer"], ajuste: ["t-shirt-ajuste", "fitted-tee"], debardeur: ["debardeur", "tank-top"], hoodie: ["hoodie-sans-cordon", "no-drawstring-hoodie"],
   veste: ["veste-zippee", "zip-hoodie"], large: ["jogging-large", "wide-sweatpants"], bas: ["bas-courts", "short-socks"],
   quart: ["chandail-quart-de-zip", "quarter-zip-sweater"],
-  tuque: ["tuque", "beanie"] };
+  tuque: ["tuque", "beanie"],
+  col: ["chandail-col-rond", "crewneck-sweatshirt"], casquette: ["casquette", "cap"] };
 const adresse = (id, en) => id ? (en ? `/en/${PAGES[id][1]}/` : `/${PAGES[id][0]}/`) : en ? "/en/" : "/";
 const T = {
   en: { panier: "Cart", nt: "Outfits", t1: "Full outfits", t2: "Everything you need, in one click. Free shipping.", h1: "No logo. <br>No brand. <br>Just the clothes.",
@@ -260,6 +262,16 @@ const ARTICLES = [
     texte_en: "Acrylic, plain, cuffed. Pack of 2, one size.",
     couleurs: ["Noir"], tailles: ["Unique"], vues: 1,
     images: { "Noir": ["/img/tqu_noir_0"] } },
+  { id: "col", compo: "coton, selon le fabricant", compo_en: "cotton, per the manufacturer", detail: "Poids : 370 à 450 g selon la taille, d'après le fabricant", detail_en: "Weight: 370 to 450 g depending on size, per the manufacturer", pre: "crw", nom: "Chandail à col rond", nom_en: "Crewneck sweatshirt", url: "https://payhip.com/b/W5rjY", formats: [{ prix: 37.99 }],
+    texte: "Coton, coupe très ample, épaules tombantes.",
+    texte_en: "Cotton, oversized fit, dropped shoulders.",
+    couleurs: ["Noir", "Blanc"], tailles: ["S", "M", "L", "XL"], vues: 1,
+    images: { "Noir": ["/img/crw_noir_0"], "Blanc": ["/img/crw_blanc_0"] } },
+  { id: "casquette", compo: "coton, selon le fabricant", compo_en: "cotton, per the manufacturer", pre: "csq", nom: "Casquette", nom_en: "Cap", url: "https://payhip.com/b/62eGs", formats: [{ prix: 21.99 }],
+    texte: "Coton, unie, réglable à l'arrière. Taille unique.",
+    texte_en: "Cotton, plain, adjustable at the back. One size.",
+    couleurs: ["Noir"], tailles: ["Unique"], vues: 1,
+    images: { "Noir": ["/img/csq_noir_0", "/img/csq_noir_1"] } },
 ];
 const GUIDES = {
   hoodie: [{ lignes: [["S", 112, 63], ["M", 117, 66], ["L", 122, 69], ["XL", 127, 72]] }],
@@ -270,9 +282,12 @@ const GUIDES = {
   debardeur: [{ tete: ["Poitrine (au repos)", "Longueur"], tete_en: ["Chest (relaxed)", "Length"], lignes: [["S", 80, 68], ["M", 85, 70], ["L", 90, 70], ["XL", 95, 72]], note: "Très ajusté : le tissu s'étire. Entre deux tailles, prends la plus grande.", note_en: "Very fitted: the fabric stretches. Between two sizes, size up." }],
   quart: [{ lignes: [["S", 112, 64], ["M", 116, 66], ["L", 120, 68], ["XL", 124, 70]], note: "Mesures du fabricant, à 1 à 3 cm près.", note_en: "Manufacturer's measurements, within 1 to 3 cm." }],
   tuque: [{ tete: ["Largeur à plat", "Hauteur, revers plié"], tete_en: ["Width, laid flat", "Height, cuff folded"], lignes: [["Unique", 20, 21]], lignes_en: [["One size", 20, 21]], note: "Revers de 7 cm. Mesures du fabricant.", note_en: "7 cm cuff. Manufacturer's measurements." }],
+  col: [{ lignes: [["S", 114, 68], ["M", 118, 70], ["L", 122, 72], ["XL", 126, 74]], note: "Coupe très ample. Mesures du fabricant.", note_en: "Oversized fit. Manufacturer's measurements." }],
+  casquette: [{ tete: ["Tour de tête", "Visière"], tete_en: ["Head size", "Brim"], lignes: [["Unique", 58, "7,5 cm"]], lignes_en: [["One size", 58, "7.5 cm"]], note: "Tour moyen, réglable. Mesures du fabricant.", note_en: "Average head size, adjustable. Manufacturer's measurements." }],
 };
 const cmpo = (v, en, brut) => typeof v !== "number" || brut ? v : `${v} cm <span class="po">(${Math.round(v / 2.54)}${en ? " in" : " po"})</span>`;
-const PRECISION = { hoodie: ["Petit texte du fabricant à l'intérieur du col, rien à l'extérieur.", "Small maker's text inside the collar, nothing on the outside."] };
+const PRECISION = { hoodie: ["Petit texte du fabricant à l'intérieur du col, rien à l'extérieur.", "Small maker's text inside the collar, nothing on the outside."],
+  col: ["Petite étiquette du fabricant dans le col, à déchirer. Rien à l'extérieur.", "Small maker's tear-away label inside the collar. Nothing on the outside."] };
 const guide = (a, en) => `<details class="guide"${PAGE.id ? " open" : ""}><summary>${!GUIDES[a.id] ? (en ? "Fabric" : "Matière") : en ? "Sizes and fabric" : "Tailles et matière"}</summary>${(GUIDES[a.id] || []).map(g => {
   const t = (en ? g.tete_en : g.tete) || (en ? ["Chest", "Length"] : ["Poitrine", "Longueur"]);
   return `<table>${g.titre ? `<caption>${en ? g.titre_en : g.titre}</caption>` : ""}<tr><th></th><th>${t[0]}</th><th>${t[1]}</th></tr>${(en && g.lignes_en || g.lignes).map(l => `<tr><th>${l[0]}</th><td>${cmpo(l[1], en, g.brut)}</td><td>${cmpo(l[2], en, g.brut)}</td></tr>`).join("")}</table>${g.note ? `<p class="note">${en ? g.note_en : g.note}</p>` : ""}`;
@@ -298,6 +313,8 @@ const CLES = {
   debardeur: { couleur: { "Noir": "179739141700", "Blanc": "179739141701" }, taille: { S: "179739141710", M: "179739141711", L: "179739141712", XL: "179739141713" } },
   quart: { couleur: { "Noir": "1797983741763" }, taille: T_("1797983753916", "1797983753918", "1797983753919", "1797983753921") },
   tuque: { couleur: { "Noir": "1797983803513" }, taille: {} },
+  col: { couleur: {"Noir": "1798422200445", "Blanc": "1798422200462"}, taille: {"S": "1798422204197", "M": "1798422204209", "L": "1798422204218", "XL": "1798422204232"} },
+  casquette: { couleur: {"Noir": "1798422250927"}, taille: {} },
 };
 function variante(a, choix) {
   const k = CLES[a.id];
@@ -337,8 +354,9 @@ const TENUES = [
   { prix: 104.47, code: "wzlEN", cles: {"haut": {"S": "1798059963818", "M": "1798059963824", "L": "1798059963829", "XL": "1798072820449"}, "bas": {"S": "1798059967416", "M": "1798059967420", "L": "1798059967425", "XL": "1798072824928"}}, nom: "Noir et gris", nom_en: "Black and grey", pieces: [["quart", "Noir"], ["large", "Gris"], ["tuque", "Noir"]] },
   { prix: 88.98, code: "zIvV6", cles: {"haut": {"S": "1798072307514", "M": "1798072307518", "L": "1798072307523", "XL": "1798072307528"}, "bas": {"S": "1798072311111", "M": "1798072311115", "L": "1798072311119", "XL": "1798072311124"}}, nom: "Veste + jogging", nom_en: "Zip hoodie + sweatpants", pieces: [["veste", "Noir"], ["large", "Noir"]] },
   { prix: 91.98, code: "Ihs8v", cles: {"haut": {"S": "1798072348178", "M": "1798072348185", "L": "1798072348194", "XL": "1798072348200"}, "bas": {"S": "1798072351854", "M": "1798072351860", "L": "1798072351865", "XL": "1798072351874"}}, nom: "Doudoune + jogging", nom_en: "Puffer + sweatpants", pieces: [["doudoune", "Mat"], ["large", "Noir"]] },
+  { prix: 88.97, code: "v07Hh", cles: {"haut": {"S": "1798422278638", "M": "1798422278648", "L": "1798422278655", "XL": "1798422278668"}, "bas": {"S": "1798422282404", "M": "1798422282416", "L": "1798422282426", "XL": "1798422282442"}}, nom: "Col rond", nom_en: "Crewneck", pieces: [["col", "Noir"], ["large", "Noir"], ["casquette", "Noir"]] },
 ];
-const COURT = {"hoodie Noir": ["le hoodie noir", "the black hoodie"], "large Noir": ["le jogging noir", "the black sweatpants"], "large Gris": ["le jogging gris pâle", "the light grey sweatpants"], "bas Noir": ["3 paires de bas noirs", "3 pairs of black socks"], "bas Blanc": ["3 paires de bas blancs", "3 pairs of white socks"], "ajuste Blanc": ["le t-shirt blanc", "the white tee"], "doudoune Mat": ["la doudoune noir mat", "the matte black puffer"], "quart Noir": ["le chandail quart de zip noir", "the black quarter-zip"], "tuque Noir": ["2 tuques noires", "2 black beanies"], "veste Noir": ["la veste noire", "the black zip hoodie"]};
+const COURT = {"hoodie Noir": ["le hoodie noir", "the black hoodie"], "large Noir": ["le jogging noir", "the black sweatpants"], "large Gris": ["le jogging gris pâle", "the light grey sweatpants"], "bas Noir": ["3 paires de bas noirs", "3 pairs of black socks"], "bas Blanc": ["3 paires de bas blancs", "3 pairs of white socks"], "ajuste Blanc": ["le t-shirt blanc", "the white tee"], "doudoune Mat": ["la doudoune noir mat", "the matte black puffer"], "quart Noir": ["le chandail quart de zip noir", "the black quarter-zip"], "tuque Noir": ["2 tuques noires", "2 black beanies"], "veste Noir": ["la veste noire", "the black zip hoodie"], "col Noir": ["le chandail noir", "the black crewneck"], "col Blanc": ["le chandail blanc", "the white crewneck"], "casquette Noir": ["la casquette noire", "the black cap"]};
 const totalDe = t => Math.round(t.pieces.reduce((s, [id, c]) => s + prixDe(article(id), { couleur: c }), 0) * 100) / 100;
 const tenueDe = (id, c) => {
   const rang = t => (t.pieces[0][0] === id ? 0 : 2) + (t.pieces[0][1] === c ? 0 : 1);
@@ -362,7 +380,7 @@ function dates(en) {
   return en ? `between ${f(a)} and ${m ? b.getDate() : f(b)}` : `entre le ${m ? (a.getDate() === 1 ? "1er" : a.getDate()) : f(a)} et le ${f(b)}`;
 }
 
-const ECHELLE = {"dmu_mat_0": 1.05, "dwu_brillant_0": 0.97, "tfu_noir_0": 0.95, "tfu_blanc_0": 0.95, "dru_noir_0": 1.04, "dru_blanc_0": 1.04, "h85u_noir_0": 0.94, "h85u_blanc_0": 0.94, "vagu_noir_0": 0.88, "vagu_blanc_0": 0.88, "qzu_noir_0": 0.93, "jcdu_noir_0": 1.0, "jcd_gris_0": 1.0};  // même place pour chaque vêtement dans sa photo, mesurée par KIT/fiches_chic_2312/faire.py
+const ECHELLE = {"dmu_mat_0": 1.05, "dwu_brillant_0": 0.97, "tfu_noir_0": 0.95, "tfu_blanc_0": 0.95, "dru_noir_0": 1.04, "dru_blanc_0": 1.04, "h85u_noir_0": 0.94, "h85u_blanc_0": 0.94, "vagu_noir_0": 0.88, "vagu_blanc_0": 0.88, "qzu_noir_0": 0.93, "jcdu_noir_0": 1.0, "jcd_gris_0": 1.0, "crw_noir_0": 1.25, "crw_blanc_0": 1.25};  // même place pour chaque vêtement dans sa photo, mesurée par KIT/fiches_chic_2312/faire.py
 const F = (u, petit) => /\.(jpe?g|png|webp)$/.test(u) ? u : u + (petit ? "_s.webp" : ".webp"); // photo externe (lien complet) ou photo du dossier img/
 const photos = (a, c) => (c = montree(c), a.images?.[c] ? a.images[c] : [`/img/${a.pre}_${SLUG(c)}_0`, ...(a.vues === 1 ? [] : [`/img/${a.pre}_${SLUG(c)}_1`]), `/img/${a.pre}_tailles`]);
 const lire = () => { try { return localStorage.getItem("langue"); } catch { return null; } };  // navigation privée : pas de plantage
@@ -505,12 +523,12 @@ function faq(a, en) {
   const col = PRECISION[a.id], unique = a.tailles[0] === "Unique", Q = [
     en ? ["When will it arrive, and why does it take that long?", `Order today, get it ${dates(en)} (estimate): 10 to 20 business days. Our clothes are made in China and ship directly from the workshop, with a tracking number by email.`]
        : ["Quand vais-je le recevoir, et pourquoi ce délai ?", `Commandé aujourd'hui, reçu ${dates(en)} environ : 10 à 20 jours ouvrables. Nos vêtements sont fabriqués en Chine et partent directement de l'atelier, avec un numéro de suivi par courriel.`],
-    unique ? (en ? ["Will it fit me?", a.id === "bas" ? "One size, for EU sizes 39 to 45." : `One size: ${GUIDES[a.id][0].lignes[0][1]} cm wide laid flat, ${GUIDES[a.id][0].lignes[0][2]} cm high with the cuff folded.`]
-                 : ["Est-ce que ça va me faire ?", a.id === "bas" ? "Taille unique, pour les pointures 39 à 45." : `Taille unique : ${GUIDES[a.id][0].lignes[0][1]} cm de large à plat, ${GUIDES[a.id][0].lignes[0][2]} cm de haut avec le revers plié.`])
+    unique ? (en ? ["Will it fit me?", a.id === "bas" ? "One size, for EU sizes 39 to 45." : a.id === "casquette" ? "One size, adjustable at the back. Average head size: 58 cm, per the manufacturer." : `One size: ${GUIDES[a.id][0].lignes[0][1]} cm wide laid flat, ${GUIDES[a.id][0].lignes[0][2]} cm high with the cuff folded.`]
+                 : ["Est-ce que ça va me faire ?", a.id === "bas" ? "Taille unique, pour les pointures 39 à 45." : a.id === "casquette" ? "Taille unique, réglable à l'arrière. Tour de tête moyen : 58 cm, selon le fabricant." : `Taille unique : ${GUIDES[a.id][0].lignes[0][1]} cm de large à plat, ${GUIDES[a.id][0].lignes[0][2]} cm de haut avec le revers plié.`])
            : en ? ["How do I pick my size?", "Lay a piece you already wear flat, measure it and compare with the size table. If it still doesn't fit, email us within 30 days of delivery: the right size is 30% off and you keep the first one."]
                 : ["Comment choisir ma taille ?", "Mesure à plat un vêtement que tu portes déjà et compare avec le tableau des tailles. Si ça ne va pas, écris-nous dans les 30 jours suivant la réception : la bonne taille est à −30 % et tu gardes la première."],
-    en ? ["Really no logo?", "Nothing on the outside: no logo, no name. " + (col ? "Inside the collar, there is a small maker's text." : "Inside, there may be a maker's label.")]
-       : ["Vraiment aucun logo ?", "Rien à l'extérieur : ni logo, ni nom. " + (col ? "À l'intérieur du col, il y a un petit texte du fabricant." : "À l'intérieur, il peut y avoir une étiquette du fabricant.")],
+    en ? ["Really no logo?", "Nothing on the outside: no logo, no name. " + (a.id === "col" ? "Inside the collar, there is a small maker's label that tears off." : col ? "Inside the collar, there is a small maker's text." : "Inside, there may be a maker's label.")]
+       : ["Vraiment aucun logo ?", "Rien à l'extérieur : ni logo, ni nom. " + (a.id === "col" ? "À l'intérieur du col, il y a une petite étiquette du fabricant, à déchirer." : col ? "À l'intérieur du col, il y a un petit texte du fabricant." : "À l'intérieur, il peut y avoir une étiquette du fabricant.")],
     en ? ["How do I pay?", "By card or PayPal on Payhip's secure page, which is in French. We never see your card number, and taxes are shown before you pay."]
        : ["Comment payer ?", "Par carte ou PayPal, sur la page sécurisée de Payhip. Nous ne voyons jamais ton numéro de carte, et les taxes s'affichent avant de payer."]];
   document.getElementById("faq")?.remove();
@@ -570,7 +588,7 @@ function afficher() {
     }
     if (!PAGE.id) carte.querySelector("h2 a").onclick = () => { if (matchMedia("(max-width: 620px)").matches) compter("grille-" + a.id); };
     const cadre = carte.querySelector(".photo"), vign = carte.querySelector(".vignettes");
-    const NOMS = [en ? "Front" : "Face", en ? "Back" : "Dos", en ? "Sizes" : "Tailles", en ? "More" : "Autre"], L = a.images ? a.images[a.couleurs[0]].map((_, k) => k ? 3 : 0) : a.vues === 1 ? [0, 2] : [0, 1, 2];
+    const NOMS = [en ? "Front" : "Face", en ? "Back" : "Dos", en ? "Sizes" : "Tailles", en ? "More" : "Autre"], L = a.images ? a.images[a.couleurs[0]].map((_, k) => k ? (a.id === "casquette" ? 1 : 3) : 0) : a.vues === 1 ? [0, 2] : [0, 1, 2];
     let attendue = "";
     const montrer = () => {
       const ps = photos(a, choix.couleur), u = ps[choix.vue];
